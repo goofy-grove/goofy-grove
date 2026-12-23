@@ -6,12 +6,15 @@
     "postinstall": "npm --prefix frontend ci && cargo fetch --manifest-path server/Cargo.toml --locked",
     "prepare": "husky",
     "hooks:pre-commit": "lint-staged --config lint-staged.config.mjs --concurrent false --hide-unstaged",
-    "hooks:pre-push": "npm --prefix frontend run check && npm run check:rust",
+    "hooks:pre-push": "npm run markdown:check && npm --prefix frontend run check && npm run check:rust",
+    "markdown:check": "prettier --check \"**/*.md\"",
+    "markdown:fix": "prettier --write \"**/*.md\"",
     "check:rust:fix": "cd server && cargo clippy --fix --workspace --allow-dirty && cargo fmt --all",
     "check:rust": "cd server && cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings"
   },
   "devDependencies": {
     "husky": "9.1.7",
-    "lint-staged": "16.4.0"
+    "lint-staged": "16.4.0",
+    "prettier": "3.8.1"
   }
 }

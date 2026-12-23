@@ -1,6 +1,6 @@
 .*
-!docs/.prettierrc
-!docs/.prettierignore
+!/.prettierrc.json
+!/.prettierignore
 !.gitignore
 !.vscode
 !.husky/

@@ -1,0 +1,5 @@
+/frontend/dist/
+/frontend/dist-ssr/
+/frontend/storybook-static/
+/server/target/
+/server/data/

@@ -1,4 +1,5 @@
 export default {
+  '*.md': 'prettier --write',
   'frontend/{src,stories,.storybook}/**/*.{ts,tsx}':
     'npm --prefix frontend run check:lint:staged:fix --',
   'frontend/{src,stories,.storybook}/**/*.scss': [
