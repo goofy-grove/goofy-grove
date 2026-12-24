@@ -83,8 +83,6 @@ paths:
           $ref: '#/components/responses/BadRequestError'
         401:
           $ref: '#/components/responses/UnauthorizedError'
-        403:
-          $ref: '#/components/responses/ForbiddenError'
         404:
           $ref: '#/components/responses/NotFoundError'
         default:
@@ -110,65 +108,40 @@ paths:
           $ref: '#/components/responses/BadRequestError'
         401:
           $ref: '#/components/responses/UnauthorizedError'
-        403:
-          $ref: '#/components/responses/ForbiddenError'
         404:
           $ref: '#/components/responses/NotFoundError'
         default:
           $ref: '#/components/responses/InternalError'
 
-  /personas/{uid}/avatar:
-    put:
-      tags: [Personas]
-      summary: Upload persona avatar
+  /files:
+    post:
+      tags: [Files]
+      summary: Upload a file
+      description: |
+        Uploads a file and stores it with status `created`. The returned `uid` can later be
+        attached to an entity, for example as an avatar, through a PATCH request
       parameters:
-        - name: uid
-          in: path
+        - name: scope
+          in: query
           required: true
-          description: Persona Unique ID
+          description: |
+            Registered file scope
           schema:
             type: string
-        - $ref: '#/components/parameters/SocketIdHeader'
+            example: persona_avatar
       requestBody:
         required: true
         content:
           multipart/form-data:
             schema:
-              type: object
-              required: [file]
-              properties:
-                file:
-                  type: string
-                  format: binary
-                  description: Avatar image file
+              $ref: '#/components/schemas/FileUploadRequest'
       responses:
-        200:
-          description: OK
+        201:
+          description: Created
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PersonaResponse'
-        400:
-          $ref: '#/components/responses/BadRequestError'
-        401:
-          $ref: '#/components/responses/UnauthorizedError'
-        403:
-          $ref: '#/components/responses/ForbiddenError'
-        default:
-          $ref: '#/components/responses/InternalError'
-    delete:
-      tags: [Personas]
-      summary: Remove persona avatar
-      parameters:
-        - $ref: '#/components/parameters/PersonaUid'
-        - $ref: '#/components/parameters/SocketIdHeader'
-      responses:
-        200:
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PersonaResponse'
+                $ref: '#/components/schemas/FileUploadResponse'
         400:
           $ref: '#/components/responses/BadRequestError'
         401:
@@ -182,6 +155,8 @@ paths:
     get:
       tags: [Files]
       summary: Download file by uid
+      description: |
+        Returns the file content
       parameters:
         - name: uid
           in: path
@@ -211,8 +186,6 @@ paths:
                 format: binary
         401:
           $ref: '#/components/responses/UnauthorizedError'
-        403:
-          $ref: '#/components/responses/ForbiddenError'
         404:
           $ref: '#/components/responses/NotFoundError'
         default:
@@ -261,7 +234,7 @@ paths:
   /chats/{chat_uid}:
     patch:
       tags: [Chats]
-      summary: Rename a chat
+      summary: Update a chat
       parameters:
         - $ref: '#/components/parameters/ChatUid'
         - $ref: '#/components/parameters/SocketIdHeader'
@@ -299,56 +272,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/EmptyResponse'
-        400:
-          $ref: '#/components/responses/BadRequestError'
-        401:
-          $ref: '#/components/responses/UnauthorizedError'
-        404:
-          $ref: '#/components/responses/NotFoundError'
-        default:
-          $ref: '#/components/responses/InternalError'
-
-  /chats/{chat_uid}/avatar:
-    put:
-      tags: [Chats]
-      summary: Set chat avatar
-      parameters:
-        - $ref: '#/components/parameters/ChatUid'
-        - $ref: '#/components/parameters/SocketIdHeader'
-      requestBody:
-        required: true
-        content:
-          multipart/form-data:
-            schema:
-              $ref: '#/components/schemas/AvatarUploadRequest'
-      responses:
-        200:
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ChatInfoResponse'
-        400:
-          $ref: '#/components/responses/BadRequestError'
-        401:
-          $ref: '#/components/responses/UnauthorizedError'
-        404:
-          $ref: '#/components/responses/NotFoundError'
-        default:
-          $ref: '#/components/responses/InternalError'
-    delete:
-      tags: [Chats]
-      summary: Remove chat avatar
-      parameters:
-        - $ref: '#/components/parameters/ChatUid'
-        - $ref: '#/components/parameters/SocketIdHeader'
-      responses:
-        200:
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ChatInfoResponse'
         400:
           $ref: '#/components/responses/BadRequestError'
         401:
@@ -595,8 +518,6 @@ paths:
           $ref: '#/components/responses/BadRequestError'
         401:
           $ref: '#/components/responses/UnauthorizedError'
-        403:
-          $ref: '#/components/responses/ForbiddenError'
         404:
           $ref: '#/components/responses/NotFoundError'
         default:
@@ -622,73 +543,6 @@ paths:
           $ref: '#/components/responses/BadRequestError'
         401:
           $ref: '#/components/responses/UnauthorizedError'
-        403:
-          $ref: '#/components/responses/ForbiddenError'
-        404:
-          $ref: '#/components/responses/NotFoundError'
-        default:
-          $ref: '#/components/responses/InternalError'
-
-  /characters/{uid}/avatar:
-    put:
-      tags: [Characters]
-      summary: Upload character avatar
-      description: |
-        Returns 403 `file_access_denied` when the character does not exist or the caller
-        is not the owner. The file access layer intentionally does not distinguish these
-        cases.
-      parameters:
-        - name: uid
-          in: path
-          required: true
-          description: Character Unique ID
-          schema:
-            type: string
-        - $ref: '#/components/parameters/SocketIdHeader'
-      requestBody:
-        required: true
-        content:
-          multipart/form-data:
-            schema:
-              type: object
-              required: [file]
-              properties:
-                file:
-                  type: string
-                  format: binary
-                  description: Avatar image file
-      responses:
-        200:
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/CharacterResponse'
-        400:
-          $ref: '#/components/responses/BadRequestError'
-        401:
-          $ref: '#/components/responses/UnauthorizedError'
-        403:
-          $ref: '#/components/responses/ForbiddenError'
-        default:
-          $ref: '#/components/responses/InternalError'
-    delete:
-      tags: [Characters]
-      summary: Remove character avatar
-      parameters:
-        - $ref: '#/components/parameters/CharacterUid'
-        - $ref: '#/components/parameters/SocketIdHeader'
-      responses:
-        200:
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/CharacterResponse'
-        400:
-          $ref: '#/components/responses/BadRequestError'
-        401:
-          $ref: '#/components/responses/UnauthorizedError'
         404:
           $ref: '#/components/responses/NotFoundError'
         default:
@@ -706,25 +560,17 @@ paths:
                 $ref: '#/components/schemas/UserResponse'
         401:
           $ref: '#/components/responses/UnauthorizedError'
-
-  /users/me/avatar:
-    put:
+    patch:
       tags: [Users]
-      summary: Upload user avatar
+      summary: Update current user
       parameters:
         - $ref: '#/components/parameters/SocketIdHeader'
       requestBody:
         required: true
         content:
-          multipart/form-data:
+          application/json:
             schema:
-              type: object
-              required: [file]
-              properties:
-                file:
-                  type: string
-                  format: binary
-                  description: Avatar image file
+              $ref: '#/components/schemas/UserUpdateRequest'
       responses:
         200:
           description: OK
@@ -734,24 +580,6 @@ paths:
                 $ref: '#/components/schemas/UserResponse'
         400:
           $ref: '#/components/responses/BadRequestError'
-        401:
-          $ref: '#/components/responses/UnauthorizedError'
-        403:
-          $ref: '#/components/responses/ForbiddenError'
-        default:
-          $ref: '#/components/responses/InternalError'
-    delete:
-      tags: [Users]
-      summary: Remove current user avatar
-      parameters:
-        - $ref: '#/components/parameters/SocketIdHeader'
-      responses:
-        200:
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserResponse'
         401:
           $ref: '#/components/responses/UnauthorizedError'
         404:
@@ -947,17 +775,6 @@ components:
             data:
               code: persona_not_found
 
-    ForbiddenError:
-      description: Forbidden
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/ErrorResponse'
-          example:
-            error: true
-            data:
-              code: file_access_denied
-
     ConflictError:
       description: Conflict
       content:
@@ -981,9 +798,12 @@ components:
         description:
           type: string
           description: Persona Description
+        avatar_uid:
+          type: [string, 'null']
+          description: Optional file uid to attach as the persona avatar on creation
     PersonaUpdateRequest:
       type: object
-      description: At least one of `name` or `description` must be provided
+      description: At least one of `name`, `description` or `avatar_uid` must be provided
       minProperties: 1
       properties:
         name:
@@ -992,6 +812,9 @@ components:
         description:
           type: string
           description: Persona Description
+        avatar_uid:
+          type: [string, 'null']
+          description: File uid to replace the avatar, or null to remove it
     CharacterCreateRequest:
       type: object
       required: [name, description]
@@ -1002,9 +825,12 @@ components:
         description:
           type: string
           description: Character Description
+        avatar_uid:
+          type: [string, 'null']
+          description: Optional file uid to attach as the character avatar on creation
     CharacterUpdateRequest:
       type: object
-      description: At least one of `name` or `description` must be provided
+      description: At least one of `name`, `description` or `avatar_uid` must be provided
       minProperties: 1
       properties:
         name:
@@ -1013,6 +839,9 @@ components:
         description:
           type: string
           description: Character Description
+        avatar_uid:
+          type: [string, 'null']
+          description: File uid to replace the avatar, or null to remove it
     AuthenticationRequest:
       type: object
       required: [username, password]
@@ -1021,26 +850,40 @@ components:
           type: string
         password:
           type: string
-    AvatarUploadRequest:
+    FileUploadRequest:
       type: object
       required: [file]
       properties:
         file:
           type: string
           format: binary
-          description: Avatar image file
+          description: File content
+    UserUpdateRequest:
+      type: object
+      required: [avatar_uid]
+      properties:
+        avatar_uid:
+          type: [string, 'null']
+          description: File uid to replace the avatar, or null to remove it
     ChatCreateRequest:
       type: object
       required: [name]
       properties:
         name:
           type: string
+        avatar_uid:
+          type: [string, 'null']
+          description: Optional file uid to attach as the chat avatar on creation
     ChatUpdateRequest:
       type: object
-      required: [name]
+      description: At least one of `name` or `avatar_uid` must be provided
+      minProperties: 1
       properties:
         name:
           type: string
+        avatar_uid:
+          type: [string, 'null']
+          description: File uid to replace the avatar, or null to remove it
     ChatMemberAddRequest:
       type: object
       required: [user_uid]
@@ -1109,6 +952,20 @@ components:
           const: false
         data:
           $ref: '#/components/schemas/User'
+    FileUploadResponse:
+      type: object
+      required: [error, data]
+      properties:
+        error:
+          type: boolean
+          const: false
+        data:
+          type: object
+          required: [uid]
+          properties:
+            uid:
+              type: string
+              description: File Unique ID (UUIDv7 with `file-` prefix)
     EmptyResponse:
       type: object
       required: [error, data]

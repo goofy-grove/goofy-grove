@@ -113,7 +113,9 @@ operations:
     channel:
       $ref: '#/channels/userUpdated'
     summary: Notify the updated user.
-    description: Sent to all active sockets owned by the updated user, except the socket supplied in the corresponding HTTP request.
+    description: |
+      Sent to all active sockets owned by the updated user, except the socket supplied
+      in the corresponding HTTP request.
     messages:
       - $ref: '#/channels/userUpdated/messages/userUpdated'
   sendPersonaCreated:
@@ -320,6 +322,7 @@ components:
           type: string
         avatar_uid:
           type: [string, 'null']
+          description: Current avatar file uid
     Character:
       type: object
       required: [uid, name, description, creator_uid]
@@ -334,6 +337,7 @@ components:
           type: string
         avatar_uid:
           type: [string, 'null']
+          description: Current avatar file uid
     User:
       type: object
       required: [uid, username]
@@ -344,6 +348,7 @@ components:
           type: string
         avatar_uid:
           type: [string, 'null']
+          description: Current avatar file uid
     ChatInfo:
       type: object
       required: [uid, name, created_at, creator_uid]
@@ -359,6 +364,7 @@ components:
           type: string
         avatar_uid:
           type: [string, 'null']
+          description: Current avatar file uid
     ChatMember:
       allOf:
         - $ref: '#/components/schemas/User'
