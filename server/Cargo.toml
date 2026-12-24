@@ -31,10 +31,9 @@ tracing = "0.1.44"
 tracing-subscriber = "0.3.22"
 tower-http = { version = "0.6.8", features = ["cors"] }
 axum-extra = { version = "0.12.5", features = ["cookie"] }
-argon2 = "0.5.3"
+argon2 = { version = "0.5.3", features = ["std"] }
 blake3 = "1.8.3"
 keyv = "0.3.0"
-anyhow = "1.0.102"
 thiserror = "2.0.18"
 itertools = "0.15.0"
 combine-structs = "0.1.1"
@@ -42,5 +41,4 @@ base64 = "0.23.1"
 
 [dependencies.uuid]
 version = "1.20.0"
-# Lets you generate random UUIDs
-features = ["v4", "v7"]
+features = ["v7"]

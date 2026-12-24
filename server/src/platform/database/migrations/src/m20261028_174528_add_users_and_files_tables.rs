@@ -135,7 +135,7 @@ async fn drop_sqlite_tables(manager: &SchemaManager<'_>) -> Result<(), DbErr> {
         .map_err(map_sqlite_error)?;
 
     for table in TABLES_TO_DROP {
-        sqlx::query(&format!("DROP TABLE \"{table}\""))
+        sqlx::query(sqlx::AssertSqlSafe(format!("DROP TABLE \"{table}\"")))
             .execute(&mut *transaction)
             .await
             .map_err(map_sqlite_error)?;
