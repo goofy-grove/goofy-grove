@@ -1,8 +1,9 @@
+use sea_orm::TransactionTrait;
 use thiserror::Error;
 
 use crate::{
     app::AppDeps,
-    file::{OrphanAvatarError, orphan_avatar_if_present},
+    file::{UpdateFileStatusError, orphan_file},
     persona::{
         db::persona::{self},
         events::types::PersonaDeletedEvent,
@@ -30,7 +31,13 @@ pub async fn delete_persona(
     deps: &AppDeps,
     input: DeletePersonaInput,
 ) -> Result<(), DeletePersonaError> {
-    let persona = persona::load_persona(&deps.db, &input.persona_uid, &input.user_uid)
+    let transaction = deps
+        .db
+        .begin()
+        .await
+        .map_err(|err| DeletePersonaError::InternalError(err.to_string()))?;
+
+    let persona = persona::load_persona(&transaction, &input.persona_uid, &input.user_uid)
         .await
         .map_err(|err| match err {
             persona::LoadPersonaError::NotFound => DeletePersonaError::NotFound,
@@ -39,13 +46,14 @@ pub async fn delete_persona(
             }
         })?;
 
-    if let Err(OrphanAvatarError::InternalError(message)) =
-        orphan_avatar_if_present(deps, persona.avatar_uid.clone()).await
+    if let Some(avatar_uid) = persona.avatar_uid.clone()
+        && let Err(UpdateFileStatusError::InternalError(message)) =
+            orphan_file(&transaction, &avatar_uid).await
     {
         return Err(DeletePersonaError::InternalError(message));
     }
 
-    persona::delete_persona(&deps.db, &input.persona_uid, &input.user_uid)
+    persona::delete_persona(&transaction, &input.persona_uid, &input.user_uid)
         .await
         .map_err(|err| match err {
             persona::DeletePersonaError::NotFound => DeletePersonaError::NotFound,
@@ -53,6 +61,11 @@ pub async fn delete_persona(
                 DeletePersonaError::InternalError(message)
             }
         })?;
+
+    transaction
+        .commit()
+        .await
+        .map_err(|err| DeletePersonaError::InternalError(err.to_string()))?;
 
     deps.event_bus
         .publish(PersonaDeletedEvent {

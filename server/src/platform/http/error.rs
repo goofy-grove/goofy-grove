@@ -19,10 +19,13 @@ pub mod codes {
     pub const AUTH_TOKEN_GENERATION_FAILED: &str = "auth_token_generation_failed";
 
     pub const USER_NOT_FOUND: &str = "user_not_found";
+    pub const USER_INVALID_AVATAR: &str = "user_invalid_avatar";
+    pub const USER_NO_FIELDS_PROVIDED: &str = "user_no_fields_provided";
     pub const USER_UPDATE_FAILED: &str = "user_update_failed";
 
     pub const PERSONA_NOT_FOUND: &str = "persona_not_found";
     pub const PERSONA_INVALID_NAME: &str = "persona_invalid_name";
+    pub const PERSONA_INVALID_AVATAR: &str = "persona_invalid_avatar";
     pub const PERSONA_INVALID_UID: &str = "persona_invalid_uid";
     pub const PERSONA_NO_FIELDS_PROVIDED: &str = "persona_no_fields_provided";
     pub const PERSONA_LIST_FAILED: &str = "persona_list_failed";
@@ -32,6 +35,7 @@ pub mod codes {
 
     pub const CHARACTER_NOT_FOUND: &str = "character_not_found";
     pub const CHARACTER_INVALID_NAME: &str = "character_invalid_name";
+    pub const CHARACTER_INVALID_AVATAR: &str = "character_invalid_avatar";
     pub const CHARACTER_INVALID_UID: &str = "character_invalid_uid";
     pub const CHARACTER_NO_FIELDS_PROVIDED: &str = "character_no_fields_provided";
     pub const CHARACTER_LIST_FAILED: &str = "character_list_failed";
@@ -40,7 +44,6 @@ pub mod codes {
     pub const CHARACTER_DELETE_FAILED: &str = "character_delete_failed";
 
     pub const FILE_NOT_FOUND: &str = "file_not_found";
-    pub const FILE_ACCESS_DENIED: &str = "file_access_denied";
     pub const FILE_INVALID_SIZE: &str = "file_invalid_size";
     pub const FILE_INVALID_CONTENT_TYPE: &str = "file_invalid_content_type";
     pub const FILE_FIELD_REQUIRED: &str = "file_field_required";
@@ -49,9 +52,11 @@ pub mod codes {
     pub const FILE_GET_FAILED: &str = "file_get_failed";
     pub const FILE_UPLOAD_FAILED: &str = "file_upload_failed";
     pub const FILE_RESPONSE_BUILD_FAILED: &str = "file_response_build_failed";
+    pub const FILE_INVALID_SCOPE: &str = "file_invalid_scope";
 
     pub const CHAT_LIST_FAILED: &str = "chat_list_failed";
     pub const CHAT_INVALID_UID: &str = "chat_invalid_uid";
+    pub const CHAT_INVALID_AVATAR: &str = "chat_invalid_avatar";
     pub const CHAT_INVALID_NAME: &str = "chat_invalid_name";
     pub const CHAT_CREATE_FAILED: &str = "chat_create_failed";
     pub const CHAT_UPDATE_FAILED: &str = "chat_update_failed";
@@ -103,10 +108,6 @@ impl ApiError {
 
     pub fn unauthorized(code: &'static str) -> Self {
         Self::new(StatusCode::UNAUTHORIZED, code)
-    }
-
-    pub fn forbidden(code: &'static str) -> Self {
-        Self::new(StatusCode::FORBIDDEN, code)
     }
 
     pub fn bad_request(code: &'static str) -> Self {

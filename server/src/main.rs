@@ -6,6 +6,7 @@ mod app;
 mod auth;
 mod character;
 mod chat;
+mod common;
 mod file;
 mod messages;
 mod persona;

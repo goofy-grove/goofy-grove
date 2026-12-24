@@ -1,11 +1,14 @@
+use std::path::Path;
+
 use chrono::Utc;
 use thiserror::Error;
 
 use crate::{
     app::AppDeps,
     file::{
-        db::file::{self, FileMeta, FileScope, FileStatus},
-        services::{access, filename, policy},
+        FilePolicyError,
+        db::{self, FileMeta, FileStatus},
+        services::policy::PolicyViolationError,
     },
     platform::{
         storage::{LocalFileStorage, SaveStorageError},
@@ -17,7 +20,7 @@ use crate::{
 pub struct CreateFileInput {
     pub content_type: String,
     pub original_name: String,
-    pub scope: FileScope,
+    pub scope_kind: String,
     pub content: Vec<u8>,
 }
 
@@ -27,7 +30,7 @@ pub enum CreateFileError {
     AccessDenied,
 
     #[error("Policy violation")]
-    PolicyViolation(#[from] policy::PolicyViolationError),
+    PolicyViolation(#[from] PolicyViolationError),
 
     #[error("Policy for scope not found")]
     PolicyForScopeNotFound,
@@ -36,37 +39,56 @@ pub enum CreateFileError {
     InternalError(String),
 }
 
+pub fn resolve_filename(file_id: &str, original_name: &str) -> String {
+    let extension = Path::new(original_name)
+        .extension()
+        .and_then(|value| value.to_str())
+        .map(|ext| format!(".{ext}"))
+        .unwrap_or_default();
+
+    format!("{file_id}{extension}")
+}
+
 pub async fn create_file(
     deps: &AppDeps,
     input: CreateFileInput,
     user_uid: &str,
 ) -> Result<String, CreateFileError> {
-    access::can_create_file(deps, user_uid, &input.scope)
-        .await
-        .map_err(|_| CreateFileError::AccessDenied)?;
-
-    let policy = deps
-        .config
-        .policies
-        .files
-        .policy_for_scope(&input.scope)
-        .ok_or(CreateFileError::PolicyForScopeNotFound)?;
-
-    policy::assert_file_matches_policy(input.content.len(), &input.content_type, policy)
-        .map_err(CreateFileError::PolicyViolation)?;
-
     let uid = util::uid_generator::generate_uid("file");
-    let filename = filename::resolve_filename(&uid, &input.original_name);
+    let filename = resolve_filename(&uid, &input.original_name);
     let meta = FileMeta {
         uid: uid.clone(),
         filename,
-        scope: input.scope,
+        scope_kind: input.scope_kind.clone(),
+        scope_entity_uid: None,
+        scope_owner_uid: user_uid.to_string(),
         uploaded_at: Utc::now(),
         status: FileStatus::Created,
         original_name: input.original_name,
         content_type: input.content_type,
         size: input.content.len(),
     };
+
+    let policy = {
+        let lock = deps
+            .file_scope_registry
+            .lock()
+            .map_err(|err| CreateFileError::InternalError(err.to_string()))?;
+
+        lock.get(&input.scope_kind)
+            .ok_or(CreateFileError::PolicyForScopeNotFound)?
+    };
+
+    policy
+        .can_create(user_uid, &meta)
+        .await
+        .map_err(|err| match err {
+            FilePolicyError::AccessDenied => CreateFileError::AccessDenied,
+            FilePolicyError::PolicyViolation(violation) => {
+                CreateFileError::PolicyViolation(violation)
+            }
+            FilePolicyError::InternalError(message) => CreateFileError::InternalError(message),
+        })?;
 
     let storage = LocalFileStorage::new(deps.config.storage.files_dir.clone());
 
@@ -77,7 +99,7 @@ pub async fn create_file(
             SaveStorageError::InternalError(message) => CreateFileError::InternalError(message),
         })?;
 
-    match file::save_file(&deps.db, &meta).await {
+    match db::save_file(&deps.db, &meta).await {
         Ok(()) => Ok(uid),
         Err(err) => {
             let _ = storage.delete(&meta).await;

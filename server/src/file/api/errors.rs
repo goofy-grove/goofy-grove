@@ -1,9 +1,7 @@
 use serde_json::json;
 
 use crate::{
-    file::services::{
-        avatar::ReplaceAvatarError, create::CreateFileError, policy::PolicyViolationError,
-    },
+    file::services::{create::CreateFileError, policy::PolicyViolationError},
     platform::http::error::{ApiError, codes},
 };
 
@@ -28,25 +26,12 @@ impl From<PolicyViolationError> for ApiError {
 impl From<CreateFileError> for ApiError {
     fn from(err: CreateFileError) -> Self {
         match err {
-            CreateFileError::AccessDenied => ApiError::forbidden(codes::FILE_ACCESS_DENIED),
+            CreateFileError::AccessDenied => ApiError::not_found(codes::FILE_NOT_FOUND),
             CreateFileError::PolicyViolation(violation) => violation.into(),
             CreateFileError::PolicyForScopeNotFound => {
                 ApiError::internal(codes::FILE_UPLOAD_POLICY_NOT_CONFIGURED)
             }
             CreateFileError::InternalError(_) => ApiError::internal(codes::FILE_UPLOAD_FAILED),
-        }
-    }
-}
-
-impl From<ReplaceAvatarError> for ApiError {
-    fn from(err: ReplaceAvatarError) -> Self {
-        match err {
-            ReplaceAvatarError::AccessDenied => ApiError::forbidden(codes::FILE_ACCESS_DENIED),
-            ReplaceAvatarError::PolicyViolation(violation) => violation.into(),
-            ReplaceAvatarError::PolicyForScopeNotFound => {
-                ApiError::internal(codes::FILE_UPLOAD_POLICY_NOT_CONFIGURED)
-            }
-            ReplaceAvatarError::InternalError(_) => ApiError::internal(codes::FILE_UPLOAD_FAILED),
         }
     }
 }

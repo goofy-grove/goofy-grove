@@ -1,11 +1,15 @@
 mod api;
 mod db;
 mod events;
+mod file_scope;
 mod services;
+
+pub const AVATAR_SCOPE: &str = "user_avatar";
 
 pub use api::mount;
 pub use db::user::{User, load_user_by_name as get_by_name_db, load_user_by_uid as get_by_uid};
 pub use events::subscribe;
+pub use file_scope::register_file_policy;
 pub use services::get::get_by_name;
 
 use tracing::info;

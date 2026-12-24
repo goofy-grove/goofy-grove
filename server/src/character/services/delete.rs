@@ -1,9 +1,10 @@
+use sea_orm::TransactionTrait;
 use thiserror::Error;
 
 use crate::{
     app::AppDeps,
     character::{db::character, events::types::CharacterDeletedEvent},
-    file::{OrphanAvatarError, orphan_avatar_if_present},
+    file::{UpdateFileStatusError, orphan_file},
     platform::events::EventPublisher,
 };
 
@@ -27,7 +28,13 @@ pub async fn delete_character(
     deps: &AppDeps,
     input: DeleteCharacterInput,
 ) -> Result<(), DeleteCharacterError> {
-    let character = character::load_character(&deps.db, &input.character_uid)
+    let transaction = deps
+        .db
+        .begin()
+        .await
+        .map_err(|err| DeleteCharacterError::InternalError(err.to_string()))?;
+
+    let character = character::load_character(&transaction, &input.character_uid)
         .await
         .map_err(|err| match err {
             character::LoadCharacterError::NotFound => DeleteCharacterError::NotFound,
@@ -40,13 +47,14 @@ pub async fn delete_character(
         return Err(DeleteCharacterError::NotFound);
     }
 
-    if let Err(OrphanAvatarError::InternalError(message)) =
-        orphan_avatar_if_present(deps, character.avatar_uid.clone()).await
+    if let Some(avatar_uid) = character.avatar_uid
+        && let Err(UpdateFileStatusError::InternalError(message)) =
+            orphan_file(&transaction, &avatar_uid).await
     {
         return Err(DeleteCharacterError::InternalError(message));
     }
 
-    character::delete_character(&deps.db, &input.character_uid, &input.user_uid)
+    character::delete_character(&transaction, &input.character_uid, &input.user_uid)
         .await
         .map_err(|err| match err {
             character::DeleteCharacterError::NotFound => DeleteCharacterError::NotFound,
@@ -54,6 +62,11 @@ pub async fn delete_character(
                 DeleteCharacterError::InternalError(message)
             }
         })?;
+
+    transaction
+        .commit()
+        .await
+        .map_err(|err| DeleteCharacterError::InternalError(err.to_string()))?;
 
     deps.event_bus
         .publish(CharacterDeletedEvent {

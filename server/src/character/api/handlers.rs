@@ -1,8 +1,8 @@
 use axum::{
     Extension,
-    extract::{Multipart, Path, State},
+    extract::{Path, State},
     response::Response,
-    routing::{delete, get, patch, post, put},
+    routing::{delete, get, patch, post},
 };
 use serde::Deserialize;
 use tracing::error;
@@ -12,17 +12,14 @@ use crate::{
     auth::AuthenticatedUser,
     character::services::{
         self,
-        avatar::{
-            ClearCharacterAvatarError, ClearCharacterAvatarInput, SetCharacterAvatarError,
-            SetCharacterAvatarInput,
-        },
         create::{CreateCharacterError, CreateCharacterInput},
         delete::{DeleteCharacterError, DeleteCharacterInput},
         update::{UpdateCharacterError, UpdateCharacterInput},
     },
+    common::Patch,
     platform::http::{
         error::{ApiError, codes},
-        extract::{ExcludeSocketParticipants, ValidatedJson, read_multipart_file},
+        extract::{ExcludeSocketParticipants, ValidatedJson},
         response::{self, Empty},
     },
 };
@@ -31,11 +28,15 @@ use crate::{
 pub struct CharacterCreateRequest {
     name: String,
     description: String,
+    #[serde(default)]
+    avatar_uid: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct CharacterUpdateRequest {
     name: Option<String>,
+    #[serde(default)]
+    avatar_uid: Patch<String>,
     description: Option<String>,
 }
 
@@ -64,16 +65,26 @@ async fn create_character(
         return Err(ApiError::bad_request(codes::CHARACTER_INVALID_NAME));
     }
 
+    if let Some(avatar_uid) = &request.avatar_uid
+        && avatar_uid.trim().is_empty()
+    {
+        return Err(ApiError::bad_request(codes::CHARACTER_INVALID_AVATAR));
+    }
+
     let input = CreateCharacterInput {
         name: request.name,
         description: request.description,
         creator_uid: user.uid.clone(),
+        avatar_uid: request.avatar_uid,
         exclude_participants: exclude_participant.into_iter().collect(),
     };
 
     let character = services::create::create_character(&deps, input)
         .await
         .map_err(|err| match err {
+            CreateCharacterError::InvalidAvatar(_) => {
+                ApiError::bad_request(codes::CHARACTER_INVALID_AVATAR)
+            }
             CreateCharacterError::InternalError(_) => {
                 error!(target: "character::api::create_character", ?err, "Failed to create character");
 
@@ -91,7 +102,10 @@ async fn patch_character(
     State(deps): State<AppDeps>,
     ValidatedJson(request): ValidatedJson<CharacterUpdateRequest>,
 ) -> Result<Response, ApiError> {
-    if request.name.is_none() && request.description.is_none() {
+    if request.name.is_none()
+        && request.description.is_none()
+        && matches!(&request.avatar_uid, Patch::Missing)
+    {
         return Err(ApiError::bad_request(codes::CHARACTER_NO_FIELDS_PROVIDED));
     }
 
@@ -105,97 +119,30 @@ async fn patch_character(
         return Err(ApiError::bad_request(codes::CHARACTER_INVALID_NAME));
     }
 
+    if let Patch::Value(avatar_uid) = &request.avatar_uid
+        && avatar_uid.trim().is_empty()
+    {
+        return Err(ApiError::bad_request(codes::CHARACTER_INVALID_AVATAR));
+    }
+
     let input = UpdateCharacterInput {
         character_uid,
         user_uid: user.uid.clone(),
         name: request.name,
         description: request.description,
+        avatar_uid: request.avatar_uid,
         exclude_participants: exclude_participant.into_iter().collect(),
     };
 
     let character = services::update::update_character(&deps, input)
         .await
         .map_err(|err| match err {
+            UpdateCharacterError::InvalidAvatar(_) => {
+                ApiError::bad_request(codes::CHARACTER_INVALID_AVATAR)
+            }
             UpdateCharacterError::NotFound => ApiError::not_found(codes::CHARACTER_NOT_FOUND),
             UpdateCharacterError::InternalError(_) => {
                 error!(target: "character::api::patch_character", ?err, "Failed to patch character");
-                ApiError::internal(codes::CHARACTER_UPDATE_FAILED)
-            }
-        })?;
-
-    Ok(response::ok(character))
-}
-
-async fn put_character_avatar(
-    Extension(user): Extension<AuthenticatedUser>,
-    Path(character_uid): Path<String>,
-    ExcludeSocketParticipants(exclude_participant): ExcludeSocketParticipants,
-    State(deps): State<AppDeps>,
-    multipart: Multipart,
-) -> Result<Response, ApiError> {
-    if character_uid.trim().is_empty() {
-        return Err(ApiError::bad_request(codes::CHARACTER_INVALID_UID));
-    }
-
-    let max_file_bytes = deps
-        .config
-        .policies
-        .files
-        .character_avatar
-        .max_file_size
-        .to_bytes() as usize;
-
-    let (original_name, content_type, content) =
-        read_multipart_file(multipart, max_file_bytes).await?;
-
-    let input = SetCharacterAvatarInput {
-        character_uid,
-        user_uid: user.uid.clone(),
-        content_type,
-        original_name,
-        content,
-        exclude_participants: exclude_participant.into_iter().collect(),
-    };
-
-    let character = services::avatar::set_character_avatar(&deps, input)
-        .await
-        .map_err(|err| match err {
-            SetCharacterAvatarError::NotFound => ApiError::not_found(codes::CHARACTER_NOT_FOUND),
-            SetCharacterAvatarError::ReplaceAvatar(replace_err) => {
-                error!(target: "character::api::put_character_avatar", ?replace_err, "Failed to replace character avatar");
-                ApiError::from(replace_err)
-            }
-            SetCharacterAvatarError::InternalError(_) => {
-                error!(target: "character::api::put_character_avatar", ?err, "Failed to set character avatar");
-                ApiError::internal(codes::CHARACTER_UPDATE_FAILED)
-            }
-        })?;
-
-    Ok(response::ok(character))
-}
-
-async fn delete_character_avatar(
-    Extension(user): Extension<AuthenticatedUser>,
-    Path(character_uid): Path<String>,
-    ExcludeSocketParticipants(exclude_participant): ExcludeSocketParticipants,
-    State(deps): State<AppDeps>,
-) -> Result<Response, ApiError> {
-    if character_uid.trim().is_empty() {
-        return Err(ApiError::bad_request(codes::CHARACTER_INVALID_UID));
-    }
-
-    let input = ClearCharacterAvatarInput {
-        character_uid,
-        user_uid: user.uid.clone(),
-        exclude_participants: exclude_participant.into_iter().collect(),
-    };
-
-    let character = services::avatar::clear_character_avatar(&deps, input)
-        .await
-        .map_err(|err| match err {
-            ClearCharacterAvatarError::NotFound => ApiError::not_found(codes::CHARACTER_NOT_FOUND),
-            ClearCharacterAvatarError::InternalError(_) => {
-                error!(target: "character::api::delete_character_avatar", ?err, "Failed to clear character avatar");
                 ApiError::internal(codes::CHARACTER_UPDATE_FAILED)
             }
         })?;
@@ -239,6 +186,4 @@ pub fn routes() -> axum::Router<AppDeps> {
         .route("/", post(create_character))
         .route("/{character_uid}", patch(patch_character))
         .route("/{character_uid}", delete(delete_character))
-        .route("/{character_uid}/avatar", put(put_character_avatar))
-        .route("/{character_uid}/avatar", delete(delete_character_avatar))
 }

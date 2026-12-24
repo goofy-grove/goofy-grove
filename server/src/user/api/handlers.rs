@@ -1,86 +1,64 @@
-use axum::{
-    Extension,
-    extract::{Multipart, State},
-    response::Response,
-    routing::{delete, get, put},
-};
+use axum::{Extension, extract::State, response::Response, routing::get};
+use serde::Deserialize;
+use tracing::error;
 
 use crate::{
     app::AppDeps,
     auth::AuthenticatedUser,
+    common::Patch,
     platform::http::{
         error::{ApiError, codes},
-        extract::{ExcludeSocketParticipants, read_multipart_file},
+        extract::{ExcludeSocketParticipants, ValidatedJson},
         response,
     },
-    user::services::avatar::{
-        ClearUserAvatarError, SetUserAvatarError, SetUserAvatarInput, clear_user_avatar,
-        set_user_avatar,
-    },
+    user::services::update::{UpdateUserError, UpdateUserInput, update_user},
 };
+
+#[derive(Debug, Clone, Deserialize)]
+struct UpdateUserRequest {
+    #[serde(default)]
+    avatar_uid: Patch<String>,
+}
 
 async fn get_current_user(Extension(user): Extension<AuthenticatedUser>) -> Response {
     response::ok(user)
 }
 
-async fn put_user_avatar(
+async fn update_current_user(
     Extension(user): Extension<AuthenticatedUser>,
     ExcludeSocketParticipants(exclude_participant): ExcludeSocketParticipants,
     State(deps): State<AppDeps>,
-    multipart: Multipart,
+    ValidatedJson(request): ValidatedJson<UpdateUserRequest>,
 ) -> Result<Response, ApiError> {
-    let max_file_bytes = deps
-        .config
-        .policies
-        .files
-        .user_avatar
-        .max_file_size
-        .to_bytes() as usize;
+    if matches!(&request.avatar_uid, Patch::Missing) {
+        return Err(ApiError::bad_request(codes::USER_NO_FIELDS_PROVIDED));
+    }
 
-    let (original_name, content_type, content) =
-        read_multipart_file(multipart, max_file_bytes).await?;
+    if let Patch::Value(avatar_uid) = &request.avatar_uid
+        && avatar_uid.trim().is_empty()
+    {
+        return Err(ApiError::bad_request(codes::USER_INVALID_AVATAR));
+    }
 
-    let updated_user = set_user_avatar(
-        &deps,
-        &user.uid,
-        SetUserAvatarInput {
-            content_type,
-            original_name,
-            content,
-            exclude_participants: exclude_participant.into_iter().collect(),
-        },
-    )
-    .await
-    .map_err(|err| match err {
-        SetUserAvatarError::NotFound => ApiError::not_found(codes::USER_NOT_FOUND),
-        SetUserAvatarError::Replace(replace_err) => ApiError::from(replace_err),
-        SetUserAvatarError::InternalError(_) => ApiError::internal(codes::USER_UPDATE_FAILED),
+    let input = UpdateUserInput {
+        user_uid: user.uid,
+        avatar_uid: request.avatar_uid,
+        exclude_participants: exclude_participant.into_iter().collect(),
+    };
+
+    let updated = update_user(&deps, input).await.map_err(|err| match err {
+        UpdateUserError::InvalidAvatar(_) => ApiError::bad_request(codes::USER_INVALID_AVATAR),
+        UpdateUserError::NotFound => ApiError::not_found(codes::USER_NOT_FOUND),
+        UpdateUserError::InternalError(_) => {
+            error!(target: "user::api::update_current_user", ?err, "Failed to update user");
+
+            ApiError::internal(codes::USER_UPDATE_FAILED)
+        }
     })?;
 
-    Ok(response::ok(updated_user))
-}
-
-async fn delete_user_avatar(
-    Extension(user): Extension<AuthenticatedUser>,
-    ExcludeSocketParticipants(exclude_participant): ExcludeSocketParticipants,
-    State(deps): State<AppDeps>,
-) -> Result<Response, ApiError> {
-    let updated_user =
-        clear_user_avatar(&deps, &user.uid, exclude_participant.into_iter().collect())
-            .await
-            .map_err(|err| match err {
-                ClearUserAvatarError::NotFound => ApiError::not_found(codes::USER_NOT_FOUND),
-                ClearUserAvatarError::InternalError(_) => {
-                    ApiError::internal(codes::USER_UPDATE_FAILED)
-                }
-            })?;
-
-    Ok(response::ok(updated_user))
+    Ok(response::ok(updated))
 }
 
 pub fn routes() -> axum::Router<AppDeps> {
-    axum::Router::new()
-        .route("/me", get(get_current_user))
-        .route("/me/avatar", put(put_user_avatar))
-        .route("/me/avatar", delete(delete_user_avatar))
+    axum::Router::new().route("/me", get(get_current_user).patch(update_current_user))
 }

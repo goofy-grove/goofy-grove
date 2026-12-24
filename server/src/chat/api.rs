@@ -1,8 +1,8 @@
 use axum::{
     Extension, Router,
-    extract::{Multipart, Path, State},
+    extract::{Path, State},
     response::Response,
-    routing::{delete, get, patch, post, put},
+    routing::{delete, get, patch, post},
 };
 use serde::{Deserialize, Serialize};
 use tracing::error;
@@ -14,22 +14,20 @@ use crate::{
         db::Chat,
         services::{
             self,
-            avatar::{
-                ClearChatAvatarError, ClearChatAvatarInput, SetChatAvatarError, SetChatAvatarInput,
-            },
             character_add::{AddCharacterError, AddCharacterInput},
             character_remove::{RemoveCharacterError, RemoveCharacterInput},
-            create::CreateChatInput,
+            create::{CreateChatError, CreateChatInput},
             delete::{DeleteChatError, DeleteChatInput},
             member_add::{AddMemberError, AddMemberInput},
             member_remove::{RemoveMemberFromChatError, RemoveUserFromChatInput},
             update::{UpdateChatError, UpdateChatInput},
         },
     },
+    common::Patch,
     messages::{Message, get_latest_messages_by_chat},
     platform::http::{
         error::{ApiError, codes},
-        extract::{ExcludeSocketParticipants, ValidatedJson, read_multipart_file},
+        extract::{ExcludeSocketParticipants, ValidatedJson},
         response::{self, Empty},
     },
 };
@@ -47,10 +45,14 @@ struct ChatCharacterAddRequest {
 #[derive(Clone, Debug, Deserialize)]
 struct CreateChatRequest {
     name: String,
+    #[serde(default)]
+    avatar_uid: Option<String>,
 }
 
 #[derive(Clone, Debug, Deserialize)]
 struct UpdateChatRequest {
+    #[serde(default)]
+    avatar_uid: Patch<String>,
     name: Option<String>,
 }
 
@@ -102,15 +104,29 @@ async fn create_chat(
         return Err(ApiError::bad_request(codes::CHAT_INVALID_NAME));
     }
 
+    if let Some(avatar_uid) = &request.avatar_uid
+        && avatar_uid.trim().is_empty()
+    {
+        return Err(ApiError::bad_request(codes::CHAT_INVALID_AVATAR));
+    }
+
     let input = CreateChatInput {
         name: request.name.trim().to_string(),
         creator_uid: user.uid,
+        avatar_uid: request.avatar_uid,
         exclude_participants: exclude_participant.into_iter().collect(),
     };
 
     services::create::create_chat(&deps, input)
         .await
-        .map_err(|_| ApiError::internal(codes::CHAT_CREATE_FAILED))
+        .map_err(|err| match err {
+            CreateChatError::InvalidAvatar(_) => ApiError::bad_request(codes::CHAT_INVALID_AVATAR),
+            CreateChatError::Internal(_) => {
+                error!(target: "chat::api::create_chat", ?err, "Failed to create chat");
+
+                ApiError::internal(codes::CHAT_CREATE_FAILED)
+            }
+        })
         .map(response::ok)
 }
 
@@ -121,14 +137,14 @@ async fn update_chat(
     State(deps): State<AppDeps>,
     ValidatedJson(request): ValidatedJson<UpdateChatRequest>,
 ) -> Result<Response, ApiError> {
-    let Some(name) = request.name else {
+    if request.name.is_none() && matches!(&request.avatar_uid, Patch::Missing) {
         return Err(ApiError::bad_request(codes::CHAT_NO_FIELDS_PROVIDED));
-    };
+    }
 
-    let name = name.trim();
+    let name = request.name.map(|name| name.trim().to_string());
     let chat_uid = chat_uid.trim();
 
-    if name.is_empty() {
+    if name.as_deref().is_some_and(str::is_empty) {
         return Err(ApiError::bad_request(codes::CHAT_INVALID_NAME));
     }
 
@@ -136,106 +152,28 @@ async fn update_chat(
         return Err(ApiError::bad_request(codes::CHAT_INVALID_UID));
     }
 
-    let name = name.to_string();
+    if let Patch::Value(avatar_uid) = &request.avatar_uid
+        && avatar_uid.trim().is_empty()
+    {
+        return Err(ApiError::bad_request(codes::CHAT_INVALID_AVATAR));
+    }
+
     let chat_uid = chat_uid.to_string();
     let input = UpdateChatInput {
         chat_uid,
         name,
         initiator_uid: user.uid,
+        avatar_uid: request.avatar_uid,
         exclude_participants: exclude_participant.into_iter().collect(),
     };
 
     services::update::update_chat(&deps, input)
         .await
         .map_err(|err| match err {
+            UpdateChatError::InvalidAvatar(_) => ApiError::bad_request(codes::CHAT_INVALID_AVATAR),
             UpdateChatError::NotFound => ApiError::not_found(codes::CHAT_NOT_FOUND),
             UpdateChatError::Internal(_) => {
                 error!(target: "chat::api::update_chat", ?err, "Failed to update chat");
-
-                ApiError::internal(codes::CHAT_UPDATE_FAILED)
-            }
-        })
-        .map(response::ok)
-}
-
-async fn put_chat_avatar(
-    Extension(user): Extension<AuthenticatedUser>,
-    Path(chat_uid): Path<String>,
-    ExcludeSocketParticipants(exclude_participant): ExcludeSocketParticipants,
-    State(deps): State<AppDeps>,
-    multipart: Multipart,
-) -> Result<Response, ApiError> {
-    let chat_uid = chat_uid.trim();
-
-    if chat_uid.is_empty() {
-        return Err(ApiError::bad_request(codes::CHAT_INVALID_UID));
-    }
-
-    let chat_uid = chat_uid.to_string();
-
-    let max_file_bytes = deps
-        .config
-        .policies
-        .files
-        .chat_avatar
-        .max_file_size
-        .to_bytes() as usize;
-
-    let (original_name, content_type, content) =
-        read_multipart_file(multipart, max_file_bytes).await?;
-
-    let input = SetChatAvatarInput {
-        chat_uid,
-        initiator_uid: user.uid,
-        content_type,
-        original_name,
-        content,
-        exclude_participants: exclude_participant.into_iter().collect(),
-    };
-
-    services::avatar::set_chat_avatar(&deps, input)
-        .await
-        .map_err(|err| match err {
-            SetChatAvatarError::NotFound => ApiError::not_found(codes::CHAT_NOT_FOUND),
-            SetChatAvatarError::ReplaceAvatar(replace_err) => {
-                error!(target: "chat::api::put_chat_avatar", ?replace_err, "Failed to replace chat avatar");
-
-                ApiError::from(replace_err)
-            }
-            SetChatAvatarError::Internal(_) => {
-                error!(target: "chat::api::put_chat_avatar", ?err, "Failed to set chat avatar");
-
-                ApiError::internal(codes::CHAT_UPDATE_FAILED)
-            }
-        }).map(response::ok)
-}
-
-async fn delete_chat_avatar(
-    Extension(user): Extension<AuthenticatedUser>,
-    Path(chat_uid): Path<String>,
-    ExcludeSocketParticipants(exclude_participant): ExcludeSocketParticipants,
-    State(deps): State<AppDeps>,
-) -> Result<Response, ApiError> {
-    let chat_uid = chat_uid.trim();
-
-    if chat_uid.is_empty() {
-        return Err(ApiError::bad_request(codes::CHAT_INVALID_UID));
-    }
-
-    let chat_uid = chat_uid.to_string();
-
-    let input = ClearChatAvatarInput {
-        chat_uid,
-        initiator_uid: user.uid,
-        exclude_participants: exclude_participant.into_iter().collect(),
-    };
-
-    services::avatar::clear_chat_avatar(&deps, input)
-        .await
-        .map_err(|err| match err {
-            ClearChatAvatarError::NotFound => ApiError::not_found(codes::CHAT_NOT_FOUND),
-            ClearChatAvatarError::Internal(_) => {
-                error!(target: "chat::api::delete_chat_avatar", ?err, "Failed to clear chat avatar");
 
                 ApiError::internal(codes::CHAT_UPDATE_FAILED)
             }
@@ -434,8 +372,6 @@ fn routes() -> Router<AppDeps> {
         .route("/", post(create_chat))
         .route("/{chat_uid}", delete(delete_chat))
         .route("/{chat_uid}", patch(update_chat))
-        .route("/{chat_uid}/avatar", put(put_chat_avatar))
-        .route("/{chat_uid}/avatar", delete(delete_chat_avatar))
         .route("/{chat_uid}/members", post(member_add))
         .route("/{chat_uid}/members/{user_uid}", delete(member_remove))
         .route("/{chat_uid}/characters", post(character_add))

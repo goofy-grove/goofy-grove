@@ -1,7 +1,5 @@
 use serde::Deserialize;
 
-use crate::file::FileScope;
-
 #[derive(Debug, Clone, Deserialize, Default)]
 pub struct PoliciesConfig {
     #[serde(default)]
@@ -73,6 +71,7 @@ where
     D: serde::Deserializer<'de>,
 {
     let s = String::deserialize(deserializer)?;
+
     match s.to_uppercase().as_str() {
         "B" => Ok(SizeUnit::B),
         "KB" => Ok(SizeUnit::KB),
@@ -94,26 +93,12 @@ impl Default for FilePolicyConfig {
 }
 
 impl FilesPoliciesConfig {
-    pub fn policy_for_scope(&self, scope: &FileScope) -> Option<&FilePolicyConfig> {
-        let config = match scope {
-            FileScope::UserAvatar { .. } => &self.user_avatar,
-            FileScope::PersonaAvatar { .. } => &self.persona_avatar,
-            FileScope::CharacterAvatar { .. } => &self.character_avatar,
-            FileScope::ChatAvatar { .. } => &self.chat_avatar,
-        };
-
-        if config.allowed_content_types.is_empty() && config.max_file_size.0 == 0 {
-            return None;
-        }
-
-        Some(config)
-    }
-
     pub fn max_file_size_bytes(&self) -> u64 {
         [
             self.user_avatar.max_file_size.to_bytes(),
             self.persona_avatar.max_file_size.to_bytes(),
             self.character_avatar.max_file_size.to_bytes(),
+            self.chat_avatar.max_file_size.to_bytes(),
         ]
         .into_iter()
         .max()

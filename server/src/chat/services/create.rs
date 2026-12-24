@@ -4,22 +4,38 @@ use thiserror::Error;
 use crate::{
     app::AppDeps,
     chat::{
+        AVATAR_SCOPE,
         db::{self, Chat, ChatInfo},
         events::created::ChatCreatedEvent,
     },
+    common::Patch,
+    file::{AvatarError, UpdateAvatarInput, update_avatar},
     platform::{events::EventPublisher, util},
 };
 
 #[derive(Debug, Clone, Error)]
 pub enum CreateChatError {
+    #[error("Invalid avatar: {0}")]
+    InvalidAvatar(AvatarError),
+
     #[error("Internal error: {0}")]
     Internal(String),
+}
+
+impl From<AvatarError> for CreateChatError {
+    fn from(err: AvatarError) -> Self {
+        match err {
+            AvatarError::InternalError(message) => Self::Internal(message),
+            err => Self::InvalidAvatar(err),
+        }
+    }
 }
 
 #[derive(Debug, Clone)]
 pub struct CreateChatInput {
     pub name: String,
     pub creator_uid: String,
+    pub avatar_uid: Option<String>,
     pub exclude_participants: Vec<String>,
 }
 
@@ -31,6 +47,22 @@ pub async fn create_chat(deps: &AppDeps, input: CreateChatInput) -> Result<Chat,
         .await
         .map_err(|err| CreateChatError::Internal(err.to_string()))?;
 
+    let avatar_uid = if let Some(file_uid) = input.avatar_uid {
+        update_avatar(
+            &transaction,
+            UpdateAvatarInput {
+                current_avatar_uid: None,
+                avatar_uid: Patch::Value(file_uid),
+                entity_uid: uid.clone(),
+                actor_uid: input.creator_uid.clone(),
+                scope_kind: AVATAR_SCOPE.to_string(),
+            },
+        )
+        .await?
+    } else {
+        None
+    };
+
     let saved = db::save_chat(
         &transaction,
         ChatInfo {
@@ -38,7 +70,7 @@ pub async fn create_chat(deps: &AppDeps, input: CreateChatInput) -> Result<Chat,
             name: input.name,
             created_at: chrono::Utc::now(),
             creator_uid: input.creator_uid,
-            avatar_uid: None,
+            avatar_uid,
         },
     )
     .await

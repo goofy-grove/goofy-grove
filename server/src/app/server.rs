@@ -19,6 +19,13 @@ fn register_event_handlers(deps: &AppDeps) {
     messages::subscribe(deps);
 }
 
+fn register_file_policies(deps: &AppDeps) {
+    user::register_file_policy(deps);
+    character::register_file_policy(deps);
+    persona::register_file_policy(deps);
+    chat::register_file_policy(deps);
+}
+
 pub async fn start_server(
     config: Arc<Config>,
     connection: DatabaseConnection,
@@ -31,10 +38,12 @@ pub async fn start_server(
         db: connection.clone(),
         event_bus,
         socket: io,
+        file_scope_registry: Default::default(),
     };
 
     user::create_master_user(&deps).await;
 
+    register_file_policies(&deps);
     register_event_handlers(&deps);
 
     let app = build_router(&deps, socketio_layer);

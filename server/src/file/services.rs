@@ -1,7 +1,6 @@
-pub mod access;
-pub mod avatar;
-pub mod bind;
+pub mod avatar_update;
 pub mod create;
-pub mod filename;
 pub mod get;
 pub mod policy;
+pub mod rebind;
+pub mod registry;
