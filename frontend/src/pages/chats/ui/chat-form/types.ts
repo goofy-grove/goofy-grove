@@ -1,6 +1,8 @@
+import type { AvatarChange } from '@shared/ui';
+
 export type ChatFormValues = {
   name: string;
-  avatarFile?: File;
+  avatarChange: AvatarChange;
 };
 
 export type ChatFormProps = {

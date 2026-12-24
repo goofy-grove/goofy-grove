@@ -50,10 +50,17 @@
     stroke-width: 1;
   }
 
-  &__portrait > .button {
+  &__portrait-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     width: 100%;
-    font-size: var(--text-sm);
-    border: 1px solid var(--border-default);
+
+    .button {
+      width: 100%;
+      font-size: var(--text-sm);
+      border: 1px solid var(--border-default);
+    }
   }
 
   &__hint {
@@ -135,13 +142,18 @@
     }
 
     &__eyebrow,
-    &__portrait > .button,
+    &__portrait-actions,
     &__hint {
       grid-column: 2;
     }
 
-    &__portrait > .button {
+    &__portrait-actions {
+      align-items: flex-start;
       width: fit-content;
+
+      .button {
+        width: fit-content;
+      }
     }
 
     &__hint {

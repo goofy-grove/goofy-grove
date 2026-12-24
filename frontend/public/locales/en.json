@@ -104,6 +104,8 @@
     "portrait": "Portrait",
     "add_portrait": "Add photo",
     "change_portrait": "Change photo",
+    "remove_portrait": "Remove avatar",
+    "reset_portrait": "Reset",
     "portrait_hint": "JPG, PNG or GIF. You can add one later.",
     "character_heading": "Meet your character",
     "character_hint": "Start with a name, then add personality and a backstory.",

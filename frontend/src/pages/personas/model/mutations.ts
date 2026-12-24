@@ -5,6 +5,7 @@ import { useAuthStore } from '@entities/auth';
 
 import { api, ApiRequestError } from '@shared/api';
 import type { Persona } from '@shared/api';
+import type { AvatarChange } from '@shared/ui';
 
 import { PERSONAS_QUERY_KEY } from './constants';
 
@@ -13,23 +14,23 @@ export const useCreatePersonaMutation = () =>
     mutationFn: async ({
       name,
       description,
-      avatarFile,
+      avatarChange,
     }: {
       name: string;
       description: string;
-      avatarFile?: File | null;
+      avatarChange: AvatarChange;
     }) => {
-      const created = await api.personas.create(name, description);
+      const created = await api.personas.create({ name, description });
 
       if (created.error) {
         return created;
       }
 
-      if (!avatarFile) {
+      if (avatarChange.type !== 'upload') {
         return created;
       }
 
-      return api.personas.putAvatar(created.data.uid, avatarFile);
+      return api.personas.putAvatar(created.data.uid, avatarChange.file);
     },
 
     onMutate: async ({ name, description }, context) => {
@@ -91,27 +92,28 @@ export const useUpdatePersonaMutation = () =>
       uid,
       name,
       description,
-      avatarFile,
+      avatarChange,
     }: {
       uid: string;
       name: string;
       description: string;
-      avatarFile?: File | null;
+      avatarChange: AvatarChange;
     }) => {
       const updated = await api.personas.update(uid, {
         name,
         description,
+        ...(avatarChange.type === 'remove' ? { avatar_uid: null } : {}),
       });
 
       if (updated.error) {
         return updated;
       }
 
-      if (!avatarFile) {
+      if (avatarChange.type !== 'upload') {
         return updated;
       }
 
-      return api.personas.putAvatar(uid, avatarFile);
+      return api.personas.putAvatar(uid, avatarChange.file);
     },
 
     onMutate: async ({ uid, name, description }, context) => {

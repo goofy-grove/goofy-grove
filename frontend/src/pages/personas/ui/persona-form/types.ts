@@ -1,7 +1,9 @@
+import type { AvatarChange } from '@shared/ui';
+
 export type PersonaFormValues = {
   name: string;
   description: string;
-  avatarFile?: File;
+  avatarChange: AvatarChange;
 };
 
 export type PersonaFormProps = {

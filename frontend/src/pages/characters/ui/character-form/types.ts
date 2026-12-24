@@ -1,7 +1,9 @@
+import type { AvatarChange } from '@shared/ui';
+
 export type CharacterFormValues = {
   name: string;
   description: string;
-  avatarFile?: File;
+  avatarChange: AvatarChange;
 };
 
 export type CharacterFormProps = {
@@ -10,7 +12,6 @@ export type CharacterFormProps = {
   submitLabel: string;
   errorMessage?: string;
   avatarUid?: string;
-  avatarPreviewUrl?: string;
 
   onCancel: () => void;
   onSubmit: (values: CharacterFormValues) => void;

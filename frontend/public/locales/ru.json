@@ -104,6 +104,8 @@
     "portrait": "Портрет",
     "add_portrait": "Добавить фото",
     "change_portrait": "Заменить фото",
+    "remove_portrait": "Удалить аватар",
+    "reset_portrait": "Сбросить",
     "portrait_hint": "JPG, PNG или GIF. Можно добавить позже.",
     "character_heading": "Знакомьтесь, ваш герой",
     "character_hint": "Начните с имени, а затем добавьте характер и историю.",

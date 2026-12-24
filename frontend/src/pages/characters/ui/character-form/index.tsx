@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Input, useObjectUrl } from '@shared/ui';
+import { Input, useAvatarChange } from '@shared/ui';
 import { Form } from '@shared/ui/form';
 
 import type { CharacterFormProps } from './types';
@@ -15,19 +15,27 @@ export const CharacterForm: FC<CharacterFormProps> = ({
   submitLabel,
   errorMessage,
   avatarUid,
-  avatarPreviewUrl,
   onSubmit,
   onCancel,
 }) => {
   const { t } = useTranslation();
   const [name, setName] = useState(initialValues.name);
   const [description, setDescription] = useState(initialValues.description);
-  const [avatarFile, setAvatarFile] = useState<File>();
-  const selectedAvatarPreviewUrl = useObjectUrl(avatarFile);
+
+  const {
+    avatarChange,
+    avatarPreviewUrl,
+    avatarUid: resolvedAvatarUid,
+    canRemove,
+    canReset,
+    remove,
+    reset,
+    selectFile,
+  } = useAvatarChange(avatarUid);
 
   const handleSubmit = () => {
     if (!isPending) {
-      onSubmit({ name, description, avatarFile });
+      onSubmit({ name, description, avatarChange });
     }
   };
 
@@ -35,15 +43,17 @@ export const CharacterForm: FC<CharacterFormProps> = ({
     <Form
       isPending={isPending}
       errorMessage={errorMessage}
-      avatarUid={avatarUid}
-      avatarPreviewUrl={selectedAvatarPreviewUrl ?? avatarPreviewUrl}
+      avatarUid={resolvedAvatarUid}
+      avatarPreviewUrl={avatarPreviewUrl}
       submitLabel={submitLabel}
       headingText={t('forms.character_heading')}
       headingHint={t('forms.character_hint')}
       hasPortrait
       onSubmit={handleSubmit}
       onCancel={onCancel}
-      onPortraitChange={setAvatarFile}
+      onPortraitChange={selectFile}
+      onPortraitRemove={canRemove ? remove : undefined}
+      onPortraitReset={canReset ? reset : undefined}
     >
       <Input
         name="name"

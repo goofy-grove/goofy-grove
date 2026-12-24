@@ -66,12 +66,11 @@ function CharacterEditor({
           description: character.description ?? '',
         }}
         avatarUid={character.avatarUid ?? undefined}
-        avatarPreviewUrl={character.previewUrl}
         isPending={false}
         submitLabel={t('save')}
         onCancel={onClose}
-        onSubmit={({ name, description, avatarFile }) => {
-          if (avatarFile) {
+        onSubmit={({ name, description, avatarChange }) => {
+          if (avatarChange.type === 'upload') {
             const reader = new FileReader();
 
             reader.onload = () => {
@@ -82,7 +81,10 @@ function CharacterEditor({
               onSave({ name, description, previewUrl: reader.result });
               onClose();
             };
-            reader.readAsDataURL(avatarFile);
+            reader.readAsDataURL(avatarChange.file);
+          } else if (avatarChange.type === 'remove') {
+            onSave({ name, description, previewUrl: undefined });
+            onClose();
           } else {
             onSave({ name, description });
             onClose();

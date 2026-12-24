@@ -15,4 +15,6 @@ export type FormProps = PropsWithChildren<{
   onSubmit?: () => void;
   onCancel?: () => void;
   onPortraitChange?: (file: File) => void;
+  onPortraitRemove?: () => void;
+  onPortraitReset?: () => void;
 }>;

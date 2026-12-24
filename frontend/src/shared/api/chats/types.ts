@@ -11,6 +11,12 @@ export type ChatMember = z.infer<typeof ChatMemberSchema>;
 
 export type ChatCharacterDto = z.infer<typeof ChatCharacterSchema>;
 
-export type UpdateChatPayload = {
+export type CreateChatPayload = {
   name: string;
+  avatar_uid?: string;
+};
+
+export type UpdateChatPayload = {
+  name?: string;
+  avatar_uid?: string | null;
 };

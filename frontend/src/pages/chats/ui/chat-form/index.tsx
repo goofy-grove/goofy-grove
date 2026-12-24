@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Input, useObjectUrl } from '@shared/ui';
+import { Input, useAvatarChange } from '@shared/ui';
 import { Form } from '@shared/ui/form';
 
 import type { ChatFormProps } from './types';
@@ -18,12 +18,21 @@ export const ChatForm: FC<ChatFormProps> = ({
 }) => {
   const { t } = useTranslation();
   const [name, setName] = useState(initialValues.name);
-  const [avatarFile, setAvatarFile] = useState<File>();
-  const avatarPreviewUrl = useObjectUrl(avatarFile);
+
+  const {
+    avatarChange,
+    avatarPreviewUrl,
+    avatarUid: resolvedAvatarUid,
+    canRemove,
+    canReset,
+    remove,
+    reset,
+    selectFile,
+  } = useAvatarChange(avatarUid);
 
   const handleSubmit = () => {
     if (!isPending) {
-      onSubmit({ name, avatarFile });
+      onSubmit({ name, avatarChange });
     }
   };
 
@@ -31,7 +40,7 @@ export const ChatForm: FC<ChatFormProps> = ({
     <Form
       isPending={isPending}
       errorMessage={errorMessage}
-      avatarUid={avatarUid}
+      avatarUid={resolvedAvatarUid}
       avatarPreviewUrl={avatarPreviewUrl}
       submitLabel={submitLabel}
       headingText={t('forms.chat_heading')}
@@ -39,7 +48,9 @@ export const ChatForm: FC<ChatFormProps> = ({
       hasPortrait
       onSubmit={handleSubmit}
       onCancel={onCancel}
-      onPortraitChange={setAvatarFile}
+      onPortraitChange={selectFile}
+      onPortraitRemove={canRemove ? remove : undefined}
+      onPortraitReset={canReset ? reset : undefined}
     >
       <Input
         name="name"

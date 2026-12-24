@@ -1,4 +1,9 @@
-import { IconCheck, IconPhotoPlus } from '@tabler/icons-react';
+import {
+  IconCheck,
+  IconPhotoPlus,
+  IconRestore,
+  IconTrash,
+} from '@tabler/icons-react';
 import { useRef, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -23,10 +28,13 @@ export const Form: FC<FormProps> = ({
   onSubmit,
   onCancel,
   onPortraitChange,
+  onPortraitRemove,
+  onPortraitReset,
   children,
 }) => {
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const hasAvatarImage = Boolean(avatarUid || avatarPreviewUrl);
 
   const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
@@ -63,18 +71,44 @@ export const Form: FC<FormProps> = ({
               alt={t('forms.portrait')}
             />
 
-            <Button
-              variant="ghost"
-              disabled={isPending}
-              leftIcon={<IconPhotoPlus size={18} />}
-              onClick={() => fileInputRef.current?.click()}
-            >
-              {t(
-                avatarUid || avatarPreviewUrl
-                  ? 'forms.change_portrait'
-                  : 'forms.add_portrait',
+            <div className="app-form__portrait-actions">
+              <Button
+                variant="ghost"
+                disabled={isPending}
+                leftIcon={<IconPhotoPlus size={18} />}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                {t(
+                  hasAvatarImage
+                    ? 'forms.change_portrait'
+                    : 'forms.add_portrait',
+                )}
+              </Button>
+
+              {onPortraitRemove && hasAvatarImage && (
+                <Button
+                  variant="ghost"
+                  color="error"
+                  disabled={isPending}
+                  leftIcon={<IconTrash size={18} />}
+                  onClick={onPortraitRemove}
+                >
+                  {t('forms.remove_portrait')}
+                </Button>
               )}
-            </Button>
+
+              {onPortraitReset && (
+                <Button
+                  variant="ghost"
+                  color="error"
+                  disabled={isPending}
+                  leftIcon={<IconRestore size={18} />}
+                  onClick={onPortraitReset}
+                >
+                  {t('forms.reset_portrait')}
+                </Button>
+              )}
+            </div>
 
             <input
               ref={fileInputRef}

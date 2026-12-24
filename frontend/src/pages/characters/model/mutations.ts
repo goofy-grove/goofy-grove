@@ -5,6 +5,7 @@ import { useAuthStore } from '@entities/auth';
 
 import { api, ApiRequestError } from '@shared/api';
 import type { Character } from '@shared/api';
+import type { AvatarChange } from '@shared/ui';
 
 import { CHARACTERS_QUERY_KEY } from './constants';
 
@@ -13,23 +14,23 @@ export const useCreateCharacterMutation = () =>
     mutationFn: async ({
       name,
       description,
-      avatarFile,
+      avatarChange,
     }: {
       name: string;
       description: string;
-      avatarFile?: File | null;
+      avatarChange: AvatarChange;
     }) => {
-      const created = await api.characters.create(name, description);
+      const created = await api.characters.create({ name, description });
 
       if (created.error) {
         return created;
       }
 
-      if (!avatarFile) {
+      if (avatarChange.type !== 'upload') {
         return created;
       }
 
-      return api.characters.putAvatar(created.data.uid, avatarFile);
+      return api.characters.putAvatar(created.data.uid, avatarChange.file);
     },
 
     onMutate: async ({ name, description }, context) => {
@@ -93,27 +94,28 @@ export const useUpdateCharacterMutation = () =>
       uid,
       name,
       description,
-      avatarFile,
+      avatarChange,
     }: {
       uid: string;
       name: string;
       description: string;
-      avatarFile?: File | null;
+      avatarChange: AvatarChange;
     }) => {
       const updated = await api.characters.update(uid, {
         name,
         description,
+        ...(avatarChange.type === 'remove' ? { avatar_uid: null } : {}),
       });
 
       if (updated.error) {
         return updated;
       }
 
-      if (!avatarFile) {
+      if (avatarChange.type !== 'upload') {
         return updated;
       }
 
-      return api.characters.putAvatar(uid, avatarFile);
+      return api.characters.putAvatar(uid, avatarChange.file);
     },
 
     onMutate: async ({ uid, name, description }, context) => {

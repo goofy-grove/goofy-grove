@@ -3,10 +3,12 @@ import { withValidation } from '@shared/api/common';
 
 import { CharacterSchema } from './schema';
 
+import type { CreateCharacterPayload } from './types';
+
 export const create = withValidation(
   CharacterSchema,
-  async (name: string, description: string) => {
-    const response = await api.post('/characters', { name, description });
+  async (payload: CreateCharacterPayload) => {
+    const response = await api.post('/characters', payload);
 
     return response.data as unknown;
   },

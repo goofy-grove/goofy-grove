@@ -3,8 +3,13 @@ import { withValidation } from '@shared/api/common';
 
 import { ChatSchema } from './schema';
 
-export const create = withValidation(ChatSchema, async (name: string) => {
-  const response = await api.post('/chats', { name });
+import type { CreateChatPayload } from './types';
 
-  return response.data as unknown;
-});
+export const create = withValidation(
+  ChatSchema,
+  async (payload: CreateChatPayload) => {
+    const response = await api.post('/chats', payload);
+
+    return response.data as unknown;
+  },
+);
