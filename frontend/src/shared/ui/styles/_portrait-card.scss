@@ -21,8 +21,8 @@
   &__avatar.avatar {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
-    border-radius: var(--radius-md);
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-avatar);
     background: var(--bg-accent-muted);
     color: var(--grove-lilac);
     border: 1px solid color-mix(in srgb, var(--grove-lilac) 18%, transparent);

@@ -25,7 +25,7 @@
     aspect-ratio: 1;
     flex-shrink: 0;
     overflow: hidden;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-avatar);
     background: var(--grove-forest);
     border: 1px solid color-mix(in srgb, var(--grove-lilac) 18%, transparent);
 
@@ -149,7 +149,7 @@
     overflow: hidden;
     place-items: center;
     border: 2px solid var(--bg-panel);
-    border-radius: 50%;
+    border-radius: var(--radius-avatar);
     background: var(--bg-accent-muted);
     color: var(--grove-lilac);
     font-size: var(--text-xs);

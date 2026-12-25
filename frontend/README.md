@@ -104,6 +104,9 @@ the component/module folder by default and lift them to the slice/feature `const
 several modules on that level need the same value. Do not collect unrelated constants in one global
 file.
 
+Avatars are always 1:1. All avatar containers use the shared `--radius-avatar` token so the
+rounded-square shape stays consistent across cards, chats, and the crop editor.
+
 The existing format/lint/style commands include `src`, `stories`, and `.storybook`. Storybook
 source/configuration is included in TypeScript project configuration. These commands were not run as
 part of this refactor; validation is manual for now.

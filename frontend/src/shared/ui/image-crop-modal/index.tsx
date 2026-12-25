@@ -1,8 +1,8 @@
 import { IconCheck } from '@tabler/icons-react';
 import { useRef, useState, type FC } from 'react';
 import {
-  CircleStencil,
   Cropper,
+  RectangleStencil,
   type CropperRef,
 } from 'react-advanced-cropper';
 import { useTranslation } from 'react-i18next';
@@ -16,7 +16,7 @@ import { Modal } from '@shared/ui/modal';
 import { Text } from '@shared/ui/text';
 
 import { canvasToFile } from './canvas-to-file';
-import { OUTPUT_SIZE } from './constants';
+import { CROP_STENCIL_PROPS, OUTPUT_SIZE } from './constants';
 
 import type { ImageCropModalProps } from './types';
 
@@ -95,7 +95,8 @@ export const ImageCropModal: FC<ImageCropModalProps> = ({
               ref={cropperRef}
               src={imageUrl}
               className="image-crop-modal__cropper"
-              stencilComponent={CircleStencil}
+              stencilComponent={RectangleStencil}
+              stencilProps={CROP_STENCIL_PROPS}
               onReady={handleReady}
               onError={handleError}
             />

@@ -5,7 +5,7 @@
   flex-shrink: 0;
   width: 40px;
   height: 40px;
-  border-radius: 13px;
+  border-radius: var(--radius-avatar);
   background: var(--bg-hover);
   color: var(--grove-lime);
   font-weight: var(--font-black);
@@ -19,7 +19,6 @@
   &--small {
     width: 28px;
     height: 28px;
-    border-radius: 9px;
     font-size: var(--text-sm);
   }
 }

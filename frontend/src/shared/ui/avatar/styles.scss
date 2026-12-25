@@ -4,7 +4,7 @@
   justify-content: center;
 
   overflow: hidden;
-  border-radius: 100%;
+  border-radius: var(--radius-avatar);
 
   background-color: var(--bg-surface);
   border: 1px solid var(--border-default);
@@ -15,7 +15,7 @@
     background-color: transparent;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
   }
 
   &.small {
