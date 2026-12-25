@@ -36,6 +36,23 @@
     border: 2px solid rgba(255, 255, 255, 0.2);
   }
 
+  &__handler {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--grove-forest);
+    border-radius: var(--radius-full);
+    background: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    transition:
+      background-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  &__handler--hover {
+    background: var(--accent-hover);
+    box-shadow: 0 0 0 4px var(--accent-glow-strong);
+  }
+
   &__hint {
     margin: 0;
 

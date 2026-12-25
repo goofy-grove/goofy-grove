@@ -21,6 +21,10 @@ export const CROP_STENCIL_PROPS = {
     east: false,
     south: false,
   },
+  handlerClassNames: {
+    default: 'image-crop-modal__handler',
+    hover: 'image-crop-modal__handler--hover',
+  },
   overlayClassName: 'image-crop-modal__overlay',
   previewClassName: 'image-crop-modal__preview',
 };
