@@ -8,6 +8,8 @@ import { users } from './user';
 
 export * from './common';
 export * from './socket';
+export { FILE_SCOPES } from './files';
+export type { FileScope } from './files';
 export type { Character } from './characters';
 export type { Persona } from './personas';
 export type { User } from './user';

@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Input, useAvatarChange } from '@shared/ui';
+import { useAvatarChange } from '@features/avatar-change';
+
+import { Input } from '@shared/ui';
 import { Form } from '@shared/ui/form';
 
 import type { PersonaFormProps } from './types';

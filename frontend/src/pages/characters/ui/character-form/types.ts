@@ -1,4 +1,4 @@
-import type { AvatarChange } from '@shared/ui';
+import type { AvatarChange } from '@features/avatar-change';
 
 export type CharacterFormValues = {
   name: string;

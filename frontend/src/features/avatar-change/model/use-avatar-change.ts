@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { useObjectUrl } from '@shared/ui/hooks/use-object-url';
+import { useObjectUrl } from '@shared/ui/hooks';
 
 import type { AvatarChange } from './types';
 

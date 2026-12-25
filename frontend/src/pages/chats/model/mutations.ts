@@ -1,10 +1,11 @@
 import { useMutation } from '@tanstack/react-query';
 import { v7 } from 'uuid';
 
+import type { AvatarChange } from '@features/avatar-change';
+
 import { useAuthStore } from '@entities/auth';
 
 import { api, ApiRequestError, type Chat } from '@shared/api';
-import type { AvatarChange } from '@shared/ui';
 
 import { CHATS_QUERY_KEY } from './constants';
 
