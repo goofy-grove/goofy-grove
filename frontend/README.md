@@ -99,6 +99,11 @@ native button props/ref and supports `compact` size. Chat DTOs follow the server
 [chat previews](stories/chat/README.md) for adapters, content encoding, and deferred API
 integration.
 
+Constants always live in a dedicated `constants.ts` next to the code that uses them. Keep them in
+the component/module folder by default and lift them to the slice/feature `constants.ts` only when
+several modules on that level need the same value. Do not collect unrelated constants in one global
+file.
+
 The existing format/lint/style commands include `src`, `stories`, and `.storybook`. Storybook
 source/configuration is included in TypeScript project configuration. These commands were not run as
 part of this refactor; validation is manual for now.

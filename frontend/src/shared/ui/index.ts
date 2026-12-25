@@ -8,6 +8,7 @@ export * from './file-avatar';
 export * from './header';
 export * from './hooks';
 export * from './icons';
+export * from './image-crop-modal';
 export * from './input';
 export * from './modal';
 export * from './select';
