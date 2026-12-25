@@ -33,7 +33,7 @@ const refresh = async () => {
   const result = await refreshTokens();
 
   if (result.error) {
-    throw new Error(result.data.code);
+    throw result.data;
   }
 
   updateAuthState(result.data.token, result.data.exp);

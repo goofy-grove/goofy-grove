@@ -15,7 +15,7 @@ export const useChatsQuery = () =>
       const response = await api.chats.getAll();
 
       if (response.error) {
-        throw new Error('Failed to fetch chats');
+        throw response.data;
       }
 
       return response.data;
@@ -33,7 +33,7 @@ export const useMessagesQuery = (chatUid: string) =>
       });
 
       if (response.error) {
-        throw new Error('Failed to fetch chats');
+        throw response.data;
       }
 
       return response.data;

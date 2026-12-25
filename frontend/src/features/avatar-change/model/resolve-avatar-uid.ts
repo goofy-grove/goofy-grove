@@ -1,4 +1,4 @@
-import { api, ApiRequestError, type FileScope } from '@shared/api';
+import { api, type FileScope } from '@shared/api';
 
 import type { AvatarChange } from './types';
 
@@ -6,7 +6,7 @@ const uploadAvatar = async (scope: FileScope, file: File): Promise<string> => {
   const response = await api.files.upload(scope, file);
 
   if (response.error) {
-    throw new ApiRequestError(response.data);
+    throw response.data;
   }
 
   return response.data.uid;

@@ -15,7 +15,7 @@ export const usePersonasQuery = () =>
       const response = await api.personas.getAll();
 
       if (response.error) {
-        throw new Error('Failed to fetch personas');
+        throw response.data;
       }
 
       return response.data;

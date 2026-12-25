@@ -1,10 +1,13 @@
 import * as z from 'zod';
 
-import { ApiErrorDataSchema } from './api-error-data';
+const RawApiErrorDataSchema = z.object({
+  code: z.string(),
+  params: z.record(z.string(), z.unknown()).optional(),
+});
 
 export const ResponseErrorSchema = z.object({
   error: z.literal(true),
-  data: ApiErrorDataSchema,
+  data: RawApiErrorDataSchema,
 });
 
 export const ResponseOkSchema = z.object({

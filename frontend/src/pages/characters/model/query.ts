@@ -15,7 +15,7 @@ export const useCharactersQuery = () =>
       const response = await api.characters.getAll();
 
       if (response.error) {
-        throw new Error('Failed to fetch characters');
+        throw response.data;
       }
 
       return response.data;

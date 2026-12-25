@@ -12,7 +12,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const currentUser = await api.users.getMe();
 
     if (currentUser.error) {
-      throw new Error(currentUser.data.code);
+      throw currentUser.data;
     }
 
     loginUser(currentUser.data);
@@ -24,7 +24,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     if (currentUser.error) {
       logoutUser();
 
-      throw new Error(currentUser.data.code);
+      throw currentUser.data;
     }
 
     loginUser(currentUser.data);

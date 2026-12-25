@@ -1,7 +1,13 @@
 import { isAxiosError } from 'axios';
 import * as z from 'zod';
 
-import { ResponseErrorSchema, ResponseOkSchema } from './schemas';
+import {
+  KnownApiRequestError,
+  UnknownApiRequestError,
+} from '@shared/api/common/api-request-error';
+
+import { ApiErrorDataSchema } from './api-error-data';
+import { ResponseErrorSchema } from './schemas';
 
 import type { ApiFunction } from './types';
 
@@ -15,14 +21,20 @@ export const withValidation = <
   schema: Schema,
   fn: ApiFn,
 ) => {
-  const ResponseSchema = z.discriminatedUnion('error', [
-    ResponseOkSchema.extend({ data: schema }),
-    ResponseErrorSchema,
-  ]);
+  const OkResponseSchema = z.object({
+    error: z.literal(false),
+    data: schema,
+  });
 
   return async (
     ...args: Parameters<ApiFn>
-  ): Promise<z.infer<typeof ResponseSchema>> => {
+  ): Promise<
+    | z.infer<typeof OkResponseSchema>
+    | {
+        error: true;
+        data: KnownApiRequestError | UnknownApiRequestError;
+      }
+  > => {
     let fnResult: unknown;
 
     try {
@@ -35,8 +47,19 @@ export const withValidation = <
       fnResult = error.response?.data;
     }
 
-    const result = ResponseSchema.parse(fnResult);
+    const errorResult = ResponseErrorSchema.safeParse(fnResult);
 
-    return result;
+    if (errorResult.success) {
+      const knownError = ApiErrorDataSchema.safeParse(errorResult.data.data);
+
+      return {
+        error: true,
+        data: knownError.success
+          ? new KnownApiRequestError(knownError.data)
+          : new UnknownApiRequestError(errorResult.data.data),
+      };
+    }
+
+    return OkResponseSchema.parse(fnResult);
   };
 };

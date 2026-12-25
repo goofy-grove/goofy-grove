@@ -9,7 +9,7 @@ import {
 
 import { useAuthStore } from '@entities/auth';
 
-import { api, ApiRequestError, FILE_SCOPES, type Chat } from '@shared/api';
+import { api, FILE_SCOPES, type Chat } from '@shared/api';
 
 import { CHATS_QUERY_KEY } from './constants';
 
@@ -88,7 +88,7 @@ export const useCreateChatMutation = () =>
             [],
         );
 
-        throw new ApiRequestError(result.data);
+        throw result.data;
       }
 
       context.client.setQueryData<Chat[]>(
@@ -153,7 +153,7 @@ export const useUpdateChatMutation = () =>
           onMutateResult || [],
         );
 
-        throw new ApiRequestError(result.data);
+        throw result.data;
       }
 
       context.client.setQueryData<Chat[]>(
@@ -198,7 +198,7 @@ export const useDeleteChatMutation = () =>
           onMutateResult || [],
         );
 
-        throw new ApiRequestError(result.data);
+        throw result.data;
       }
     },
   });

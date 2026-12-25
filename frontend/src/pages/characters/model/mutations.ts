@@ -9,7 +9,7 @@ import {
 
 import { useAuthStore } from '@entities/auth';
 
-import { api, ApiRequestError, FILE_SCOPES } from '@shared/api';
+import { api, FILE_SCOPES } from '@shared/api';
 import type { Character } from '@shared/api';
 
 import { CHARACTERS_QUERY_KEY } from './constants';
@@ -79,7 +79,7 @@ export const useCreateCharacterMutation = () =>
             [],
         );
 
-        throw new ApiRequestError(result.data);
+        throw result.data;
       }
 
       context.client.setQueryData<Character[]>(
@@ -150,7 +150,7 @@ export const useUpdateCharacterMutation = () =>
           onMutateResult || [],
         );
 
-        throw new ApiRequestError(result.data);
+        throw result.data;
       }
 
       context.client.setQueryData<Character[]>(
@@ -195,7 +195,7 @@ export const useDeleteCharacterMutation = () =>
           onMutateResult || [],
         );
 
-        throw new ApiRequestError(result.data);
+        throw result.data;
       }
     },
   });

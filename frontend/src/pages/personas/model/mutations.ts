@@ -9,7 +9,7 @@ import {
 
 import { useAuthStore } from '@entities/auth';
 
-import { api, ApiRequestError, FILE_SCOPES } from '@shared/api';
+import { api, FILE_SCOPES } from '@shared/api';
 import type { Persona } from '@shared/api';
 
 import { PERSONAS_QUERY_KEY } from './constants';
@@ -77,7 +77,7 @@ export const useCreatePersonaMutation = () =>
             old?.filter((persona) => persona.uid !== onMutateResult.uid) || [],
         );
 
-        throw new ApiRequestError(result.data);
+        throw result.data;
       }
 
       context.client.setQueryData<Persona[]>(
@@ -146,7 +146,7 @@ export const useUpdatePersonaMutation = () =>
           onMutateResult || [],
         );
 
-        throw new ApiRequestError(result.data);
+        throw result.data;
       }
 
       context.client.setQueryData<Persona[]>(
@@ -191,7 +191,7 @@ export const useDeletePersonaMutation = () =>
           onMutateResult || [],
         );
 
-        throw new ApiRequestError(result.data);
+        throw result.data;
       }
     },
   });

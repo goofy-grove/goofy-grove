@@ -1,12 +1,22 @@
-import type { ApiErrorData } from './validation';
+import type { KnownApiErrorData, RawApiErrorData } from './validation/types';
 import type { TFunction } from 'i18next';
 
-export class ApiRequestError extends Error {
-  readonly data: ApiErrorData;
+export class KnownApiRequestError extends Error {
+  readonly data: KnownApiErrorData;
 
-  constructor(data: ApiErrorData) {
+  constructor(data: KnownApiErrorData) {
     super(data.code);
-    this.name = 'ApiRequestError';
+    this.name = 'KnownApiRequestError';
+    this.data = data;
+  }
+}
+
+export class UnknownApiRequestError extends Error {
+  readonly data: RawApiErrorData;
+
+  constructor(data: RawApiErrorData) {
+    super(data.code);
+    this.name = 'UnknownApiRequestError';
     this.data = data;
   }
 }
@@ -32,14 +42,20 @@ const formatBytes = (bytes: number): string => {
 };
 
 export const getApiErrorMessage = (error: unknown, t: TFunction): string => {
-  if (!(error instanceof ApiRequestError)) {
+  if (error instanceof UnknownApiRequestError) {
     return t('common.errors.save_failed');
   }
 
-  switch (error.data.code) {
+  if (!(error instanceof KnownApiRequestError)) {
+    return t('common.errors.save_failed');
+  }
+
+  const data = error.data;
+
+  switch (data.code) {
     case 'file_invalid_size':
       return t('common.errors.file_too_large', {
-        maxSize: formatBytes(error.data.params.max_size),
+        maxSize: formatBytes(data.params.max_size),
       });
     case 'file_invalid_content_type':
       return t('common.errors.file_invalid_type');
