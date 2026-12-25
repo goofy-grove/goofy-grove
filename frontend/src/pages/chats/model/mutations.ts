@@ -36,10 +36,9 @@ export const useCreateChatMutation = () =>
     onMutate: async ({ name }, context) => {
       await context.client.cancelQueries({ queryKey: [CHATS_QUERY_KEY] });
 
-      const currentUserId = useAuthStore.getState().currentUser?.uid;
-      const currentUsername = useAuthStore.getState().currentUser?.username;
+      const currentUser = useAuthStore.getState().currentUser;
 
-      if (!currentUserId || !currentUsername) {
+      if (!currentUser) {
         throw new Error('User is not logged in');
       }
 
@@ -49,13 +48,14 @@ export const useCreateChatMutation = () =>
         uid: chatUid,
         name,
         created_at: new Date(),
-        creator_uid: currentUserId,
+        creator_uid: currentUser.uid,
         avatar_uid: null,
         members: [
           {
-            uid: currentUserId,
+            uid: currentUser.uid,
             chat_uid: chatUid,
-            username: currentUsername,
+            username: currentUser.username,
+            avatar_uid: currentUser.avatar_uid,
             joined_at: new Date(),
           },
         ],
