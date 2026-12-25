@@ -10,7 +10,7 @@ import { VirtualTimeline } from '@pages/chats/ui/virtual-timeline';
 import { Avatar, useFileUrl } from '@shared/ui';
 
 import type { ChatViewProps } from './types';
-import type { CSSProperties, FC } from 'react';
+import type { FC } from 'react';
 
 import './styles.scss';
 
@@ -22,12 +22,6 @@ export const ChatView: FC<ChatViewProps> = (props) => {
   const activeCharacter = props.characters.find(
     (character) => character.id === props.generatingCharacterId,
   );
-
-  const background: CSSProperties | undefined = props.backgroundUrl
-    ? {
-        backgroundImage: `linear-gradient(rgba(16,29,23,.68), rgba(16,29,23,.86))`,
-      }
-    : undefined;
 
   useEffect(() => {
     const viewport = window.visualViewport;
@@ -48,7 +42,6 @@ export const ChatView: FC<ChatViewProps> = (props) => {
     <section
       ref={container}
       className={`chat-view ${props.backgroundUrl ? 'chat-view--background' : ''}`}
-      style={background}
     >
       <header className="chat-header">
         <div className="chat-header__mark">

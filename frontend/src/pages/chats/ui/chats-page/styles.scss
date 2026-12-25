@@ -1,4 +1,4 @@
-@use '@shared/ui/styles' as media;
+@use '@shared/ui/styles/media' as media;
 
 .chats-page {
   display: flex;
@@ -14,7 +14,7 @@
   }
 
   &__intro {
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     padding: 0 var(--chat-page-horizontal-padding);
     width: 100%;
     margin: 0 0 28px;
@@ -58,26 +58,26 @@
   }
 
   &__empty > h2 {
-    font-weight: var(--font-extrabold);
+    font-weight: var(--font-weight-extrabold);
   }
 
   &__empty > p {
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
   }
 
   &__badge {
     padding: 5px 12px;
     border-radius: 20px;
-    background: var(--bg-accent-muted);
-    color: var(--grove-lilac);
-    font-size: var(--text-xs);
-    font-weight: var(--font-extrabold);
+    background: var(--color-bg-accent-muted);
+    color: var(--color-accent-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-extrabold);
   }
 
   &__link {
-    color: var(--accent-primary);
+    color: var(--color-accent-primary);
     text-underline-offset: 5px;
-    font-weight: var(--font-extrabold);
+    font-weight: var(--font-weight-extrabold);
   }
 
   @include media.mobile-sm {
@@ -85,7 +85,7 @@
 
     &__intro {
       margin-bottom: 16px;
-      font-size: var(--text-sm);
+      font-size: var(--font-size-sm);
     }
 
     &__empty {

@@ -1,11 +1,11 @@
 .chat-role {
-  font-size: var(--text-xs);
-  font-weight: var(--font-extrabold);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-extrabold);
   letter-spacing: 0.2px;
-  color: var(--accent-primary);
+  color: var(--color-accent-primary);
   white-space: nowrap;
 
   &--character {
-    color: var(--grove-lilac);
+    color: var(--color-accent-secondary);
   }
 }

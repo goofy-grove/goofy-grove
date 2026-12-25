@@ -2,13 +2,13 @@
   width: 100%;
   min-width: 0;
   padding: 12px 14px;
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--color-border-default);
   border-radius: var(--radius-md);
 
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  font-size: var(--text-base);
-  line-height: var(--leading-normal);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
 
   &:disabled ~ label {
     pointer-events: none;
@@ -39,40 +39,36 @@
     min-width: 0;
 
     > label {
-      font-size: var(--text-sm);
-      font-weight: var(--font-extrabold);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-extrabold);
     }
   }
 
   &:hover:not(:disabled) {
-    background-color: var(--bg-hover);
+    background-color: var(--color-bg-hover);
   }
 
   &:focus:not(:disabled) {
     outline: none;
-    border-color: var(--accent-primary);
-    box-shadow: var(--modal-focus-ring);
-    background-color: var(--bg-hover);
+    border-color: var(--color-accent-primary);
+    box-shadow: var(--shadow-focus);
+    background-color: var(--color-bg-hover);
   }
 
   &::placeholder {
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
   }
 }
 
 textarea.input {
   resize: vertical;
-  height: calc(
-    var(--text-lg) * var(--leading-normal) * 4 /* lines */ + 8px * 2 + 1px
-  );
-  min-height: calc(
-    var(--text-lg) * var(--leading-normal) * 4 /* lines */ + 8px * 2 + 2px
-  );
+  height: calc(var(--font-size-lg) * var(--line-height-normal) * 4 + 17px);
+  min-height: calc(var(--font-size-lg) * var(--line-height-normal) * 4 + 18px);
 }
 
 .input-hint {
   margin: 0;
-  font-size: var(--text-sm);
+  font-size: var(--font-size-sm);
   line-height: 1.6;
-  color: var(--text-secondary);
+  color: var(--color-text-secondary);
 }

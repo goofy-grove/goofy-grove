@@ -16,7 +16,7 @@
 
   &__brand {
     font-size: 28px;
-    font-weight: var(--font-black);
+    font-weight: var(--font-weight-black);
     letter-spacing: -1px;
   }
 
@@ -28,17 +28,17 @@
 
   &__welcome h1 {
     font-size: clamp(32px, 4vw, 52px);
-    font-weight: var(--font-black);
+    font-weight: var(--font-weight-black);
     line-height: 1.12;
     letter-spacing: -1.5px;
     margin: 20px 0 16px;
   }
 
   &__welcome p {
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     max-width: 360px;
     margin: 0;
-    font-size: var(--text-lg);
+    font-size: var(--font-size-lg);
   }
 
   &__entry {
@@ -60,7 +60,7 @@
     }
 
     &__welcome p {
-      font-size: var(--text-base);
+      font-size: var(--font-size-base);
     }
   }
 }
@@ -73,7 +73,7 @@
     padding: 24px 28px 8px;
     border: 0;
     background: transparent;
-    font-weight: var(--font-extrabold);
+    font-weight: var(--font-weight-extrabold);
   }
 
   &__form {

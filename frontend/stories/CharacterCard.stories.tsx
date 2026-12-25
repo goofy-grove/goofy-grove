@@ -40,6 +40,7 @@ export const LongContent: Story = {
 export const WithoutDescription: Story = { args: { description: '' } };
 
 export const DirectActions: Story = {
+  args: { showActions: true },
   play: async ({ canvasElement, args }) => {
     const buttons = within(canvasElement).getAllByRole('button');
 

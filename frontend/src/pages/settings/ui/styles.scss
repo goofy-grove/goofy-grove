@@ -1,4 +1,4 @@
-@use '@shared/ui/styles' as media;
+@use '@shared/ui/styles/media' as media;
 
 .settings-page {
   display: flex;
@@ -9,7 +9,7 @@
   padding: 24px clamp(16px, 4vw, 56px);
 
   &__intro {
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     margin-top: -20px;
   }
 
@@ -20,8 +20,8 @@
     gap: 20px;
     padding: 28px;
     max-width: 640px;
-    background: var(--bg-panel);
-    border: 1px solid var(--border-default);
+    background: var(--color-bg-panel);
+    border: 1px solid var(--color-border-default);
     border-radius: 20px;
   }
 
@@ -30,7 +30,7 @@
 
     &__intro {
       margin-bottom: 16px;
-      font-size: var(--text-sm);
+      font-size: var(--font-size-sm);
     }
   }
 }

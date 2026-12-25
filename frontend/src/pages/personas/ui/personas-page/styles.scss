@@ -1,4 +1,4 @@
-@use '@shared/ui/styles' as media;
+@use '@shared/ui/styles/media' as media;
 
 .personas-page {
   display: flex;
@@ -8,7 +8,7 @@
   padding: 24px clamp(16px, 4vw, 56px);
 
   &__intro {
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     margin: 0 0 28px;
     max-width: 650px;
   }
@@ -37,14 +37,14 @@
 
   &__empty .text:last-child {
     max-width: 360px;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
   }
   @include media.mobile-sm {
     padding-top: 12px;
 
     &__intro {
       margin-bottom: 16px;
-      font-size: var(--text-sm);
+      font-size: var(--font-size-sm);
     }
 
     &__empty {

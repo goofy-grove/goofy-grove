@@ -1,0 +1,5 @@
+:where(:root) {
+  --motion-duration-fast: 160ms;
+  --motion-duration-smooth: 180ms;
+  --motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}

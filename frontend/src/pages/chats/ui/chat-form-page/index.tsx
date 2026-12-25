@@ -1,22 +1,19 @@
-import { IconArrowLeft } from '@tabler/icons-react';
 import { useNavigate } from '@tanstack/react-router';
 import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {
-  useCreateChatMutation,
   useChatsQuery,
+  useCreateChatMutation,
   useUpdateChatMutation,
 } from '@pages/chats/model';
 import { ChatForm } from '@pages/chats/ui/chat-form';
 import type { ChatFormValues } from '@pages/chats/ui/chat-form/types';
 
 import { getApiErrorMessage } from '@shared/api';
-import { Button, IconLoader, Text } from '@shared/ui';
+import { FormLayout } from '@shared/ui';
 
 import type { ChatFormPageProps } from './types';
-
-import './styles.scss';
 
 export const ChatFormPage: FC<ChatFormPageProps> = ({ mode, uid }) => {
   const { t } = useTranslation();
@@ -44,62 +41,40 @@ export const ChatFormPage: FC<ChatFormPageProps> = ({ mode, uid }) => {
   };
 
   const chat = mode === 'edit' ? data?.find((item) => item.uid === uid) : null;
-
-  if (mode === 'edit' && isLoading) {
-    return (
-      <div className="chat-form-page__loader">
-        <IconLoader size={64} isAnimated />
-      </div>
-    );
-  }
-
-  if (mode === 'edit' && !chat) {
-    return (
-      <div className="chat-form-page scrollbar">
-        <Text>{t('chat.not_found')}</Text>
-
-        <Button onClick={() => void navigate({ to: '/chats' })}>
-          {t('common.back')}
-        </Button>
-      </div>
-    );
-  }
+  const isPageLoading = isEditMode && isLoading;
+  const isNotFound = isEditMode && !chat;
+  const canRenderForm = !isPageLoading && !isNotFound;
 
   return (
-    <div className="chat-form-page scrollbar">
-      <div className="chat-form-page__header">
-        <Text tag="h2">
-          {isEditMode ? t('chat.edit_title') : t('chat.create_title')}
-        </Text>
-
-        <Button
-          variant="ghost"
-          disabled={mutation.isPending}
-          leftIcon={<IconArrowLeft size={18} />}
-          onClick={handleBack}
-        >
-          {t('common.back')}
-        </Button>
-      </div>
-
-      <p className="chat-form-page__intro">{t('forms.chat_intro')}</p>
-
-      <ChatForm
-        key={isEditMode ? chat!.uid : 'create'}
-        initialValues={{
-          name: chat?.name ?? '',
-        }}
-        avatarUid={chat?.avatar_uid || undefined}
-        isPending={mutation.isPending}
-        errorMessage={
-          mutation.isError ? getApiErrorMessage(mutation.error, t) : undefined
-        }
-        submitLabel={
-          isEditMode ? t('forms.save_changes') : t('chat.create_title')
-        }
-        onSubmit={handleSubmit}
-        onCancel={handleBack}
-      />
-    </div>
+    <FormLayout
+      className="chat-form-page"
+      title={isEditMode ? t('chat.edit_title') : t('chat.create_title')}
+      intro={t('forms.chat_intro')}
+      backLabel={t('common.back')}
+      onBack={handleBack}
+      backDisabled={mutation.isPending}
+      isLoading={isPageLoading}
+      notFound={isNotFound}
+      notFoundMessage={isNotFound ? t('chat.not_found') : undefined}
+    >
+      {canRenderForm && (
+        <ChatForm
+          key={isEditMode ? chat!.uid : 'create'}
+          initialValues={{
+            name: chat?.name ?? '',
+          }}
+          avatarUid={chat?.avatar_uid || undefined}
+          isPending={mutation.isPending}
+          errorMessage={
+            mutation.isError ? getApiErrorMessage(mutation.error, t) : undefined
+          }
+          submitLabel={
+            isEditMode ? t('forms.save_changes') : t('chat.create_title')
+          }
+          onSubmit={handleSubmit}
+          onCancel={handleBack}
+        />
+      )}
+    </FormLayout>
   );
 };

@@ -1,21 +1,26 @@
-@mixin portrait-card {
+.portrait-card {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   min-width: 0;
   padding: 12px;
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--color-border-default);
   border-radius: var(--radius-xl);
-  background: var(--bg-panel);
+  background: var(--color-bg-panel);
   transition:
-    border-color var(--transition-fast),
-    background-color var(--transition-fast);
+    border-color var(--motion-duration-fast),
+    background-color var(--motion-duration-fast);
+  cursor: pointer;
 
   &:hover,
   &:focus-within {
-    border-color: var(--border-active);
-    background: color-mix(in srgb, var(--bg-panel) 85%, var(--bg-surface));
+    border-color: var(--color-border-active);
+    background: color-mix(
+      in srgb,
+      var(--color-bg-panel) 85%,
+      var(--color-bg-surface)
+    );
   }
 
   &__avatar.avatar {
@@ -23,9 +28,10 @@
     height: auto;
     aspect-ratio: 1 / 1;
     border-radius: var(--radius-avatar);
-    background: var(--bg-accent-muted);
-    color: var(--grove-lilac);
-    border: 1px solid color-mix(in srgb, var(--grove-lilac) 18%, transparent);
+    background: var(--color-bg-accent-muted);
+    color: var(--color-accent-secondary);
+    border: 1px solid
+      color-mix(in srgb, var(--color-accent-secondary) 18%, transparent);
   }
 
   &__avatar svg {
@@ -40,14 +46,14 @@
     padding: 18px 8px;
   }
 
-  &__info__name {
+  &__name {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: var(--text-xl);
+    font-size: var(--font-size-xl);
   }
 
-  &__info__description.text {
+  &__description.text {
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -57,8 +63,8 @@
     white-space: normal;
     overflow-wrap: anywhere;
     line-height: 1.6;
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
   }
 
   &__actions {
@@ -69,12 +75,12 @@
     width: 100%;
     margin-top: auto;
     padding-top: 10px;
-    border-top: 1px solid var(--border-default);
+    border-top: 1px solid var(--color-border-default);
   }
 
   &__actions .button {
     padding: 8px;
-    font-size: var(--text-sm);
-    font-weight: var(--font-bold);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
   }
 }

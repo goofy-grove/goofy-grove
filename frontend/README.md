@@ -99,6 +99,9 @@ native button props/ref and supports `compact` size. Chat DTOs follow the server
 [chat previews](stories/chat/README.md) for adapters, content encoding, and deferred API
 integration.
 
+The token, SCSS and base-component conventions are defined in the
+[frontend styling standard](../docs/architecture/frontend/styling.md).
+
 Constants always live in a dedicated `constants.ts` next to the code that uses them. Keep them in
 the component/module folder by default and lift them to the slice/feature `constants.ts` only when
 several modules on that level need the same value. Do not collect unrelated constants in one global

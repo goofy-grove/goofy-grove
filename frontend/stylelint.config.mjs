@@ -7,6 +7,12 @@ export default {
   ],
   customSyntax: 'postcss-scss',
   rules: {
+    'color-no-hex': true,
+    'color-named': 'never',
+    'function-disallowed-list': ['rgb', 'rgba', 'hsl', 'hsla'],
+    'declaration-property-value-disallowed-list': {
+      '/.*/': ['/var\\(--palette-/'],
+    },
     'property-no-unknown': true,
     'max-nesting-depth': null,
     'selector-no-qualifying-type': null,
@@ -18,4 +24,18 @@ export default {
       },
     ],
   },
+  overrides: [
+    {
+      files: ['src/app/styles/tokens/_palette.scss'],
+      rules: {
+        'color-no-hex': null,
+      },
+    },
+    {
+      files: ['src/app/styles/tokens/**/*.scss'],
+      rules: {
+        'declaration-property-value-disallowed-list': null,
+      },
+    },
+  ],
 };

@@ -1,4 +1,4 @@
-@use '@shared/ui/styles' as media;
+@use '@shared/ui/styles/media' as media;
 
 .chat-persona-select {
   width: auto;
@@ -9,7 +9,7 @@
     min-height: 36px;
     padding: 6px 10px;
     gap: 14px;
-    font-size: var(--text-sm);
+    font-size: var(--font-size-sm);
   }
 
   &__value {

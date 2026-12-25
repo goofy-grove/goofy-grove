@@ -1,6 +1,6 @@
-@use '@shared/ui/styles' as media;
+@use '@shared/ui/styles/media' as media;
 
-@mixin page {
+.form-layout {
   height: 100%;
   width: 100%;
   max-width: 1060px;
@@ -18,12 +18,12 @@
   &__header > .button {
     margin-left: -12px;
     padding: 6px 12px;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
   }
 
   &__header h2 {
     font-size: clamp(26px, 3vw, 36px);
-    font-weight: var(--font-black);
+    font-weight: var(--font-weight-black);
     letter-spacing: -1px;
     line-height: 1.2;
   }
@@ -31,7 +31,7 @@
   &__intro {
     margin: 12px 0 28px;
     max-width: 640px;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
   }
 
   &__loader {
@@ -48,7 +48,7 @@
     }
 
     &__intro {
-      font-size: var(--text-sm);
+      font-size: var(--font-size-sm);
       margin-bottom: 20px;
     }
   }

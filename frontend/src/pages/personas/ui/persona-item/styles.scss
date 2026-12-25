@@ -1,5 +1,0 @@
-@use '@shared/ui/styles/portrait-card' as portrait;
-
-.persona-item {
-  @include portrait.portrait-card;
-}

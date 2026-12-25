@@ -1,4 +1,4 @@
-@use '@shared/ui/styles' as media;
+@use '@shared/ui/styles/media' as media;
 
 .chat-thinking {
   display: flex;
@@ -6,12 +6,12 @@
   flex-wrap: wrap;
   gap: 9px;
   padding-left: 54px;
-  font-size: var(--text-xs);
-  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
 }
 
 .chat-thinking strong {
-  color: var(--grove-lilac);
+  color: var(--color-accent-secondary);
 }
 
 .chat-thinking__dots {
@@ -23,7 +23,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--grove-lilac);
+  background: var(--color-accent-secondary);
   animation: chat-pulse 1.4s ease-in-out infinite;
 }
 

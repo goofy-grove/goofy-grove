@@ -1,0 +1,53 @@
+:where(:root) {
+  --color-bg-primary: var(--palette-forest-950);
+  --color-bg-panel: var(--palette-forest-800);
+  --color-bg-surface: var(--palette-forest-700);
+  --color-bg-hover: var(--palette-forest-600);
+  --color-bg-accent-muted: var(--palette-plum-900);
+  --color-bg-brand: var(--palette-forest-900);
+  --color-bg-brand-hover: var(--palette-forest-400);
+  --color-bg-message-user: var(--palette-forest-600);
+  --color-bg-code: var(--palette-forest-950);
+
+  --color-border-default: var(--palette-forest-500);
+  --color-border-active: var(--palette-moss-400);
+  --color-border-on-media: color-mix(
+    in srgb,
+    var(--palette-white) 20%,
+    transparent
+  );
+
+  --color-text-primary: var(--palette-sage-100);
+  --color-text-secondary: var(--palette-sage-400);
+  --color-text-tertiary: var(--palette-sage-500);
+  --color-text-link: var(--palette-lilac-200);
+  --color-text-on-accent: var(--palette-forest-900);
+  --color-text-on-brand: var(--palette-sage-50);
+  --color-text-on-brand-secondary: var(--palette-sage-200);
+  --color-text-on-brand-muted: var(--palette-sage-300);
+  --color-text-code: var(--palette-lilac-200);
+
+  --color-accent-primary: var(--palette-lime-300);
+  --color-accent-primary-hover: var(--palette-lime-200);
+  --color-accent-primary-active: var(--palette-lime-400);
+  --color-accent-primary-glow: color-mix(
+    in srgb,
+    var(--color-accent-primary) 15%,
+    transparent
+  );
+  --color-accent-primary-glow-strong: color-mix(
+    in srgb,
+    var(--color-accent-primary) 22%,
+    transparent
+  );
+  --color-accent-secondary: var(--palette-lilac-300);
+
+  --color-success: var(--palette-green-300);
+  --color-success-bg: var(--palette-green-900);
+  --color-warning: var(--palette-amber-300);
+  --color-warning-bg: var(--palette-amber-900);
+  --color-error: var(--palette-red-300);
+  --color-error-bg: var(--palette-red-900);
+  --color-info: var(--palette-blue-300);
+  --color-info-bg: var(--palette-blue-900);
+}

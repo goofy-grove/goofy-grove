@@ -2,76 +2,76 @@
 
 $button-semantic-colors: (
   error: (
-    accent: var(--error),
-    bg: var(--error-bg),
+    accent: var(--color-error),
+    bg: var(--color-error-bg),
   ),
   warning: (
-    accent: var(--warning),
-    bg: var(--warning-bg),
+    accent: var(--color-warning),
+    bg: var(--color-warning-bg),
   ),
   success: (
-    accent: var(--success),
-    bg: var(--success-bg),
+    accent: var(--color-success),
+    bg: var(--color-success-bg),
   ),
   info: (
-    accent: var(--info),
-    bg: var(--info-bg),
+    accent: var(--color-info),
+    bg: var(--color-info-bg),
   ),
 );
 
 @mixin button-semantic-filled {
-  --button-text: var(--text-primary);
-  --button-bg: var(--semantic-bg);
-  --button-border: var(--semantic-border);
+  --button-text: var(--color-text-primary);
+  --button-bg: var(--button-semantic-bg);
+  --button-border: var(--button-semantic-border);
   --button-hover-bg: color-mix(
     in srgb,
-    var(--semantic-bg) 80%,
-    var(--semantic-accent) 20%
+    var(--button-semantic-bg) 80%,
+    var(--button-semantic-accent) 20%
   );
   --button-active-bg: color-mix(
     in srgb,
-    var(--semantic-bg) 74%,
-    var(--semantic-accent) 26%
+    var(--button-semantic-bg) 74%,
+    var(--button-semantic-accent) 26%
   );
   --button-focus-bg: var(--button-hover-bg);
-  --button-focus-border: var(--semantic-accent);
+  --button-focus-border: var(--button-semantic-accent);
 }
 
 @mixin button-semantic-ghost {
-  --button-text: var(--semantic-accent);
+  --button-text: var(--button-semantic-accent);
   --button-hover-bg: color-mix(
     in srgb,
-    var(--semantic-accent) 14%,
+    var(--button-semantic-accent) 14%,
     transparent
   );
   --button-active-bg: color-mix(
     in srgb,
-    var(--semantic-accent) 20%,
+    var(--button-semantic-accent) 20%,
     transparent
   );
   --button-focus-ring: 0 0 0 2px
-    color-mix(in srgb, var(--semantic-accent) 35%, transparent);
+    color-mix(in srgb, var(--button-semantic-accent) 35%, transparent);
 }
 
 .button {
-  --button-text: var(--grove-forest);
-  --button-bg: var(--accent-primary);
+  --button-text: var(--color-text-on-accent);
+  --button-bg: var(--color-accent-primary);
   --button-border: transparent;
-  --button-hover-bg: var(--accent-hover);
-  --button-active-bg: var(--accent-active);
+  --button-hover-bg: var(--color-accent-primary-hover);
+  --button-active-bg: var(--color-accent-primary-active);
   --button-focus-bg: var(--button-hover-bg);
-  --button-focus-border: var(--border-active);
-  --button-focus-ring: 0 0 0 3px var(--accent-glow-strong);
+  --button-focus-border: var(--color-border-active);
+  --button-focus-ring: 0 0 0 3px var(--color-accent-primary-glow-strong);
 
   background-color: var(--button-bg);
   color: var(--button-text);
-  font-size: var(--text-base);
-  line-height: var(--leading-normal);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
 
   padding: 10px 16px;
   min-height: 44px;
-  font-weight: var(--font-extrabold);
-  transition: background-color var(--transition-fast);
+  font-weight: var(--font-weight-extrabold);
+  transition: background-color var(--motion-duration-fast);
   border-radius: var(--radius-md);
   border: 1px solid var(--button-border);
 
@@ -92,14 +92,18 @@ $button-semantic-colors: (
   }
 
   &.button--ghost {
-    --button-text: var(--text-primary);
-    --ghost-accent: var(--bg-hover);
+    --button-text: var(--color-text-primary);
+    --button-ghost-accent: var(--color-bg-hover);
     --button-bg: transparent;
     --button-border: transparent;
-    --button-hover-bg: color-mix(in srgb, var(--ghost-accent) 80%, transparent);
+    --button-hover-bg: color-mix(
+      in srgb,
+      var(--button-ghost-accent) 80%,
+      transparent
+    );
     --button-active-bg: color-mix(
       in srgb,
-      var(--ghost-accent) 90%,
+      var(--button-ghost-accent) 90%,
       transparent
     );
     --button-focus-border: transparent;
@@ -122,12 +126,12 @@ $button-semantic-colors: (
 
   @each $name, $tokens in $button-semantic-colors {
     &--#{$name} {
-      --semantic-accent: #{map.get($tokens, accent)};
-      --semantic-bg: #{map.get($tokens, bg)};
-      --semantic-border: color-mix(
+      --button-semantic-accent: #{map.get($tokens, accent)};
+      --button-semantic-bg: #{map.get($tokens, bg)};
+      --button-semantic-border: color-mix(
         in srgb,
-        var(--semantic-accent) 50%,
-        var(--border-default)
+        var(--button-semantic-accent) 50%,
+        var(--color-border-default)
       );
 
       @include button-semantic-filled;
@@ -149,7 +153,7 @@ $button-semantic-colors: (
   min-height: 28px;
   padding: 4px 6px;
   gap: 5px;
-  font-size: var(--text-xs);
+  font-size: var(--font-size-xs);
   border-radius: var(--radius-sm);
 }
 

@@ -1,0 +1,9 @@
+:where(:root) {
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  --radius-avatar: clamp(6px, 25%, 24px);
+}

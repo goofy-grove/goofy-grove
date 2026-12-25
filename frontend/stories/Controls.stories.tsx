@@ -99,7 +99,10 @@ export const VirtualActionMenu: Story = {
     return (
       <>
         <div
-          style={{ padding: 64, border: '1px dashed var(--border-default)' }}
+          style={{
+            padding: 64,
+            border: '1px dashed var(--color-border-default)',
+          }}
           onContextMenu={(event) => {
             event.preventDefault();
 

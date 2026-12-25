@@ -1,22 +1,19 @@
-import { IconArrowLeft } from '@tabler/icons-react';
 import { useNavigate } from '@tanstack/react-router';
 import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {
-  useCreateCharacterMutation,
   useCharactersQuery,
+  useCreateCharacterMutation,
   useUpdateCharacterMutation,
 } from '@pages/characters/model';
 import { CharacterForm } from '@pages/characters/ui/character-form';
 import type { CharacterFormValues } from '@pages/characters/ui/character-form/types';
 
 import { getApiErrorMessage } from '@shared/api';
-import { Button, IconLoader, Text } from '@shared/ui';
+import { FormLayout } from '@shared/ui';
 
 import type { CharacterFormPageProps } from './types';
-
-import './styles.scss';
 
 export const CharacterFormPage: FC<CharacterFormPageProps> = ({
   mode,
@@ -49,62 +46,43 @@ export const CharacterFormPage: FC<CharacterFormPageProps> = ({
   const character =
     mode === 'edit' ? data?.find((item) => item.uid === uid) : null;
 
-  if (mode === 'edit' && isLoading) {
-    return (
-      <div className="character-form-page__loader">
-        <IconLoader size={64} isAnimated />
-      </div>
-    );
-  }
-
-  if (mode === 'edit' && !character) {
-    return (
-      <div className="character-form-page scrollbar">
-        <Text>{t('character.not_found')}</Text>
-
-        <Button onClick={() => void navigate({ to: '/characters' })}>
-          {t('common.back')}
-        </Button>
-      </div>
-    );
-  }
+  const isPageLoading = isEditMode && isLoading;
+  const isNotFound = isEditMode && !character;
+  const canRenderForm = !isPageLoading && !isNotFound;
 
   return (
-    <div className="character-form-page scrollbar">
-      <div className="character-form-page__header">
-        <Text tag="h2">
-          {isEditMode ? t('character.edit_title') : t('character.create_title')}
-        </Text>
-
-        <Button
-          variant="ghost"
-          disabled={mutation.isPending}
-          leftIcon={<IconArrowLeft size={18} />}
-          onClick={handleBack}
-        >
-          {t('common.back')}
-        </Button>
-      </div>
-
-      <p className="character-form-page__intro">{t('forms.character_intro')}</p>
-
-      <CharacterForm
-        key={isEditMode ? character!.uid : 'create'}
-        initialValues={{
-          name: character?.name ?? '',
-          description: character?.description ?? '',
-        }}
-        avatarUid={character?.avatar_uid || undefined}
-        isPending={mutation.isPending}
-        errorMessage={
-          mutation.isError ? getApiErrorMessage(mutation.error, t) : undefined
-        }
-        submitLabel={
-          isEditMode ? t('forms.save_changes') : t('character.create_title')
-        }
-        onSubmit={handleSubmit}
-        onCancel={handleBack}
-      />
-    </div>
+    <FormLayout
+      className="character-form-page"
+      title={
+        isEditMode ? t('character.edit_title') : t('character.create_title')
+      }
+      intro={t('forms.character_intro')}
+      backLabel={t('common.back')}
+      onBack={handleBack}
+      backDisabled={mutation.isPending}
+      isLoading={isPageLoading}
+      notFound={isNotFound}
+      notFoundMessage={isNotFound ? t('character.not_found') : undefined}
+    >
+      {canRenderForm && (
+        <CharacterForm
+          key={isEditMode ? character!.uid : 'create'}
+          initialValues={{
+            name: character?.name ?? '',
+            description: character?.description ?? '',
+          }}
+          avatarUid={character?.avatar_uid || undefined}
+          isPending={mutation.isPending}
+          errorMessage={
+            mutation.isError ? getApiErrorMessage(mutation.error, t) : undefined
+          }
+          submitLabel={
+            isEditMode ? t('forms.save_changes') : t('character.create_title')
+          }
+          onSubmit={handleSubmit}
+          onCancel={handleBack}
+        />
+      )}
+    </FormLayout>
   );
 };

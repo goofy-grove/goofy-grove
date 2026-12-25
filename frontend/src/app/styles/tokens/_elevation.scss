@@ -1,0 +1,7 @@
+:where(:root) {
+  --shadow-sm: 0 4px 20px
+    color-mix(in srgb, var(--palette-forest-shadow) 5%, transparent);
+  --shadow-md: 0 12px 36px
+    color-mix(in srgb, var(--palette-forest-shadow) 12%, transparent);
+  --shadow-focus: 0 0 0 2px var(--color-accent-primary-glow);
+}

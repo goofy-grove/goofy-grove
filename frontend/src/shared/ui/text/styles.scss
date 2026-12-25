@@ -1,6 +1,6 @@
 .text {
-  color: var(--text-primary);
-  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-normal);
 
   margin: 0;
 
@@ -11,30 +11,30 @@
   }
 
   &.secondary {
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
   }
 
   &.tertiary {
-    color: var(--text-tertiary);
+    color: var(--color-text-tertiary);
   }
 
   &.link {
-    color: var(--text-link);
+    color: var(--color-text-link);
   }
 
   &.error {
-    color: var(--error);
+    color: var(--color-error);
   }
 
   &.success {
-    color: var(--success);
+    color: var(--color-success);
   }
 
   &.warning {
-    color: var(--warning);
+    color: var(--color-warning);
   }
 
   &.accent {
-    color: var(--accent-primary);
+    color: var(--color-accent-primary);
   }
 }
