@@ -2,8 +2,13 @@ import { IconLogout } from '@tabler/icons-react';
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
+import { useUpdateCurrentUserMutation } from '@pages/account/model';
+
+import { useAvatarChange } from '@features/avatar-change';
+
 import { useAuth } from '@entities/auth';
 
+import { getApiErrorMessage } from '@shared/api';
 import { Button, Form, Input, PageHeader, Text } from '@shared/ui';
 
 import './styles.scss';
@@ -13,6 +18,34 @@ export const AccountPage = () => {
 
   const { logout, user } = useAuth();
   const navigate = useNavigate();
+  const updateCurrentUser = useUpdateCurrentUserMutation();
+
+  const {
+    avatarChange,
+    avatarPreviewUrl,
+    avatarUid,
+    canRemove,
+    canReset,
+    remove,
+    reset,
+    selectFile,
+  } = useAvatarChange(user?.avatar_uid ?? undefined);
+
+  const hasChanges = avatarChange.type !== 'keep';
+
+  const handleSubmit = async () => {
+    if (!hasChanges || updateCurrentUser.isPending) {
+      return;
+    }
+
+    try {
+      await updateCurrentUser.mutateAsync({ avatarChange });
+
+      reset();
+    } catch {
+      return;
+    }
+  };
 
   const handleLogout = async () => {
     await logout();
@@ -37,7 +70,20 @@ export const AccountPage = () => {
       <Form
         headingText={t('account.info.title')}
         submitLabel={t('account.info.save')}
+        isPending={updateCurrentUser.isPending}
+        isSubmitDisabled={!hasChanges}
+        errorMessage={
+          updateCurrentUser.isError
+            ? getApiErrorMessage(updateCurrentUser.error, t)
+            : undefined
+        }
+        avatarUid={avatarUid}
+        avatarPreviewUrl={avatarPreviewUrl}
         hasPortrait
+        onSubmit={handleSubmit}
+        onPortraitChange={selectFile}
+        onPortraitRemove={canRemove ? remove : undefined}
+        onPortraitReset={canReset ? reset : undefined}
       >
         <Input
           label={t('account.info.username')}

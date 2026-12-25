@@ -20,6 +20,7 @@ import './styles.scss';
 export const Form: FC<FormProps> = ({
   errorMessage,
   isPending,
+  isSubmitDisabled,
   submitLabel,
   headingHint,
   headingText,
@@ -166,7 +167,7 @@ export const Form: FC<FormProps> = ({
 
             <Button
               type="submit"
-              disabled={isPending}
+              disabled={isPending || isSubmitDisabled}
               leftIcon={
                 isPending ? <IconLoader isAnimated /> : <IconCheck size={18} />
               }

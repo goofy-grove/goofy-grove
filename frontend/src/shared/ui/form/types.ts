@@ -2,6 +2,7 @@ import type { PropsWithChildren } from 'react';
 
 export type FormProps = PropsWithChildren<{
   isPending?: boolean;
+  isSubmitDisabled?: boolean;
   hasPortrait?: boolean;
 
   errorMessage?: string;

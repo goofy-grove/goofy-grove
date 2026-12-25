@@ -4,6 +4,7 @@ export interface AuthStore {
   currentUser: User | null;
 
   login: (user: User) => void;
+  updateUser: (user: User) => void;
   logout: () => void;
 }
 
