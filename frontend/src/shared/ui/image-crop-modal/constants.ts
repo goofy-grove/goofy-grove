@@ -5,6 +5,7 @@ export const OUTPUT_FILENAME = 'avatar.jpg';
 
 export const CROP_STENCIL_PROPS = {
   aspectRatio: 1,
+  movable: false,
   handlers: {
     north: false,
     east: false,

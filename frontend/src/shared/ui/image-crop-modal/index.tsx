@@ -2,6 +2,7 @@ import { IconCheck } from '@tabler/icons-react';
 import { useRef, useState, type FC } from 'react';
 import {
   Cropper,
+  ImageRestriction,
   RectangleStencil,
   type CropperRef,
 } from 'react-advanced-cropper';
@@ -95,6 +96,7 @@ export const ImageCropModal: FC<ImageCropModalProps> = ({
               ref={cropperRef}
               src={imageUrl}
               className="image-crop-modal__cropper"
+              imageRestriction={ImageRestriction.stencil}
               stencilComponent={RectangleStencil}
               stencilProps={CROP_STENCIL_PROPS}
               onReady={handleReady}
