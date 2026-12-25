@@ -102,7 +102,9 @@
   },
   "image_crop": {
     "title": "Crop avatar",
-    "hint": "Drag the image or pull the corners. Zoom with the mouse wheel or pinch.",
+    "hint": "Drag the image or pull the corners.",
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out",
     "apply": "Done",
     "error": "Could not process this image. Try another file."
   },

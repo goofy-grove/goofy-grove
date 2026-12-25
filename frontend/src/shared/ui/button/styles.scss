@@ -89,6 +89,7 @@ $button-semantic-colors: (
 
   &.button--iconic {
     padding: 8px;
+    min-width: 44px;
   }
 
   &.button--ghost {
@@ -155,6 +156,11 @@ $button-semantic-colors: (
   gap: 5px;
   font-size: var(--font-size-xs);
   border-radius: var(--radius-sm);
+
+  &.button--iconic {
+    min-width: 28px;
+    padding: 4px;
+  }
 }
 
 .button__content {
