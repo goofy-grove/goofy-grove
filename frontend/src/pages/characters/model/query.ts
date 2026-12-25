@@ -1,12 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { api, socket } from '@shared/api';
+import { api, subscribeServerEvent } from '@shared/api';
 import type { Character } from '@shared/api';
 import { queryClient } from '@shared/lib';
 
 import { CHARACTERS_QUERY_KEY } from './constants';
-
-import type { CharacterDeletedEventData } from './types';
 
 export const useCharactersQuery = () =>
   useQuery({
@@ -22,13 +20,13 @@ export const useCharactersQuery = () =>
     },
   });
 
-socket.on('character:created', (character: Character) => {
+subscribeServerEvent('character:created', (character) => {
   queryClient.setQueryData<Character[]>([CHARACTERS_QUERY_KEY], (old) =>
     old ? [...old, character] : [character],
   );
 });
 
-socket.on('character:updated', (character: Character) => {
+subscribeServerEvent('character:updated', (character) => {
   queryClient.setQueryData<Character[]>(
     [CHARACTERS_QUERY_KEY],
     (old) =>
@@ -36,7 +34,7 @@ socket.on('character:updated', (character: Character) => {
   );
 });
 
-socket.on('character:deleted', (payload: CharacterDeletedEventData) => {
+subscribeServerEvent('character:deleted', (payload) => {
   queryClient.setQueryData<Character[]>(
     [CHARACTERS_QUERY_KEY],
     (old) => old?.filter((item) => item.uid !== payload.uid) || [],

@@ -1,12 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { api, socket } from '@shared/api';
+import { api, subscribeServerEvent } from '@shared/api';
 import type { Persona } from '@shared/api';
 import { queryClient } from '@shared/lib';
 
 import { PERSONAS_QUERY_KEY } from './constants';
-
-import type { PersonaDeletedEventData } from './types';
 
 export const usePersonasQuery = () =>
   useQuery({
@@ -22,13 +20,13 @@ export const usePersonasQuery = () =>
     },
   });
 
-socket.on('persona:created', (persona: Persona) => {
+subscribeServerEvent('persona:created', (persona) => {
   queryClient.setQueryData<Persona[]>([PERSONAS_QUERY_KEY], (old) =>
     old ? [...old, persona] : [persona],
   );
 });
 
-socket.on('persona:updated', (persona: Persona) => {
+subscribeServerEvent('persona:updated', (persona) => {
   queryClient.setQueryData<Persona[]>(
     [PERSONAS_QUERY_KEY],
     (old) =>
@@ -36,7 +34,7 @@ socket.on('persona:updated', (persona: Persona) => {
   );
 });
 
-socket.on('persona:deleted', (payload: PersonaDeletedEventData) => {
+subscribeServerEvent('persona:deleted', (payload) => {
   queryClient.setQueryData<Persona[]>(
     [PERSONAS_QUERY_KEY],
     (old) => old?.filter((item) => item.uid !== payload.uid) || [],
