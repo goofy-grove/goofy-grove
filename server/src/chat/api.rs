@@ -4,27 +4,24 @@ use axum::{
     response::Response,
     routing::{delete, get, patch, post},
 };
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 use tracing::error;
 
 use crate::{
     app::AppDeps,
     auth::{AuthLayerExt, AuthenticatedUser},
-    chat::{
-        db::Chat,
-        services::{
-            self,
-            character_add::{AddCharacterError, AddCharacterInput},
-            character_remove::{RemoveCharacterError, RemoveCharacterInput},
-            create::{CreateChatError, CreateChatInput},
-            delete::{DeleteChatError, DeleteChatInput},
-            member_add::{AddMemberError, AddMemberInput},
-            member_remove::{RemoveMemberFromChatError, RemoveUserFromChatInput},
-            update::{UpdateChatError, UpdateChatInput},
-        },
+    chat::services::{
+        self,
+        character_add::{AddCharacterError, AddCharacterInput},
+        character_remove::{RemoveCharacterError, RemoveCharacterInput},
+        create::{CreateChatError, CreateChatInput},
+        delete::{DeleteChatError, DeleteChatInput},
+        member_add::{AddMemberError, AddMemberInput},
+        member_remove::{RemoveMemberFromChatError, RemoveUserFromChatInput},
+        update::{UpdateChatError, UpdateChatInput},
     },
     common::Patch,
-    messages::{Message, get_latest_messages_by_chat},
+    messages::get_latest_messages_by_chat,
     platform::http::{
         error::{ApiError, codes},
         extract::{ExcludeSocketParticipants, ValidatedJson},
@@ -56,19 +53,11 @@ struct UpdateChatRequest {
     name: Option<String>,
 }
 
-#[derive(Clone, Debug, Serialize)]
-struct ChatWithLastMessage {
-    #[serde(flatten)]
-    chat: Chat,
-
-    last_message: Option<Message>,
-}
-
 async fn get_all_user_chats(
     Extension(user): Extension<AuthenticatedUser>,
     State(deps): State<AppDeps>,
 ) -> Result<Response, ApiError> {
-    let chats = services::get::get_chats(&deps, &user.uid)
+    let mut chats = services::get::get_chats(&deps, &user.uid)
         .await
         .map_err(|err| {
             error!(target: "chats::api::get_all_user_chats", ?err, "Failed to get chats");
@@ -83,15 +72,11 @@ async fn get_all_user_chats(
 
             ApiError::internal(codes::CHAT_LIST_FAILED)
         })?;
-    let response: Vec<ChatWithLastMessage> = chats
-        .into_iter()
-        .map(|chat| ChatWithLastMessage {
-            last_message: chats_messages.remove(&chat.uid),
-            chat,
-        })
-        .collect();
+    for chat in &mut chats {
+        chat.last_message = chats_messages.remove(&chat.uid);
+    }
 
-    Ok(response::ok(response))
+    Ok(response::ok(chats))
 }
 
 async fn create_chat(

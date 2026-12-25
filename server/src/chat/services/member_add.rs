@@ -6,6 +6,7 @@ use crate::{
         db::{self, ChatMember},
         events::member_added::MemberAddedEvent,
     },
+    messages::get_latest_messages_by_chat,
     platform::events::EventPublisher,
 };
 
@@ -45,6 +46,11 @@ pub async fn add_member(
         return Err(AddMemberError::NotFound);
     }
 
+    let last_message = get_latest_messages_by_chat(&deps.db, vec![chat.uid.clone()])
+        .await
+        .map_err(|err| AddMemberError::Internal(err.to_string()))?
+        .remove(&chat.uid);
+
     let chat_member = db::add_user_to_chat(&deps.db, &input.chat_uid, &input.user_uid)
         .await
         .map_err(|err| match err {
@@ -55,6 +61,7 @@ pub async fn add_member(
 
     chat.members.push(chat_member.clone());
     chat.members.sort_by_key(|chat| chat.joined_at);
+    chat.last_message = last_message;
 
     deps.event_bus
         .publish(MemberAddedEvent {

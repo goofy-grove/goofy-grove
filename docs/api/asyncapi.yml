@@ -391,7 +391,7 @@ components:
       allOf:
         - $ref: '#/components/schemas/ChatInfo'
         - type: object
-          required: [members, characters]
+          required: [members, characters, last_message]
           properties:
             members:
               type: array
@@ -401,6 +401,10 @@ components:
               type: array
               items:
                 $ref: '#/components/schemas/ChatCharacter'
+            last_message:
+              oneOf:
+                - $ref: '#/components/schemas/Message'
+                - type: 'null'
     MessageAuthorUid:
       oneOf:
         - type: object

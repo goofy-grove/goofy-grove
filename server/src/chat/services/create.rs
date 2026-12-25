@@ -93,6 +93,7 @@ pub async fn create_chat(deps: &AppDeps, input: CreateChatInput) -> Result<Chat,
         avatar_uid: saved.avatar_uid,
         members: vec![member],
         characters: vec![],
+        last_message: None,
     };
 
     deps.event_bus

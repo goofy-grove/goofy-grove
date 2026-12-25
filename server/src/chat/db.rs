@@ -12,7 +12,7 @@ use crate::platform::database::entities::{
     characters, chat_characters, chat_members, chats, users,
 };
 use crate::user;
-use crate::{character::Character, user::User};
+use crate::{character::Character, messages::Message, user::User};
 
 #[derive(Clone, Debug, Serialize)]
 pub struct ChatMember {
@@ -44,6 +44,7 @@ pub struct ChatInfo {
 pub struct Chat {
     pub members: Vec<ChatMember>,
     pub characters: Vec<ChatCharacter>,
+    pub last_message: Option<Message>,
 }
 
 impl From<chats::Model> for ChatInfo {
@@ -193,6 +194,7 @@ fn map_to_chat(
         created_at: chat.created_at.into(),
         members,
         characters: vec![],
+        last_message: None,
     }
 }
 

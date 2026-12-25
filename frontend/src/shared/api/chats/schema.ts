@@ -29,7 +29,7 @@ export const ChatInfoSchema = z.object({
 });
 
 export const ChatSchema = ChatInfoSchema.extend({
-  last_message: MessageSchema.nullable().default(null),
+  last_message: MessageSchema.nullable(),
   members: z.array(ChatMemberSchema),
   characters: z.array(ChatCharacterSchema),
 });
