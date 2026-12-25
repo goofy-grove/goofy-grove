@@ -1,11 +1,15 @@
 import { useMutation } from '@tanstack/react-query';
 import { v7 } from 'uuid';
 
-import type { AvatarChange } from '@features/avatar-change';
+import {
+  resolveCreateAvatarUid,
+  resolveUpdateAvatarUid,
+  type AvatarChange,
+} from '@features/avatar-change';
 
 import { useAuthStore } from '@entities/auth';
 
-import { api, ApiRequestError, type Chat } from '@shared/api';
+import { api, ApiRequestError, FILE_SCOPES, type Chat } from '@shared/api';
 
 import { CHATS_QUERY_KEY } from './constants';
 
@@ -18,28 +22,15 @@ export const useCreateChatMutation = () =>
       name: string;
       avatarChange: AvatarChange;
     }) => {
-      const created = await api.chats.create({ name });
-
-      if (created.error) {
-        return created;
-      }
-
-      if (avatarChange.type !== 'upload') {
-        return created;
-      }
-
-      const chatInfo = await api.chats.putAvatar(
-        created.data.uid,
-        avatarChange.file,
+      const avatarUid = await resolveCreateAvatarUid(
+        FILE_SCOPES.CHAT_AVATAR,
+        avatarChange,
       );
 
-      if (chatInfo.error) {
-        return created;
-      }
-
-      created.data.avatar_uid = chatInfo.data.avatar_uid;
-
-      return created;
+      return api.chats.create({
+        name,
+        ...(avatarUid ? { avatar_uid: avatarUid } : {}),
+      });
     },
 
     onMutate: async ({ name }, context) => {
@@ -121,20 +112,15 @@ export const useUpdateChatMutation = () =>
       name: string;
       avatarChange: AvatarChange;
     }) => {
-      const updated = await api.chats.update(uid, {
+      const avatarUid = await resolveUpdateAvatarUid(
+        FILE_SCOPES.CHAT_AVATAR,
+        avatarChange,
+      );
+
+      return api.chats.update(uid, {
         name,
-        ...(avatarChange.type === 'remove' ? { avatar_uid: null } : {}),
+        ...(avatarUid !== undefined ? { avatar_uid: avatarUid } : {}),
       });
-
-      if (updated.error) {
-        return updated;
-      }
-
-      if (avatarChange.type !== 'upload') {
-        return updated;
-      }
-
-      return api.chats.putAvatar(uid, avatarChange.file);
     },
 
     onMutate: async ({ uid, name }, context) => {
