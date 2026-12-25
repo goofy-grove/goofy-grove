@@ -1,3 +1,8 @@
+import {
+  API_ERROR_FALLBACK_KEY,
+  API_ERROR_MESSAGE_KEYS,
+} from './validation/api-error-message-keys';
+
 import type { KnownApiErrorData, RawApiErrorData } from './validation/types';
 import type { TFunction } from 'i18next';
 
@@ -42,24 +47,18 @@ const formatBytes = (bytes: number): string => {
 };
 
 export const getApiErrorMessage = (error: unknown, t: TFunction): string => {
-  if (error instanceof UnknownApiRequestError) {
-    return t('common.errors.save_failed');
-  }
-
   if (!(error instanceof KnownApiRequestError)) {
-    return t('common.errors.save_failed');
+    return t(API_ERROR_FALLBACK_KEY);
   }
 
   const data = error.data;
+  const messageKey = API_ERROR_MESSAGE_KEYS[data.code];
 
-  switch (data.code) {
-    case 'file_invalid_size':
-      return t('common.errors.file_too_large', {
-        maxSize: formatBytes(data.params.max_size),
-      });
-    case 'file_invalid_content_type':
-      return t('common.errors.file_invalid_type');
-    default:
-      return t('common.errors.save_failed');
+  if (data.code === 'file_invalid_size') {
+    return t(messageKey, {
+      maxSize: formatBytes(data.params.max_size),
+    });
   }
+
+  return t(messageKey);
 };
