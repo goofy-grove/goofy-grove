@@ -1,11 +1,15 @@
 import { useMutation } from '@tanstack/react-query';
 import { v7 } from 'uuid';
 
-import type { AvatarChange } from '@features/avatar-change';
+import {
+  resolveCreateAvatarUid,
+  resolveUpdateAvatarUid,
+  type AvatarChange,
+} from '@features/avatar-change';
 
 import { useAuthStore } from '@entities/auth';
 
-import { api, ApiRequestError } from '@shared/api';
+import { api, ApiRequestError, FILE_SCOPES } from '@shared/api';
 import type { Persona } from '@shared/api';
 
 import { PERSONAS_QUERY_KEY } from './constants';
@@ -21,17 +25,16 @@ export const useCreatePersonaMutation = () =>
       description: string;
       avatarChange: AvatarChange;
     }) => {
-      const created = await api.personas.create({ name, description });
+      const avatarUid = await resolveCreateAvatarUid(
+        FILE_SCOPES.PERSONA_AVATAR,
+        avatarChange,
+      );
 
-      if (created.error) {
-        return created;
-      }
-
-      if (avatarChange.type !== 'upload') {
-        return created;
-      }
-
-      return api.personas.putAvatar(created.data.uid, avatarChange.file);
+      return api.personas.create({
+        name,
+        description,
+        ...(avatarUid ? { avatar_uid: avatarUid } : {}),
+      });
     },
 
     onMutate: async ({ name, description }, context) => {
@@ -100,21 +103,16 @@ export const useUpdatePersonaMutation = () =>
       description: string;
       avatarChange: AvatarChange;
     }) => {
-      const updated = await api.personas.update(uid, {
+      const avatarUid = await resolveUpdateAvatarUid(
+        FILE_SCOPES.PERSONA_AVATAR,
+        avatarChange,
+      );
+
+      return api.personas.update(uid, {
         name,
         description,
-        ...(avatarChange.type === 'remove' ? { avatar_uid: null } : {}),
+        ...(avatarUid !== undefined ? { avatar_uid: avatarUid } : {}),
       });
-
-      if (updated.error) {
-        return updated;
-      }
-
-      if (avatarChange.type !== 'upload') {
-        return updated;
-      }
-
-      return api.personas.putAvatar(uid, avatarChange.file);
     },
 
     onMutate: async ({ uid, name, description }, context) => {
