@@ -1,19 +1,11 @@
-import { useEffect } from 'react';
-
 import { AuthContext, useAuthStore } from '@entities/auth/model';
 
-import { api, subscribeServerEvent } from '@shared/api';
+import { api } from '@shared/api';
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const user = useAuthStore((state) => state.currentUser);
   const loginUser = useAuthStore((state) => state.login);
-  const updateUser = useAuthStore((state) => state.updateUser);
   const logoutUser = useAuthStore((state) => state.logout);
-
-  useEffect(
-    () => subscribeServerEvent('user:updated', updateUser),
-    [updateUser],
-  );
 
   const login = async (username: string, password: string) => {
     await api.auth.authenticate(username, password);
