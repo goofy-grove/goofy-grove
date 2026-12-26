@@ -1,4 +1,5 @@
 export { useChatsQuery, useMessagesQuery } from './query';
+export { useChatViewData } from './use-chat-view-data';
 export { CHAT_PAGE_SIZE } from './constants';
 export {
   toChatCharacter,

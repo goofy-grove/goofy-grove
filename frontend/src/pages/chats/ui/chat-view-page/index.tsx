@@ -1,17 +1,22 @@
-import { toChatMessage, useMessagesQuery } from '@pages/chats/model';
+import {
+  toChatMessage,
+  useChatViewData,
+  useMessagesQuery,
+} from '@pages/chats/model';
 import { ChatView } from '@pages/chats/ui/chat-view';
-
-import { useAuth } from '@entities/auth';
-
-import { useFileUrl } from '@shared/ui';
 
 import type { ChatViewPageProps } from './types';
 
 export const ChatViewPage = ({ uid }: ChatViewPageProps) => {
-  const { user } = useAuth();
-
-  const fileUrl =
-    useFileUrl('file-01a0c57a-25eb-7370-b133-d7bae4105e5e') || undefined;
+  const {
+    title,
+    avatarUid,
+    users,
+    characters,
+    myPersonas,
+    currentUserUid,
+    messageContext,
+  } = useChatViewData(uid);
 
   const { data, fetchNextPage, hasNextPage } = useMessagesQuery(uid);
 
@@ -23,13 +28,7 @@ export const ChatViewPage = ({ uid }: ChatViewPageProps) => {
     .slice()
     .reverse()
     .map((page) =>
-      page.messages.map((message) =>
-        toChatMessage(message, {
-          currentUserUid: '123',
-          locale: 'en',
-          ownerNames: {},
-        }),
-      ),
+      page.messages.map((message) => toChatMessage(message, messageContext)),
     )
     .flat();
 
@@ -37,9 +36,6 @@ export const ChatViewPage = ({ uid }: ChatViewPageProps) => {
     <div
       className="chat-view-page"
       style={{
-        backgroundImage: `url(${fileUrl})`,
-        backgroundRepeat: 'no-repeat',
-        backgroundSize: 'cover',
         height: '100%',
         display: 'flex',
         maxHeight: '100%',
@@ -47,20 +43,18 @@ export const ChatViewPage = ({ uid }: ChatViewPageProps) => {
       }}
     >
       <ChatView
-        avatarUid={'file-01a0c57a-25eb-7370-b133-d7bae4105e5e'}
-        title="Mega chat"
-        subtitle="asdkfj"
-        users={[]}
-        currentUserId={user!.uid}
-        characters={[]}
-        myPersonas={[]}
-        selectedPersonaId=""
+        avatarUid={avatarUid ?? undefined}
+        title={title}
+        users={users}
+        currentUserId={currentUserUid}
+        characters={characters}
+        myPersonas={myPersonas}
+        selectedPersonaId={myPersonas[0]?.id ?? ''}
         messages={messages || []}
         onPersonaChange={() => {}}
         onSend={() => {}}
         onTriggerCharacter={() => {}}
         onEditCharacter={() => {}}
-        backgroundUrl={fileUrl}
         hasOlder={hasNextPage}
         loadOlder={handleLoadOlder}
       />
