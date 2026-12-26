@@ -3,10 +3,10 @@ import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useDeleteCharacterMutation } from '@entities/character';
+
 import { useBreakpoints } from '@shared/ui';
 import type { ActionSheetItem } from '@shared/ui/action-sheet';
-
-import { useDeleteCharacterMutation } from './mutations';
 
 export const useCharacterActions = () => {
   const [isActionSheetOpen, setIsActionSheetOpen] = useState(false);
@@ -59,9 +59,8 @@ export const useCharacterActions = () => {
     }
   };
 
-  const handleEdit = (uid: string) => {
+  const handleEdit = (uid: string) =>
     void navigate({ to: '/characters/$uid', params: { uid } });
-  };
 
   const handleDelete = (uid: string) => {
     setIsActionSheetOpen(false);

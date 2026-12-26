@@ -3,11 +3,9 @@ import { useNavigate } from '@tanstack/react-router';
 import { useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import {
-  useDeletePersonaMutation,
-  usePersonasQuery,
-} from '@pages/personas/model';
 import { PersonaItem } from '@pages/personas/ui/persona-item';
+
+import { useDeletePersonaMutation, usePersonasQuery } from '@entities/persona';
 
 import {
   Button,
@@ -29,17 +27,12 @@ export const PersonasPage: FC = () => {
 
   const hasPersonas = !isLoading && !!data?.length;
 
-  const handleEdit = (uid: string) => {
+  const handleEdit = (uid: string) =>
     void navigate({ to: '/personas/$uid', params: { uid } });
-  };
 
-  const handleDelete = (uid: string) => {
-    setPendingDeleteUid(uid);
-  };
+  const handleDelete = (uid: string) => setPendingDeleteUid(uid);
 
-  const handleCancelDelete = () => {
-    setPendingDeleteUid(null);
-  };
+  const handleCancelDelete = () => setPendingDeleteUid(null);
 
   const handleConfirmDelete = () => {
     if (!pendingDeleteUid) {

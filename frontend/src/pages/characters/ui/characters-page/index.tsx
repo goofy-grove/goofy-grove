@@ -3,11 +3,10 @@ import { useNavigate } from '@tanstack/react-router';
 import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import {
-  useCharacterActions,
-  useCharactersQuery,
-} from '@pages/characters/model';
+import { useCharacterActions } from '@pages/characters/model';
 import { CharacterItem } from '@pages/characters/ui/character-item';
+
+import { useCharactersQuery } from '@entities/character';
 
 import {
   ActionSheet,

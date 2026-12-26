@@ -1,16 +1,10 @@
 import { useMutation } from '@tanstack/react-query';
 import { v7 } from 'uuid';
 
-import {
-  resolveCreateAvatarUid,
-  resolveUpdateAvatarUid,
-  type AvatarChange,
-} from '@features/avatar-change';
-
-import { useAuthStore } from '@entities/auth';
-
 import { api, FILE_SCOPES } from '@shared/api';
 import type { Character } from '@shared/api';
+import { resolveFileUid } from '@shared/lib';
+import type { FileChange } from '@shared/lib';
 
 import { CHARACTERS_QUERY_KEY } from './constants';
 
@@ -23,9 +17,10 @@ export const useCreateCharacterMutation = () =>
     }: {
       name: string;
       description: string;
-      avatarChange: AvatarChange;
+      avatarChange: FileChange;
+      creatorUid: string;
     }) => {
-      const avatarUid = await resolveCreateAvatarUid(
+      const avatarUid = await resolveFileUid(
         FILE_SCOPES.CHARACTER_AVATAR,
         avatarChange,
       );
@@ -37,12 +32,10 @@ export const useCreateCharacterMutation = () =>
       });
     },
 
-    onMutate: async ({ name, description }, context) => {
+    onMutate: async ({ name, description, creatorUid }, context) => {
       await context.client.cancelQueries({ queryKey: [CHARACTERS_QUERY_KEY] });
 
-      const currentUserId = useAuthStore.getState().currentUser?.uid;
-
-      if (!currentUserId) {
+      if (!creatorUid) {
         throw new Error('User is not logged in');
       }
 
@@ -50,7 +43,7 @@ export const useCreateCharacterMutation = () =>
         uid: v7(),
         name,
         description,
-        creator_uid: currentUserId,
+        creator_uid: creatorUid,
         avatar_uid: null,
       };
 
@@ -61,14 +54,13 @@ export const useCreateCharacterMutation = () =>
       return optimisticResult;
     },
 
-    onError: (_, __, onMutateResult, context) => {
+    onError: (_, __, onMutateResult, context) =>
       context.client.setQueryData<Character[]>(
         [CHARACTERS_QUERY_KEY],
         (old) =>
           old?.filter((character) => character.uid !== onMutateResult?.uid) ||
           [],
-      );
-    },
+      ),
 
     onSuccess: (result, _, onMutateResult, context) => {
       if (result.error) {
@@ -103,9 +95,9 @@ export const useUpdateCharacterMutation = () =>
       uid: string;
       name: string;
       description: string;
-      avatarChange: AvatarChange;
+      avatarChange: FileChange;
     }) => {
-      const avatarUid = await resolveUpdateAvatarUid(
+      const avatarUid = await resolveFileUid(
         FILE_SCOPES.CHARACTER_AVATAR,
         avatarChange,
       );
@@ -136,12 +128,11 @@ export const useUpdateCharacterMutation = () =>
       return previousCharacters;
     },
 
-    onError: (_, __, onMutateResult, context) => {
+    onError: (_, __, onMutateResult, context) =>
       context.client.setQueryData<Character[]>(
         [CHARACTERS_QUERY_KEY],
         onMutateResult || [],
-      );
-    },
+      ),
 
     onSuccess: (result, { uid }, onMutateResult, context) => {
       if (result.error) {
@@ -181,12 +172,11 @@ export const useDeleteCharacterMutation = () =>
       return previousCharacters;
     },
 
-    onError: (_, __, onMutateResult, context) => {
+    onError: (_, __, onMutateResult, context) =>
       context.client.setQueryData<Character[]>(
         [CHARACTERS_QUERY_KEY],
         onMutateResult || [],
-      );
-    },
+      ),
 
     onSuccess: (result, __, onMutateResult, context) => {
       if (result.error) {

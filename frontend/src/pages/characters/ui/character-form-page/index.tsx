@@ -3,12 +3,16 @@ import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {
+  CharacterForm,
+  type CharacterFormValues,
+} from '@pages/characters/ui/character-form';
+
+import { useAuth } from '@entities/auth';
+import {
   useCharactersQuery,
   useCreateCharacterMutation,
   useUpdateCharacterMutation,
-} from '@pages/characters/model';
-import { CharacterForm } from '@pages/characters/ui/character-form';
-import type { CharacterFormValues } from '@pages/characters/ui/character-form/types';
+} from '@entities/character';
 
 import { getApiErrorMessage } from '@shared/api';
 import { FormLayout } from '@shared/ui';
@@ -21,6 +25,7 @@ export const CharacterFormPage: FC<CharacterFormPageProps> = ({
 }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const { data, isLoading } = useCharactersQuery();
   const createMutation = useCreateCharacterMutation();
   const updateMutation = useUpdateCharacterMutation();
@@ -37,7 +42,11 @@ export const CharacterFormPage: FC<CharacterFormPageProps> = ({
 
       await updateMutation.mutateAsync({ uid, ...values });
     } else {
-      await createMutation.mutateAsync(values);
+      if (!user) {
+        return;
+      }
+
+      await createMutation.mutateAsync({ ...values, creatorUid: user.uid });
     }
 
     handleBack();

@@ -1,15 +1,10 @@
 import { useMutation } from '@tanstack/react-query';
 import { v7 } from 'uuid';
 
-import {
-  resolveCreateAvatarUid,
-  resolveUpdateAvatarUid,
-  type AvatarChange,
-} from '@features/avatar-change';
-
 import { useAuthStore } from '@entities/auth';
 
 import { api, FILE_SCOPES, type Chat } from '@shared/api';
+import { resolveFileUid, type FileChange } from '@shared/lib';
 
 import { CHATS_QUERY_KEY } from './constants';
 
@@ -20,9 +15,9 @@ export const useCreateChatMutation = () =>
       avatarChange,
     }: {
       name: string;
-      avatarChange: AvatarChange;
+      avatarChange: FileChange;
     }) => {
-      const avatarUid = await resolveCreateAvatarUid(
+      const avatarUid = await resolveFileUid(
         FILE_SCOPES.CHAT_AVATAR,
         avatarChange,
       );
@@ -70,14 +65,13 @@ export const useCreateChatMutation = () =>
       return optimisticResult;
     },
 
-    onError: (_, __, onMutateResult, context) => {
+    onError: (_, __, onMutateResult, context) =>
       context.client.setQueryData<Chat[]>(
         [CHATS_QUERY_KEY],
         (old) =>
           old?.filter((character) => character.uid !== onMutateResult?.uid) ||
           [],
-      );
-    },
+      ),
 
     onSuccess: (result, _, onMutateResult, context) => {
       if (result.error) {
@@ -110,9 +104,9 @@ export const useUpdateChatMutation = () =>
     }: {
       uid: string;
       name: string;
-      avatarChange: AvatarChange;
+      avatarChange: FileChange;
     }) => {
-      const avatarUid = await resolveUpdateAvatarUid(
+      const avatarUid = await resolveFileUid(
         FILE_SCOPES.CHAT_AVATAR,
         avatarChange,
       );
@@ -139,12 +133,11 @@ export const useUpdateChatMutation = () =>
       return previousChats;
     },
 
-    onError: (_, __, onMutateResult, context) => {
+    onError: (_, __, onMutateResult, context) =>
       context.client.setQueryData<Chat[]>(
         [CHATS_QUERY_KEY],
         onMutateResult || [],
-      );
-    },
+      ),
 
     onSuccess: (result, { uid }, onMutateResult, context) => {
       if (result.error) {
@@ -184,12 +177,11 @@ export const useDeleteChatMutation = () =>
       return previousChats;
     },
 
-    onError: (_, __, onMutateResult, context) => {
+    onError: (_, __, onMutateResult, context) =>
       context.client.setQueryData<Chat[]>(
         [CHATS_QUERY_KEY],
         onMutateResult || [],
-      );
-    },
+      ),
 
     onSuccess: (result, __, onMutateResult, context) => {
       if (result.error) {

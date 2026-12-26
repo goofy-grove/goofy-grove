@@ -3,12 +3,16 @@ import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {
+  PersonaForm,
+  type PersonaFormValues,
+} from '@pages/personas/ui/persona-form';
+
+import { useAuth } from '@entities/auth';
+import {
   useCreatePersonaMutation,
   usePersonasQuery,
   useUpdatePersonaMutation,
-} from '@pages/personas/model';
-import { PersonaForm } from '@pages/personas/ui/persona-form';
-import type { PersonaFormValues } from '@pages/personas/ui/persona-form/types';
+} from '@entities/persona';
 
 import { getApiErrorMessage } from '@shared/api';
 import { FormLayout } from '@shared/ui';
@@ -18,6 +22,7 @@ import type { PersonaFormPageProps } from './types';
 export const PersonaFormPage: FC<PersonaFormPageProps> = ({ mode, uid }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const { data, isLoading } = usePersonasQuery();
   const createMutation = useCreatePersonaMutation();
   const updateMutation = useUpdatePersonaMutation();
@@ -34,7 +39,11 @@ export const PersonaFormPage: FC<PersonaFormPageProps> = ({ mode, uid }) => {
 
       await updateMutation.mutateAsync({ uid, ...values });
     } else {
-      await createMutation.mutateAsync(values);
+      if (!user) {
+        return;
+      }
+
+      await createMutation.mutateAsync({ ...values, creatorUid: user.uid });
     }
 
     handleBack();

@@ -1,11 +1,10 @@
 import { useState } from 'react';
 
+import type { FileChange } from '@shared/lib';
 import { useObjectUrl } from '@shared/ui/hooks';
 
-import type { AvatarChange } from './types';
-
 export const useAvatarChange = (avatarUid?: string) => {
-  const [avatarChange, setAvatarChange] = useState<AvatarChange>({
+  const [avatarChange, setAvatarChange] = useState<FileChange>({
     type: 'keep',
   });
 

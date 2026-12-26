@@ -1,8 +1,8 @@
-import type { AvatarChange } from '@features/avatar-change';
+import type { FileChange } from '@shared/lib';
 
 export type ChatFormValues = {
   name: string;
-  avatarChange: AvatarChange;
+  avatarChange: FileChange;
 };
 
 export type ChatFormProps = {

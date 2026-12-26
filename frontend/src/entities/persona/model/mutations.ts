@@ -1,16 +1,10 @@
 import { useMutation } from '@tanstack/react-query';
 import { v7 } from 'uuid';
 
-import {
-  resolveCreateAvatarUid,
-  resolveUpdateAvatarUid,
-  type AvatarChange,
-} from '@features/avatar-change';
-
-import { useAuthStore } from '@entities/auth';
-
 import { api, FILE_SCOPES } from '@shared/api';
 import type { Persona } from '@shared/api';
+import { resolveFileUid } from '@shared/lib';
+import type { FileChange } from '@shared/lib';
 
 import { PERSONAS_QUERY_KEY } from './constants';
 
@@ -23,9 +17,10 @@ export const useCreatePersonaMutation = () =>
     }: {
       name: string;
       description: string;
-      avatarChange: AvatarChange;
+      avatarChange: FileChange;
+      creatorUid: string;
     }) => {
-      const avatarUid = await resolveCreateAvatarUid(
+      const avatarUid = await resolveFileUid(
         FILE_SCOPES.PERSONA_AVATAR,
         avatarChange,
       );
@@ -37,12 +32,10 @@ export const useCreatePersonaMutation = () =>
       });
     },
 
-    onMutate: async ({ name, description }, context) => {
+    onMutate: async ({ name, description, creatorUid }, context) => {
       await context.client.cancelQueries({ queryKey: [PERSONAS_QUERY_KEY] });
 
-      const currentUserId = useAuthStore.getState().currentUser?.uid;
-
-      if (!currentUserId) {
+      if (!creatorUid) {
         throw new Error('User is not logged in');
       }
 
@@ -50,7 +43,7 @@ export const useCreatePersonaMutation = () =>
         uid: v7(),
         name,
         description,
-        creator_uid: currentUserId,
+        creator_uid: creatorUid,
         avatar_uid: null,
       };
 
@@ -61,13 +54,12 @@ export const useCreatePersonaMutation = () =>
       return optimisticResult;
     },
 
-    onError: (_, __, onMutateResult, context) => {
+    onError: (_, __, onMutateResult, context) =>
       context.client.setQueryData<Persona[]>(
         [PERSONAS_QUERY_KEY],
         (old) =>
           old?.filter((persona) => persona.uid !== onMutateResult?.uid) || [],
-      );
-    },
+      ),
 
     onSuccess: (result, _, onMutateResult, context) => {
       if (result.error) {
@@ -101,9 +93,9 @@ export const useUpdatePersonaMutation = () =>
       uid: string;
       name: string;
       description: string;
-      avatarChange: AvatarChange;
+      avatarChange: FileChange;
     }) => {
-      const avatarUid = await resolveUpdateAvatarUid(
+      const avatarUid = await resolveFileUid(
         FILE_SCOPES.PERSONA_AVATAR,
         avatarChange,
       );
@@ -132,12 +124,11 @@ export const useUpdatePersonaMutation = () =>
       return previousPersonas;
     },
 
-    onError: (_, __, onMutateResult, context) => {
+    onError: (_, __, onMutateResult, context) =>
       context.client.setQueryData<Persona[]>(
         [PERSONAS_QUERY_KEY],
         onMutateResult || [],
-      );
-    },
+      ),
 
     onSuccess: (result, { uid }, onMutateResult, context) => {
       if (result.error) {
@@ -177,12 +168,11 @@ export const useDeletePersonaMutation = () =>
       return previousPersonas;
     },
 
-    onError: (_, __, onMutateResult, context) => {
+    onError: (_, __, onMutateResult, context) =>
       context.client.setQueryData<Persona[]>(
         [PERSONAS_QUERY_KEY],
         onMutateResult || [],
-      );
-    },
+      ),
 
     onSuccess: (result, __, onMutateResult, context) => {
       if (result.error) {

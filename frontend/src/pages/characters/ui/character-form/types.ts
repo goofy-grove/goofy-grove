@@ -1,9 +1,9 @@
-import type { AvatarChange } from '@features/avatar-change';
+import type { FileChange } from '@shared/lib';
 
 export type CharacterFormValues = {
   name: string;
   description: string;
-  avatarChange: AvatarChange;
+  avatarChange: FileChange;
 };
 
 export type CharacterFormProps = {

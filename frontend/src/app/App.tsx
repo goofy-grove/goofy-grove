@@ -8,6 +8,7 @@ import { AuthProvider, useAuth } from '@entities/auth';
 import { queryClient } from '@shared/lib';
 
 import { router } from './lib';
+import { RealtimeProvider } from './model/realtime';
 
 const InnerApp = () => {
   const auth = useAuth();
@@ -20,7 +21,9 @@ export const App = () => {
     <StrictMode>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
-          <InnerApp />
+          <RealtimeProvider>
+            <InnerApp />
+          </RealtimeProvider>
         </AuthProvider>
 
         {import.meta.env.DEV && <ReactQueryDevtools initialIsOpen={false} />}

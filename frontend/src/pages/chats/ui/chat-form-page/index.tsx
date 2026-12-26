@@ -7,8 +7,7 @@ import {
   useCreateChatMutation,
   useUpdateChatMutation,
 } from '@pages/chats/model';
-import { ChatForm } from '@pages/chats/ui/chat-form';
-import type { ChatFormValues } from '@pages/chats/ui/chat-form/types';
+import { ChatForm, type ChatFormValues } from '@pages/chats/ui/chat-form';
 
 import { getApiErrorMessage } from '@shared/api';
 import { FormLayout } from '@shared/ui';
