@@ -21,7 +21,7 @@ export type ChatViewProps = {
   selectedPersonaId: string;
   messages: ChatMessageData[];
   onPersonaChange: (id: string) => void;
-  onSend: (content: JSONContent) => void;
+  onSend: (content: JSONContent) => void | Promise<void>;
   onTriggerCharacter: (id: string) => void;
   onEditCharacter: (id: string) => void;
   onStop?: () => void;

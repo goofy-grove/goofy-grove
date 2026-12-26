@@ -9,5 +9,5 @@ export type ChatComposerProps = {
   initialContent?: JSONContent;
 
   onPersonaChange: (id: string) => void;
-  onSend: (content: JSONContent) => void;
+  onSend: (content: JSONContent) => void | Promise<void>;
 };

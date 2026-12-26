@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react';
 
 export type RichEditorProps = {
   initialContent?: JSONContent | string;
-  onSend: (content: JSONContent) => void;
+  onSend: (content: JSONContent) => void | Promise<void>;
   blocked?: boolean;
   sendLabel?: string;
   onCancel?: () => void;

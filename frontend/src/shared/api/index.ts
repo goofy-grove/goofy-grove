@@ -6,16 +6,16 @@ import { messages } from './messages';
 import { personas } from './personas';
 import { users } from './user';
 
-export * from './common';
-export * from './socket';
-export { FILE_SCOPES } from './files';
-export { UserSchema } from './user';
-export type { FileScope } from './files';
 export type { Character } from './characters';
-export type { Persona } from './personas';
-export type { User } from './user';
 export type { Chat } from './chats';
-export type { MessageDto, SendMessageDto } from './messages';
+export * from './common';
+export { FILE_SCOPES } from './files';
+export type { FileScope } from './files';
+export type { MessageDto, MessagesPageDto, SendMessageDto } from './messages';
+export type { Persona } from './personas';
+export * from './socket';
+export { UserSchema } from './user';
+export type { User } from './user';
 
 export const api = {
   auth,

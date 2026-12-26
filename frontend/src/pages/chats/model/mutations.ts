@@ -1,12 +1,19 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, type InfiniteData } from '@tanstack/react-query';
 import { v7 } from 'uuid';
 
 import { useAuthStore } from '@entities/auth';
 
-import { api, FILE_SCOPES, type Chat } from '@shared/api';
+import {
+  api,
+  FILE_SCOPES,
+  type Chat,
+  type MessagesPageDto,
+  type SendMessageDto,
+} from '@shared/api';
 import { resolveFileUid, type FileChange } from '@shared/lib';
 
 import { CHATS_QUERY_KEY } from './constants';
+import { getMessagesQueryKey } from './query';
 
 export const useCreateChatMutation = () =>
   useMutation({
@@ -192,5 +199,73 @@ export const useDeleteChatMutation = () =>
 
         throw result.data;
       }
+    },
+  });
+
+export const useSendMessageMutation = () =>
+  useMutation({
+    mutationFn: async ({
+      chatUid,
+      payload,
+    }: {
+      chatUid: string;
+      payload: SendMessageDto;
+    }) => {
+      const response = await api.messages.send(chatUid, payload);
+
+      if (response.error) {
+        throw response.data;
+      }
+
+      return response.data;
+    },
+
+    onSuccess: (message, { chatUid }, _, context) => {
+      const messagesQueryKey = getMessagesQueryKey(chatUid);
+
+      const hasMessages =
+        context.client.getQueryData(messagesQueryKey) !== undefined;
+
+      if (hasMessages) {
+        context.client.setQueryData<InfiniteData<MessagesPageDto>>(
+          messagesQueryKey,
+          (old) => {
+            if (!old) {
+              return old;
+            }
+
+            const exists = old.pages.some((page) =>
+              page.messages.some((item) => item.uid === message.uid),
+            );
+
+            const [firstPage, ...rest] = old.pages;
+
+            if (exists || !firstPage) {
+              return old;
+            }
+
+            return {
+              ...old,
+              pages: [
+                {
+                  ...firstPage,
+                  messages: [...firstPage.messages, message],
+                },
+                ...rest,
+              ],
+            };
+          },
+        );
+      } else {
+        void context.client.invalidateQueries({
+          queryKey: messagesQueryKey,
+        });
+      }
+
+      context.client.setQueryData<Chat[]>([CHATS_QUERY_KEY], (old) =>
+        old?.map((chat) =>
+          chat.uid === chatUid ? { ...chat, last_message: message } : chat,
+        ),
+      );
     },
   });

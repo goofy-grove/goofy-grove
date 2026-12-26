@@ -23,5 +23,9 @@ export type {
   ChatAdapterContext,
 } from './types';
 
-export { useCreateChatMutation, useUpdateChatMutation } from './mutations';
+export {
+  useCreateChatMutation,
+  useSendMessageMutation,
+  useUpdateChatMutation,
+} from './mutations';
 export { useChatActions } from './use-chat-actions';

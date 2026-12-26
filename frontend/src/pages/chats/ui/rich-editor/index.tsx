@@ -1,8 +1,8 @@
 import {
+  IconBlockquote,
   IconBold,
   IconItalic,
   IconUnderline,
-  IconBlockquote,
 } from '@tabler/icons-react';
 import Placeholder from '@tiptap/extension-placeholder';
 import { EditorContent, useEditor } from '@tiptap/react';
@@ -15,7 +15,7 @@ import { FormattingToolbar } from '@pages/chats/ui/formatting-toolbar';
 
 import { Button } from '@shared/ui';
 
-import type { SelectionMenuProps, RichEditorProps } from './types';
+import type { RichEditorProps, SelectionMenuProps } from './types';
 import type { FC } from 'react';
 
 import '@pages/chats/ui/rich-message/styles.scss';
@@ -55,6 +55,7 @@ export const RichEditor: FC<RichEditorProps> = ({
 }) => {
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'chat' });
   const [formatOpen, setFormatOpen] = useState(false);
+  const [sending, setSending] = useState(false);
 
   const extensions = useMemo(
     () => [
@@ -99,14 +100,30 @@ export const RichEditor: FC<RichEditorProps> = ({
     editor.view.dispatch(editor.state.tr);
   }, [t, editor]);
 
-  const send = () => {
-    if (!editor || blocked || !editor.getText().trim()) {
+  const send = async () => {
+    if (!editor || blocked || sending || !editor.getText().trim()) {
       return;
     }
 
-    onSend(editor.getJSON());
-    editor.commands.clearContent();
-    editor.commands.focus();
+    setSending(true);
+    editor.setEditable(false, false);
+
+    try {
+      await onSend(editor.getJSON());
+
+      if (!editor.isDestroyed) {
+        editor.commands.clearContent();
+        editor.commands.focus();
+      }
+    } catch {
+      // The mutation exposes the error to the UI. Keep the draft so it can be retried
+    } finally {
+      if (!editor.isDestroyed) {
+        editor.setEditable(true, false);
+      }
+
+      setSending(false);
+    }
   };
 
   return (
@@ -119,7 +136,7 @@ export const RichEditor: FC<RichEditorProps> = ({
           !event.nativeEvent.isComposing
         ) {
           event.preventDefault();
-          send();
+          void send();
         }
       }}
     >
@@ -215,8 +232,8 @@ export const RichEditor: FC<RichEditorProps> = ({
           <Button
             type="button"
             className="chat-send"
-            disabled={!editor || !editor.getText().trim() || blocked}
-            onClick={send}
+            disabled={!editor || !editor.getText().trim() || blocked || sending}
+            onClick={() => void send()}
           >
             {sendLabel ?? t('send')}
 
