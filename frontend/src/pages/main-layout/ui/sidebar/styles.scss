@@ -70,6 +70,11 @@
     background: var(--color-bg-brand-hover);
   }
 
+  &__link svg {
+    width: 24px;
+    height: 24px;
+  }
+
   &__link--active,
   &__link--active:hover {
     background: var(--color-accent-primary);
@@ -146,6 +151,11 @@
       gap: 3px;
       padding: 12px 4px;
       font-size: var(--font-size-xs);
+    }
+
+    &__link svg {
+      width: 28px;
+      height: 28px;
     }
   }
 }

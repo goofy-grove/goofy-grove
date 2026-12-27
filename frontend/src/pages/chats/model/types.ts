@@ -41,7 +41,7 @@ export type ChatMessageData = {
   id: string;
   author: ChatIdentity | null;
   removed?: boolean;
-  content: JSONContent | string;
+  content: JSONContent;
   time: string;
 } & ChatMessagePresentationState;
 

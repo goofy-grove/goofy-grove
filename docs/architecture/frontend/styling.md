@@ -29,8 +29,11 @@ CSS-переменные глобальны, поэтому компоненты
 Breakpoints - исключение из этого правила. Они находятся в
 `frontend/src/shared/ui/styles/media.scss` в виде Sass-переменных и миксинов, потому что
 shared-компоненты импортируют media-миксины, а импорт из `app` в `shared` запрещён. Отдельных
-CSS-переменных для breakpoints нет: CSS custom properties нельзя использовать в media queries.
-Breakpoints в компонентах задаются только через media-миксины.
+CSS-переменных для media queries нет: CSS custom properties нельзя использовать в media queries.
+Breakpoints в компонентах задаются только через media-миксины. Для JavaScript те же значения
+дополнительно публикуются как внутренние CSS-переменные `--breakpoint-*` из
+`frontend/src/app/styles/tokens/_breakpoints.scss`; они не участвуют в media queries и не входят в
+публичный API темы.
 
 ## Файловая структура
 
@@ -48,6 +51,7 @@ frontend/src/app/styles/
     _motion.scss      - длительности и кривые анимаций
     _z-index.scss     - слои интерфейса
     _layout.scss      - ключевые параметры компоновки
+    _breakpoints.scss - внутренние CSS-переменные breakpoints для JavaScript
 
 frontend/src/shared/ui/styles/
   media.scss          - breakpoints и media-миксины для компонентов
@@ -92,6 +96,9 @@ frontend/src/shared/ui/styles/
 | Компоненты | `--<component>-*` - только внутри компонента                                      |
 
 Неоднозначные префиксы вроде `--text-*` для размеров и цветов одновременно не используются.
+
+Breakpoints хранятся как Sass-переменные `$breakpoint-*`; для JavaScript дополнительно публикуются
+внутренние CSS-переменные `--breakpoint-*`.
 
 Для шкал допустимы размерные имена (`sm`, `md`, `lg`) и числовые ступени. Имена конкретного цвета
 или значения в семантическом слое не используются.

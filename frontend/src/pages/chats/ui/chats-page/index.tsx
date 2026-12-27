@@ -16,7 +16,7 @@ import {
   Text,
   IconLoader,
   Button,
-  useBreakpoints,
+  useBreakpoint,
   ActionSheet,
   Dropdown,
   ConfirmModal,
@@ -38,7 +38,7 @@ export const ChatsPage = () => {
     });
   };
 
-  const { isMobileSm } = useBreakpoints();
+  const isMobileSm = useBreakpoint('mobile-sm');
 
   const {
     actions,

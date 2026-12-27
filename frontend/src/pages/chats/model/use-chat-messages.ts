@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { v7 } from 'uuid';
 
 import { formatChatTime, toChatMessage, toSendMessage } from './adapters';
@@ -66,15 +66,19 @@ export const useChatMessages = (
     sendRequest({ ...message, failed: false });
   };
 
-  const serverMessages = (messagesQuery.data?.pages ?? [])
-    .slice()
-    .reverse()
-    .flatMap((page) =>
-      page.messages.map((message) => ({
-        createdAt: message.created_at,
-        message: toChatMessage(message, messageContext),
-      })),
-    );
+  const serverMessages = useMemo(
+    () =>
+      (messagesQuery.data?.pages ?? [])
+        .slice()
+        .reverse()
+        .flatMap((page) =>
+          page.messages.map((message) => ({
+            createdAt: message.created_at,
+            message: toChatMessage(message, messageContext),
+          })),
+        ),
+    [messagesQuery.data, messageContext],
+  );
 
   const pendingMessages = localMessages.map((item) => ({
     createdAt: item.createdAt,

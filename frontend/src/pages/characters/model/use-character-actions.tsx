@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useDeleteCharacterMutation } from '@entities/character';
 
-import { useBreakpoints } from '@shared/ui';
+import { useBreakpoint } from '@shared/ui';
 import type { ActionSheetItem } from '@shared/ui/action-sheet';
 
 export const useCharacterActions = () => {
@@ -40,7 +40,7 @@ export const useCharacterActions = () => {
     },
   ];
 
-  const { isMobileSm } = useBreakpoints();
+  const isMobileSm = useBreakpoint('mobile-sm');
   const deleteCharacter = useDeleteCharacterMutation();
 
   const navigate = useNavigate();

@@ -1,4 +1,8 @@
-import { parseMessageContent, serializeMessageContent } from '@pages/chats/lib';
+import {
+  contentToPlainText,
+  parseMessageContent,
+  serializeMessageContent,
+} from '@pages/chats/lib';
 
 import type {
   Character,
@@ -79,14 +83,15 @@ export const toChatSummary = (chat: Chat) => ({
   lastMessage: chat.last_message
     ? {
         author: chat.last_message.author?.name ?? '[deleted]',
-        // TODO: Use parsed content instead of raw text
-        text: chat.last_message.content,
+        text: contentToPlainText(
+          parseMessageContent(chat.last_message.content),
+        ),
       }
     : undefined,
 });
 
 export const toSendMessage = (
-  content: JSONContent | string,
+  content: JSONContent,
   author: SendMessageDto['author'],
   replyToUid: string | null = null,
 ): SendMessageDto => ({

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useAuth } from '@entities/auth';
@@ -33,15 +34,17 @@ export const useChatViewData = (chatUid: string): ChatViewData => {
   const personasLoadError =
     personasQuery.isError && !hasPersonas ? personasQuery.error : null;
 
-  const ownerNames: Record<string, string> = Object.fromEntries(
-    (chat?.members ?? []).map((member) => [member.uid, member.username]),
-  );
+  const messageContext = useMemo<ChatAdapterContext>(() => {
+    const ownerNames = Object.fromEntries(
+      (chat?.members ?? []).map((member) => [member.uid, member.username]),
+    );
 
-  const messageContext: ChatAdapterContext = {
-    currentUserUid,
-    locale: i18n.language,
-    ownerNames,
-  };
+    return {
+      currentUserUid,
+      locale: i18n.language,
+      ownerNames,
+    };
+  }, [chat?.members, currentUserUid, i18n.language]);
 
   const users: ChatUser[] = (chat?.members ?? []).map((member) => ({
     id: member.uid,

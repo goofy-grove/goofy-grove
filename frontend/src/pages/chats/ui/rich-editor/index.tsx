@@ -13,12 +13,12 @@ import { useTranslation } from 'react-i18next';
 import { richTextExtensions } from '@pages/chats/lib';
 import { FormattingToolbar } from '@pages/chats/ui/formatting-toolbar';
 
-import { Button } from '@shared/ui';
+import { Button, matchesBreakpoint } from '@shared/ui';
 
 import type { RichEditorProps, SelectionMenuProps } from './types';
 import type { FC } from 'react';
 
-import '@pages/chats/ui/rich-message/styles.scss';
+import '@pages/chats/ui/rich-text/styles.scss';
 import './styles.scss';
 
 const selectionMenuOptions: SelectionMenuProps['options'] = {
@@ -33,18 +33,11 @@ const showSelectionMenu: SelectionMenuProps['shouldShow'] = ({
   editor,
   from,
   to,
-}) => {
-  const breakpoint = getComputedStyle(document.documentElement)
-    .getPropertyValue('--mobile-sm')
-    .trim();
-
-  return (
-    window.matchMedia(`(max-width: ${breakpoint})`).matches &&
-    editor.isEditable &&
-    editor.isFocused &&
-    from !== to
-  );
-};
+}) =>
+  matchesBreakpoint('mobile-sm') &&
+  editor.isEditable &&
+  editor.isFocused &&
+  from !== to;
 
 export const RichEditor: FC<RichEditorProps> = ({
   initialContent,

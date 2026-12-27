@@ -16,7 +16,7 @@ import {
   IconLoader,
   PageHeader,
   Text,
-  useBreakpoints,
+  useBreakpoint,
 } from '@shared/ui';
 
 import './styles.scss';
@@ -35,7 +35,7 @@ export const CharactersPage: FC = () => {
     handleEdit,
   } = useCharacterActions();
 
-  const { isMobileSm } = useBreakpoints();
+  const isMobileSm = useBreakpoint('mobile-sm');
   const { data, isLoading } = useCharactersQuery();
 
   const { t } = useTranslation();

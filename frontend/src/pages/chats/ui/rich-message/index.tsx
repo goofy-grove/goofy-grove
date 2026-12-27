@@ -6,7 +6,7 @@ import { richTextExtensions } from '@pages/chats/lib';
 import type { RichMessageProps } from './types';
 import type { FC } from 'react';
 
-import './styles.scss';
+import '@pages/chats/ui/rich-text/styles.scss';
 
 export const RichMessage: FC<RichMessageProps> = ({ content }) => {
   const extensions = useMemo(() => richTextExtensions({ readOnly: true }), []);
@@ -19,11 +19,13 @@ export const RichMessage: FC<RichMessageProps> = ({ content }) => {
   });
 
   useEffect(() => {
-    if (
-      editor &&
-      !editor.isDestroyed
-      // !editor.state.doc.eq(editor.schema.nodeFromJSON(content))
-    ) {
+    if (!editor || editor.isDestroyed) {
+      return;
+    }
+
+    const nextDocument = editor.schema.nodeFromJSON(content);
+
+    if (!editor.state.doc.eq(nextDocument)) {
       editor.commands.setContent(content, { emitUpdate: false });
     }
   }, [editor, content]);

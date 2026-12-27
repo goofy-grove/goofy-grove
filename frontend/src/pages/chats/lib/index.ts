@@ -1,4 +1,5 @@
 export {
+  contentToPlainText,
   parseMessageContent,
   serializeMessageContent,
 } from './message-content';

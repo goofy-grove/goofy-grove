@@ -2,7 +2,7 @@ import { IconDotsVertical } from '@tabler/icons-react';
 import { useRef, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { FileAvatar, Button, IconForest, useBreakpoints } from '@shared/ui';
+import { FileAvatar, Button, IconForest } from '@shared/ui';
 
 import { MAX_VISIBLE_CHARACTERS } from './constants';
 
@@ -21,7 +21,6 @@ export const ChatListItem: FC<ChatListItemProps> = ({
   onActions,
 }) => {
   const { t } = useTranslation();
-  const { isMobileSm } = useBreakpoints();
   const visibleCharacters = characters.slice(0, MAX_VISIBLE_CHARACTERS);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -63,9 +62,7 @@ export const ChatListItem: FC<ChatListItemProps> = ({
                 {lastMessage.author}
               </span>
 
-              <span className="chat-list-item__text">
-                {isMobileSm ? lastMessage.text : `: ${lastMessage.text}`}
-              </span>
+              <span className="chat-list-item__text">{lastMessage.text}</span>
             </div>
           ) : (
             t('chat.list.no_messages')

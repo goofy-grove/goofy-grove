@@ -79,33 +79,42 @@
   }
 
   &__message-block {
-    display: flex;
     max-width: 100%;
     overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 
     @include media.mobile-sm {
+      display: flex;
       flex-direction: column;
       gap: 0;
     }
   }
 
   &__author {
-    max-width: 25%;
     color: var(--color-text-primary);
 
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-
-    @include media.mobile-sm {
-      max-width: 100%;
-    }
   }
 
   &__text {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+
+    &::before {
+      content: ': ';
+    }
+
+    @include media.mobile-sm {
+      &::before {
+        content: none;
+      }
+    }
   }
 
   &__pulse {

@@ -6,11 +6,10 @@ import type { JSONContent } from '@tiptap/react';
 
 const schema = getSchema(richTextExtensions());
 
-export const serializeMessageContent = (
-  content: JSONContent | string,
-): string => (typeof content === 'string' ? content : JSON.stringify(content));
+export const serializeMessageContent = (content: JSONContent): string =>
+  JSON.stringify(content);
 
-export const parseMessageContent = (value: string): JSONContent | string => {
+export const parseMessageContent = (value: string): JSONContent => {
   try {
     const parsed: unknown = JSON.parse(value);
 
@@ -37,14 +36,21 @@ export const parseMessageContent = (value: string): JSONContent | string => {
 
     return node.toJSON() as JSONContent;
   } catch {
-    // return {
-    //   type: 'doc',
-    //   content: value.split(/\r?\n/).map((line) => ({
-    //     type: 'paragraph',
-    //     content: line ? [{ type: 'text', text: line }] : [],
-    //   })),
-    // };
-
-    return value;
+    return {
+      type: 'doc',
+      content: value.split(/\r?\n/).map((line) => ({
+        type: 'paragraph',
+        content: line ? [{ type: 'text', text: line }] : [],
+      })),
+    };
   }
+};
+
+export const contentToPlainText = (content: JSONContent): string => {
+  const node = schema.nodeFromJSON(content);
+
+  return node
+    .textBetween(0, node.content.size, ' ', ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 };
