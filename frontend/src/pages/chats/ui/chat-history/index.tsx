@@ -1,4 +1,4 @@
-import { IconArrowDown, IconLeaf, IconRefresh } from '@tabler/icons-react';
+import { IconArrowDown } from '@tabler/icons-react';
 import { defaultRangeExtractor, useVirtualizer } from '@tanstack/react-virtual';
 import {
   useCallback,
@@ -18,22 +18,19 @@ import './styles.scss';
 
 export const ChatHistory: FC<ChatHistoryProps> = ({
   messages,
-  hasOlder = false,
-  loadOlder,
   renderMessage,
   pinnedMessageIds = [],
   footer,
   empty,
+  top,
+  onReachStart,
 }) => {
   const { t } = useTranslation('translation', { keyPrefix: 'chat' });
   const scroller = useRef<HTMLDivElement>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(false);
   const [atBottom, setAtBottom] = useState(true);
-  const fetching = useRef(false);
   const pinned = useRef(true);
   const initialized = useRef(false);
-  const mounted = useRef(true);
+  const previousFirstId = useRef(messages[0]?.id);
 
   const getItemKey = useCallback(
     (index: number) => messages[index].id,
@@ -55,7 +52,7 @@ export const ChatHistory: FC<ChatHistoryProps> = ({
             .filter((index) => index >= 0),
         ]),
       ].sort((a, b) => a - b),
-    paddingStart: 56,
+    paddingStart: top ? 56 : 0,
     anchorTo: 'end',
     followOnAppend: true,
     scrollEndThreshold: 64,
@@ -63,38 +60,21 @@ export const ChatHistory: FC<ChatHistoryProps> = ({
 
   const virtualItems = virtualizer.getVirtualItems();
 
-  useEffect(() => {
-    mounted.current = true;
+  useLayoutEffect(() => {
+    const previousFirst = previousFirstId.current;
+    const currentFirst = messages[0]?.id;
 
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
-
-  const requestOlder = async () => {
-    if (fetching.current || !hasOlder || !loadOlder) {
-      return;
+    if (
+      previousFirst &&
+      currentFirst &&
+      previousFirst !== currentFirst &&
+      messages.some((message) => message.id === previousFirst)
+    ) {
+      pinned.current = false;
     }
 
-    pinned.current = false;
-    fetching.current = true;
-    setLoading(true);
-    setError(false);
-
-    try {
-      await loadOlder();
-    } catch {
-      if (mounted.current) {
-        setError(true);
-      }
-    } finally {
-      fetching.current = false;
-
-      if (mounted.current) {
-        setLoading(false);
-      }
-    }
-  };
+    previousFirstId.current = currentFirst;
+  }, [messages]);
 
   useLayoutEffect(() => {
     // TanStack preserves the visible keyed row across prepends and measurements.
@@ -135,8 +115,9 @@ export const ChatHistory: FC<ChatHistoryProps> = ({
     pinned.current = bottom;
     setAtBottom(bottom);
 
-    if (element.scrollTop < 120 && !error && !loading) {
-      void requestOlder();
+    if (element.scrollTop < 120) {
+      pinned.current = false;
+      onReachStart?.();
     }
   };
 
@@ -155,45 +136,7 @@ export const ChatHistory: FC<ChatHistoryProps> = ({
             className="chat-history__spacer"
             style={{ height: virtualizer.getTotalSize() }}
           >
-            <div className="chat-history__status">
-              {loading ? (
-                <span role="status" className="chat-history__loader">
-                  <IconLeaf size={18} />
-
-                  {t('loading')}
-                </span>
-              ) : error ? (
-                <span role="alert">
-                  {t('history_error')}
-
-                  <Button
-                    size="compact"
-                    variant="ghost"
-                    type="button"
-                    onClick={() => void requestOlder()}
-                  >
-                    <IconRefresh size={16} />
-
-                    {t('retry')}
-                  </Button>
-                </span>
-              ) : hasOlder ? (
-                <Button
-                  size="compact"
-                  variant="ghost"
-                  type="button"
-                  onClick={() => void requestOlder()}
-                >
-                  {t('load_older')}
-                </Button>
-              ) : (
-                <div className="chat-scene-divider">
-                  <IconLeaf size={15} />
-
-                  <span>{t('scene')}</span>
-                </div>
-              )}
-            </div>
+            {top}
 
             {virtualItems.map((row) => (
               <div

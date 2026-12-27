@@ -6,6 +6,7 @@ import { ChatComposer } from '@pages/chats/ui/chat-composer';
 import { ChatEmpty } from '@pages/chats/ui/chat-empty';
 import { ChatHeader } from '@pages/chats/ui/chat-header';
 import { ChatHistory } from '@pages/chats/ui/chat-history';
+import { ChatHistoryStatus } from '@pages/chats/ui/chat-history-status';
 import { ChatMessage } from '@pages/chats/ui/chat-message';
 import { ChatPageError } from '@pages/chats/ui/chat-page-error';
 import { ChatPageStateLayout } from '@pages/chats/ui/chat-page-state-layout';
@@ -71,10 +72,18 @@ export const ChatViewContent = ({
 
         <ChatHistory
           messages={chatMessages.messages}
-          hasOlder={chatMessages.hasOlder}
-          loadOlder={chatMessages.loadOlder}
           renderMessage={(message) => <ChatMessage message={message} />}
           empty={<ChatEmpty />}
+          top={
+            <ChatHistoryStatus
+              isLoading={chatMessages.isLoadingOlder}
+              isError={chatMessages.isOlderError}
+              hasOlder={chatMessages.hasOlder}
+              onLoadOlder={() => void chatMessages.loadOlder()}
+              onRetry={() => void chatMessages.retryLoadOlder()}
+            />
+          }
+          onReachStart={() => void chatMessages.loadOlder()}
         />
 
         <ChatComposer

@@ -9,24 +9,6 @@
   scroll-padding: 20px;
 }
 
-.chat-scene-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  margin: 24px 0;
-  font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
-}
-
-.chat-scene-divider::before,
-.chat-scene-divider::after {
-  content: '';
-  height: 1px;
-  width: 48px;
-  background: var(--color-border-default);
-}
-
 @include media.mobile-sm {
   .chat-history__scroller {
     padding: 0 12px 16px;
@@ -62,38 +44,6 @@
 .chat-history__row .chat-message {
   margin-bottom: 0;
   padding-bottom: 24px;
-}
-
-.chat-history__status {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--font-size-xs);
-  color: var(--color-text-secondary);
-}
-
-.chat-history__status button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  border: 0;
-  background: transparent;
-  color: var(--color-accent-primary);
-  cursor: pointer;
-}
-
-.chat-history__loader {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.chat-history__loader svg {
-  animation: chat-pulse 1.4s ease-in-out infinite;
 }
 
 .chat-history__jump {

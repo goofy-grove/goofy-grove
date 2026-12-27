@@ -16,6 +16,7 @@ import { ChatComposer } from '@pages/chats/ui/chat-composer';
 import { ChatEmpty } from '@pages/chats/ui/chat-empty';
 import { ChatHeader } from '@pages/chats/ui/chat-header';
 import { ChatHistory } from '@pages/chats/ui/chat-history';
+import { ChatHistoryStatus } from '@pages/chats/ui/chat-history-status';
 import { ChatMessage } from '@pages/chats/ui/chat-message';
 import { ChatSurface } from '@pages/chats/ui/chat-surface';
 
@@ -47,6 +48,8 @@ export function ChatScene({ state, background }: ChatSceneProps) {
 
   const historyMode = state === 'history' || state === 'history-error';
   const [oldest, setOldest] = useState(historyMode ? 200 : 0);
+  const [isLoadingOlder, setIsLoadingOlder] = useState(false);
+  const [isOlderError, setIsOlderError] = useState(false);
 
   const [messages, setMessages] = useState<ChatMessageData[]>(() =>
     getInitialMessages(state, history, scene.messages),
@@ -69,6 +72,8 @@ export function ChatScene({ state, background }: ChatSceneProps) {
   const [selectedId, setSelectedId] = useState(scene.persona.id);
 
   const failOnce = useRef(state === 'history-error');
+  const historyFetching = useRef(false);
+  const historyFailed = useRef(false);
   const sequence = useRef(1000);
   const active = useRef(true);
   const isReadOnly = state === 'read-only';
@@ -143,22 +148,56 @@ export function ChatScene({ state, background }: ChatSceneProps) {
     characterReply.trigger(characters[0].id);
   };
 
-  const loadOlder = async () => {
-    await new Promise((resolve) => setTimeout(resolve, 900));
-
-    if (!active.current) {
+  const fetchOlder = async () => {
+    if (historyFetching.current || oldest === 0) {
       return;
     }
 
-    if (failOnce.current) {
-      failOnce.current = false;
-      throw new Error('Demo loading error');
+    historyFetching.current = true;
+    historyFailed.current = false;
+    setIsLoadingOlder(true);
+    setIsOlderError(false);
+
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 900));
+
+      if (!active.current) {
+        return;
+      }
+
+      if (failOnce.current) {
+        failOnce.current = false;
+        throw new Error('Demo loading error');
+      }
+
+      const next = Math.max(0, oldest - CHAT_PAGE_SIZE);
+
+      setMessages((current) => [...history.slice(next, oldest), ...current]);
+      setOldest(next);
+    } catch {
+      if (active.current) {
+        historyFailed.current = true;
+        setIsOlderError(true);
+      }
+    } finally {
+      historyFetching.current = false;
+
+      if (active.current) {
+        setIsLoadingOlder(false);
+      }
+    }
+  };
+
+  const loadOlder = async () => {
+    if (historyFailed.current) {
+      return;
     }
 
-    const next = Math.max(0, oldest - CHAT_PAGE_SIZE);
+    await fetchOlder();
+  };
 
-    setMessages((current) => [...history.slice(next, oldest), ...current]);
-    setOldest(next);
+  const retryLoadOlder = async () => {
+    await fetchOlder();
   };
 
   const saveEdit = (id: string, content: JSONContent) => {
@@ -202,11 +241,19 @@ export function ChatScene({ state, background }: ChatSceneProps) {
 
       <ChatHistory
         messages={messages}
-        hasOlder={oldest > 0}
-        loadOlder={loadOlder}
         pinnedMessageIds={messageEditing.editingIds}
         renderMessage={renderMessage}
         empty={<ChatEmpty />}
+        top={
+          <ChatHistoryStatus
+            isLoading={isLoadingOlder}
+            isError={isOlderError}
+            hasOlder={oldest > 0}
+            onLoadOlder={() => void loadOlder()}
+            onRetry={() => void retryLoadOlder()}
+          />
+        }
+        onReachStart={() => void loadOlder()}
         footer={
           characterReply.generatingCharacter && (
             <CharacterThinking

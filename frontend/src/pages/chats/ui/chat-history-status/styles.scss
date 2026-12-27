@@ -1,0 +1,56 @@
+.chat-history-status {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.chat-history-status button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent-primary);
+  cursor: pointer;
+}
+
+.chat-history-status__loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.chat-history-status__loader svg {
+  animation: chat-pulse 1.4s ease-in-out infinite;
+}
+
+.chat-history-status__error {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.chat-scene-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 24px 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.chat-scene-divider::before,
+.chat-scene-divider::after {
+  content: '';
+  height: 1px;
+  width: 48px;
+  background: var(--color-border-default);
+}
