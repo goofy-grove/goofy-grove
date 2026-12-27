@@ -9,23 +9,19 @@ import {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { CHAT_PAGE_SIZE } from '@pages/chats/model';
-import { ChatMessage } from '@pages/chats/ui/chat-message';
-
 import { Button } from '@shared/ui';
 
-import type { VirtualTimelineProps } from './types';
+import type { ChatHistoryProps } from './types';
 import type { FC } from 'react';
 
 import './styles.scss';
 
-export const VirtualTimeline: FC<VirtualTimelineProps> = ({
+export const ChatHistory: FC<ChatHistoryProps> = ({
   messages,
   hasOlder = false,
   loadOlder,
-  pageSize = CHAT_PAGE_SIZE,
-  onEdit,
-  onRetry,
+  renderMessage,
+  pinnedMessageIds = [],
   footer,
   empty,
 }) => {
@@ -34,7 +30,6 @@ export const VirtualTimeline: FC<VirtualTimelineProps> = ({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [atBottom, setAtBottom] = useState(true);
-  const [editingIds, setEditingIds] = useState<string[]>([]);
   const fetching = useRef(false);
   const pinned = useRef(true);
   const initialized = useRef(false);
@@ -55,7 +50,7 @@ export const VirtualTimeline: FC<VirtualTimelineProps> = ({
       [
         ...new Set([
           ...defaultRangeExtractor(range),
-          ...editingIds
+          ...pinnedMessageIds
             .map((id) => messages.findIndex((message) => message.id === id))
             .filter((index) => index >= 0),
         ]),
@@ -87,7 +82,7 @@ export const VirtualTimeline: FC<VirtualTimelineProps> = ({
     setError(false);
 
     try {
-      await loadOlder(pageSize);
+      await loadOlder();
     } catch {
       if (mounted.current) {
         setError(true);
@@ -146,30 +141,30 @@ export const VirtualTimeline: FC<VirtualTimelineProps> = ({
   };
 
   return (
-    <div className="chat-timeline-shell">
+    <div className="chat-history">
       <div
         ref={scroller}
-        className="chat-timeline scrollbar"
+        className="chat-history__scroller scrollbar"
         role="region"
-        aria-label={t('loadOlder')}
+        aria-label={t('load_older')}
         tabIndex={0}
         onScroll={onScroll}
       >
-        <div className="chat-virtual-content">
+        <div className="chat-history__content">
           <div
-            className="chat-virtual-spacer"
+            className="chat-history__spacer"
             style={{ height: virtualizer.getTotalSize() }}
           >
-            <div className="chat-history-status">
+            <div className="chat-history__status">
               {loading ? (
-                <span role="status" className="chat-history-loader">
+                <span role="status" className="chat-history__loader">
                   <IconLeaf size={18} />
 
                   {t('loading')}
                 </span>
               ) : error ? (
                 <span role="alert">
-                  {t('historyError')}
+                  {t('history_error')}
 
                   <Button
                     size="compact"
@@ -189,7 +184,7 @@ export const VirtualTimeline: FC<VirtualTimelineProps> = ({
                   type="button"
                   onClick={() => void requestOlder()}
                 >
-                  {t('loadOlder')}
+                  {t('load_older')}
                 </Button>
               ) : (
                 <div className="chat-scene-divider">
@@ -206,21 +201,10 @@ export const VirtualTimeline: FC<VirtualTimelineProps> = ({
                 ref={virtualizer.measureElement}
                 data-index={row.index}
                 data-message-id={messages[row.index].id}
-                className="chat-virtual-row"
+                className="chat-history__row"
                 style={{ transform: `translateY(${row.start}px)` }}
               >
-                <ChatMessage
-                  message={messages[row.index]}
-                  onEdit={onEdit}
-                  onRetry={onRetry}
-                  onEditingChange={(id, editing) =>
-                    setEditingIds((current) =>
-                      editing
-                        ? [...new Set([...current, id])]
-                        : current.filter((value) => value !== id),
-                    )
-                  }
-                />
+                {renderMessage(messages[row.index])}
               </div>
             ))}
           </div>
@@ -236,7 +220,7 @@ export const VirtualTimeline: FC<VirtualTimelineProps> = ({
           size="compact"
           variant="ghost"
           type="button"
-          className="chat-jump"
+          className="chat-history__jump"
           onClick={() => {
             pinned.current = true;
             virtualizer.scrollToEnd();

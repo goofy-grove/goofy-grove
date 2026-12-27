@@ -2,9 +2,14 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useChatMessages } from '@pages/chats/model';
+import { ChatComposer } from '@pages/chats/ui/chat-composer';
+import { ChatEmpty } from '@pages/chats/ui/chat-empty';
+import { ChatHeader } from '@pages/chats/ui/chat-header';
+import { ChatHistory } from '@pages/chats/ui/chat-history';
+import { ChatMessage } from '@pages/chats/ui/chat-message';
 import { ChatPageError } from '@pages/chats/ui/chat-page-error';
 import { ChatPageStateLayout } from '@pages/chats/ui/chat-page-state-layout';
-import { ChatView } from '@pages/chats/ui/chat-view';
+import { ChatSurface } from '@pages/chats/ui/chat-surface';
 
 import { getApiErrorMessage } from '@shared/api';
 import { IconLoader } from '@shared/ui';
@@ -57,23 +62,30 @@ export const ChatViewContent = ({
 
   return (
     <div className="chat-view-content">
-      <ChatView
-        avatarUid={viewData.avatarUid ?? undefined}
-        title={viewData.title}
-        users={viewData.users}
-        currentUserId={viewData.currentUserUid}
-        characters={viewData.characters}
-        myPersonas={viewData.myPersonas}
-        selectedPersonaId={activePersonaId}
-        messages={chatMessages.messages}
-        onPersonaChange={setSelectedPersonaId}
-        onSend={handleSend}
-        onRetry={chatMessages.retry}
-        onTriggerCharacter={() => {}}
-        onEditCharacter={() => {}}
-        hasOlder={chatMessages.hasOlder}
-        loadOlder={chatMessages.loadOlder}
-      />
+      <ChatSurface>
+        <ChatHeader
+          avatarUid={viewData.avatarUid ?? undefined}
+          title={viewData.title}
+          users={viewData.users}
+        />
+
+        <ChatHistory
+          messages={chatMessages.messages}
+          hasOlder={chatMessages.hasOlder}
+          loadOlder={chatMessages.loadOlder}
+          renderMessage={(message) => (
+            <ChatMessage message={message} onRetry={chatMessages.retry} />
+          )}
+          empty={<ChatEmpty />}
+        />
+
+        <ChatComposer
+          personas={viewData.myPersonas}
+          selectedId={activePersonaId}
+          onPersonaChange={setSelectedPersonaId}
+          onSend={handleSend}
+        />
+      </ChatSurface>
     </div>
   );
 };

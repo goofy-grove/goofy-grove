@@ -110,6 +110,11 @@ file.
 Avatars are always 1:1. All avatar containers use the shared `--radius-avatar` token so the
 rounded-square shape stays consistent across cards, chats, and the crop editor.
 
+Until the MVP is implemented and verified, accessibility is not a readiness criterion. Do not add
+new ARIA attributes, screen-reader flows, tab-order checks, or other accessibility improvements, and
+do not block work on them. Existing accessibility attributes do not have to be removed;
+accessibility is a separate stage after the MVP.
+
 The existing format/lint/style commands include `src`, `stories`, and `.storybook`. Storybook
 source/configuration is included in TypeScript project configuration. These commands were not run as
 part of this refactor; validation is manual for now.

@@ -68,7 +68,7 @@ export const ChatListItem: FC<ChatListItemProps> = ({
               </span>
             </div>
           ) : (
-            t('chat.list.noMessages')
+            t('chat.list.no_messages')
           )}
         </div>
 

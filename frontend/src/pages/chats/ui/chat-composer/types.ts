@@ -7,6 +7,7 @@ export type ChatComposerProps = {
   selectedId: string;
   blocked?: boolean;
   initialContent?: JSONContent;
+  readOnly?: boolean;
 
   onPersonaChange: (id: string) => void;
   onSend: (content: JSONContent) => void | Promise<void>;

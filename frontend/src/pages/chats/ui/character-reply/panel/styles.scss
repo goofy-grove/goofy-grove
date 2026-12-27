@@ -6,7 +6,6 @@
   align-items: center;
   gap: 14px;
   padding: 0 24px 14px;
-  border-bottom: 1px solid var(--color-border-default);
 }
 
 .chat-characters__label {
@@ -55,12 +54,6 @@
 .chat-character button:disabled {
   opacity: 0.4;
   cursor: default;
-}
-
-.chat-character .chat-character__edit {
-  background: transparent;
-  color: var(--color-text-secondary);
-  padding: 6px;
 }
 
 .chat-character--active {

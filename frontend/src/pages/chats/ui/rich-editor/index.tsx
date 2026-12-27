@@ -208,7 +208,7 @@ export const RichEditor: FC<RichEditorProps> = ({
         <button
           type="button"
           className="chat-format-toggle"
-          aria-label={formatOpen ? t('closeFormat') : t('showFormat')}
+          aria-label={formatOpen ? t('close_format') : t('show_format')}
           aria-expanded={formatOpen}
           onClick={() => setFormatOpen(!formatOpen)}
         >

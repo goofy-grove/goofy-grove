@@ -51,11 +51,9 @@ export type ChatUser = { id: string; name: string };
 
 export type ChatPersona = Extract<ChatIdentity, { kind: 'persona' }>;
 
-export type EditChatMessage = (id: string, content: JSONContent) => void;
-
 export type RetryChatMessage = (id: string) => void;
 
-export type LoadChatHistory = (pageSize: number) => Promise<void>;
+export type LoadChatHistory = () => Promise<void>;
 
 export type ChatViewData = {
   chat: Chat | null;

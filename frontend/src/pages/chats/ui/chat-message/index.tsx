@@ -1,5 +1,5 @@
 import { IconPencil, IconRefresh } from '@tabler/icons-react';
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ChatRole } from '@pages/chats/ui/chat-role';
@@ -16,21 +16,21 @@ import './styles.scss';
 
 export const ChatMessage: FC<ChatMessageProps> = ({
   message,
-  onEdit,
   onRetry,
-  onEditingChange,
+  edit,
 }) => {
   const { t } = useTranslation('translation', { keyPrefix: 'chat' });
-  const [editing, setEditing] = useState(false);
   const titleId = useId();
+  const editing = edit?.editing ? edit : undefined;
 
   const canBeEdited =
+    edit !== undefined &&
     message.author?.kind === 'persona' &&
     message.author.own &&
-    onEdit &&
+    !edit.disabled &&
     !message.removed &&
     message.status !== 'failed' &&
-    !editing;
+    !edit.editing;
 
   return (
     <article
@@ -41,7 +41,7 @@ export const ChatMessage: FC<ChatMessageProps> = ({
 
       <div className="chat-message__main">
         <header className="chat-message__header">
-          <h3 id={titleId}>{message.author?.name ?? t('unknownAuthor')}</h3>
+          <h3 id={titleId}>{message.author?.name ?? t('unknown_author')}</h3>
 
           <ChatRole kind={message.author?.kind} />
 
@@ -51,17 +51,14 @@ export const ChatMessage: FC<ChatMessageProps> = ({
             <span className="chat-message__edited">{t('edited')}</span>
           )}
 
-          {canBeEdited && (
+          {canBeEdited && edit && (
             <Button
               size="compact"
               variant="ghost"
               type="button"
               className="chat-message__edit"
-              onClick={() => {
-                setEditing(true);
-                onEditingChange?.(message.id, true);
-              }}
-              aria-label={`${t('edit')}: ${message.author?.name ?? t('unknownAuthor')}`}
+              onClick={() => edit.onStartEdit(message.id)}
+              aria-label={`${t('edit')}: ${message.author?.name ?? t('unknown_author')}`}
             >
               <IconPencil size={14} />
 
@@ -71,20 +68,16 @@ export const ChatMessage: FC<ChatMessageProps> = ({
         </header>
 
         {message.removed ? (
-          <p>{t('removedMessage')}</p>
+          <p>{t('removed_message')}</p>
         ) : editing ? (
           <div className="chat-message__editing">
             <RichEditor
               initialContent={message.content}
               sendLabel={t('save')}
-              onCancel={() => {
-                setEditing(false);
-                onEditingChange?.(message.id, false);
-              }}
+              onCancel={() => editing.onStopEdit(message.id)}
               onSend={(content) => {
-                onEdit?.(message.id, content);
-                setEditing(false);
-                onEditingChange?.(message.id, false);
+                editing.onSave(message.id, content);
+                editing.onStopEdit(message.id);
               }}
             />
           </div>

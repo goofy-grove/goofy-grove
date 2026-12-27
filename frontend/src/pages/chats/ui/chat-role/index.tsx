@@ -10,7 +10,7 @@ export const ChatRole: FC<ChatRoleProps> = ({ kind }) => {
 
   return (
     <span className={`chat-role chat-role--${kind ?? 'unknown'}`}>
-      {t(kind ?? 'unknownAuthor')}
+      {t(kind ?? 'unknown_author')}
     </span>
   );
 };

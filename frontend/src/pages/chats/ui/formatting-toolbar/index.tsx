@@ -207,7 +207,7 @@ export const FormattingToolbar: FC<FormattingToolbarProps> = ({ editor }) => {
             {t('cancel')}
           </button>
 
-          {error && <p role="alert">{t('invalidUrl')}</p>}
+          {error && <p role="alert">{t('invalid_url')}</p>}
         </div>
       )}
     </>

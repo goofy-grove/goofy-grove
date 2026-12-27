@@ -1,6 +1,6 @@
 @use '@shared/ui/styles/media' as media;
 
-.chat-timeline {
+.chat-history__scroller {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -28,42 +28,43 @@
 }
 
 @include media.mobile-sm {
-  .chat-timeline {
+  .chat-history__scroller {
     padding: 0 12px 16px;
   }
 }
 
-.chat-timeline-shell {
+.chat-history {
   position: relative;
   display: flex;
   flex: 1;
   min-height: 0;
+  border-top: 1px solid var(--color-border-default);
 }
 
-.chat-timeline-shell .chat-timeline {
+.chat-history .chat-history__scroller {
   width: 100%;
   overflow-anchor: none;
   padding-top: 0;
 }
 
-.chat-virtual-spacer {
+.chat-history__spacer {
   position: relative;
   width: 100%;
 }
 
-.chat-virtual-row {
+.chat-history__row {
   position: absolute;
   left: 0;
   top: 0;
   width: 100%;
 }
 
-.chat-virtual-row .chat-message {
+.chat-history__row .chat-message {
   margin-bottom: 0;
   padding-bottom: 24px;
 }
 
-.chat-history-status {
+.chat-history__status {
   position: absolute;
   inset: 0 0 auto;
   height: 48px;
@@ -74,7 +75,7 @@
   color: var(--color-text-secondary);
 }
 
-.chat-history-status button {
+.chat-history__status button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -85,17 +86,17 @@
   cursor: pointer;
 }
 
-.chat-history-loader {
+.chat-history__loader {
   display: inline-flex;
   align-items: center;
   gap: 9px;
 }
 
-.chat-history-loader svg {
+.chat-history__loader svg {
   animation: chat-pulse 1.4s ease-in-out infinite;
 }
 
-.chat-jump {
+.chat-history__jump {
   position: absolute;
   bottom: 12px;
   right: 24px;

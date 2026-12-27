@@ -15,8 +15,13 @@ export const ChatComposer: FC<ChatComposerProps> = ({
   onSend,
   blocked = false,
   initialContent,
+  readOnly = false,
 }) => {
   const { t } = useTranslation('translation', { keyPrefix: 'chat' });
+
+  if (readOnly) {
+    return <p className="chat-read-only">{t('read_only')}</p>;
+  }
 
   const available = personas.filter(
     (identity) => identity.kind === 'persona' && identity.own,
@@ -27,7 +32,7 @@ export const ChatComposer: FC<ChatComposerProps> = ({
   return (
     <section className="chat-composer" aria-label={t('editor')}>
       <div className="chat-composer__identity">
-        <span>{t('writeAs')}</span>
+        <span>{t('write_as')}</span>
 
         <PersonaSelect
           personas={available}

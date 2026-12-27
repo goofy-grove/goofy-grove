@@ -20,7 +20,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div style={{ maxWidth: 980, margin: '0 auto' }}>
+      <div style={{ maxWidth: 980, margin: '0 auto', height: '100vh' }}>
         <Story />
       </div>
     ),
@@ -67,7 +67,6 @@ export const SendFormattedMessage: Story = {
     await expect(editor.textContent).toBe('');
     await expect(send).toBeDisabled();
     await userEvent.click(await canvas.findByRole('button', { name: 'Stop' }));
-    await expect(canvas.getByRole('status')).toHaveTextContent('Reply stopped');
   },
 };
 
@@ -126,12 +125,6 @@ export const TriggerSpecificCharacter: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
-    await expect(
-      canvas.queryByRole('button', { name: 'Edit character: Owl' }),
-    ).not.toBeInTheDocument();
-    await expect(
-      canvas.getByRole('button', { name: 'Edit character: Moss' }),
-    ).toBeInTheDocument();
     await userEvent.click(
       canvas.getByRole('button', { name: 'Ask to reply: Owl' }),
     );

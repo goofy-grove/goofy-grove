@@ -1,4 +1,4 @@
-import { IconPencil, IconPlayerPlay } from '@tabler/icons-react';
+import { IconPlayerPlay } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 
 import { IdentityAvatar } from '@pages/chats/ui/identity-avatar';
@@ -12,11 +12,9 @@ import './styles.scss';
 
 export const CharacterPanel: FC<CharacterPanelProps> = ({
   characters,
-  currentUserId,
   generatingId,
   disabled,
   onTrigger,
-  onEdit,
 }) => {
   const { t } = useTranslation('translation', { keyPrefix: 'chat' });
 
@@ -46,26 +44,11 @@ export const CharacterPanel: FC<CharacterPanelProps> = ({
 
               {t('trigger')}
             </Button>
-
-            {character.ownerId === currentUserId && !disabled && (
-              <Button
-                size="compact"
-                variant="ghost"
-                type="button"
-                className="chat-character__edit"
-                aria-label={`${t('editCharacter')}: ${character.name}`}
-                title={t('editCharacter')}
-                disabled={!!generatingId}
-                onClick={() => onEdit(character.id)}
-              >
-                <IconPencil size={17} />
-              </Button>
-            )}
           </div>
         ))}
       </div>
 
-      {!characters.length && <span>{t('noCharacters')}</span>}
+      {!characters.length && <span>{t('no_characters')}</span>}
     </section>
   );
 };
