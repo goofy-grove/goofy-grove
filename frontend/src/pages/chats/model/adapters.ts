@@ -25,6 +25,12 @@ const initials = (name: string) =>
     .join('')
     .toLocaleUpperCase();
 
+export const formatChatTime = (date: Date, locale: string) =>
+  new Intl.DateTimeFormat(locale, {
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(date);
+
 export const toChatCharacter = (character: Character): ChatCharacter => ({
   id: character.uid,
   kind: 'character',
@@ -61,10 +67,7 @@ export const toChatMessage = (
         : toChatCharacter(message.author),
   content: parseMessageContent(message.is_removed ? '' : message.content),
   removed: message.is_removed,
-  time: new Intl.DateTimeFormat(context.locale, {
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(message.created_at),
+  time: formatChatTime(message.created_at, context.locale),
 });
 
 export const toChatSummary = (chat: Chat) => ({

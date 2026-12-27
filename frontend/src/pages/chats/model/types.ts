@@ -1,3 +1,5 @@
+import type { Chat, SendMessageDto } from '@shared/api';
+
 import type { JSONContent } from '@tiptap/react';
 
 export type ChatAdapterContext = {
@@ -54,3 +56,28 @@ export type EditChatMessage = (id: string, content: JSONContent) => void;
 export type RetryChatMessage = (id: string) => void;
 
 export type LoadChatHistory = (pageSize: number) => Promise<void>;
+
+export type ChatViewData = {
+  chat: Chat | null;
+  title: string;
+  avatarUid: string | null;
+  users: ChatUser[];
+  characters: ChatCharacter[];
+  myPersonas: ChatPersona[];
+  currentUserUid: string;
+  messageContext: ChatAdapterContext;
+  isLoading: boolean;
+  isError: boolean;
+  error: Error | null;
+  isNotFound: boolean;
+  refetch: () => Promise<void>;
+};
+
+export type OutgoingChatMessage = {
+  id: string;
+  createdAt: Date;
+  author: ChatPersona;
+  content: JSONContent;
+  payload: SendMessageDto;
+  failed: boolean;
+};

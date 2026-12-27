@@ -1,4 +1,5 @@
 export { useChatsQuery, useMessagesQuery } from './query';
+export { useChatMessages } from './use-chat-messages';
 export { useChatViewData } from './use-chat-view-data';
 export { CHAT_PAGE_SIZE } from './constants';
 export {
@@ -21,6 +22,7 @@ export type {
   RetryChatMessage,
   LoadChatHistory,
   ChatAdapterContext,
+  ChatViewData,
 } from './types';
 
 export {

@@ -6,6 +6,6 @@ export const Route = createFileRoute('/_main-layout/chats/$uid')({
   component: function ChatViewRoute() {
     const { uid } = Route.useParams();
 
-    return <ChatViewPage uid={uid} />;
+    return <ChatViewPage key={uid} uid={uid} />;
   },
 });

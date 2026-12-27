@@ -11,27 +11,27 @@ import type {
   ChatCharacter,
   ChatPersona,
   ChatUser,
+  ChatViewData,
 } from './types';
 
-export const useChatViewData = (chatUid: string) => {
+export const useChatViewData = (chatUid: string): ChatViewData => {
   const { user } = useAuth();
-
-  const {
-    data: chats,
-    isLoading: isChatsLoading,
-    isError: isChatsError,
-  } = useChatsQuery();
-
-  const {
-    data: personas,
-    isLoading: isPersonasLoading,
-    isError: isPersonasError,
-  } = usePersonasQuery();
-
+  const chatsQuery = useChatsQuery();
+  const personasQuery = usePersonasQuery();
   const { i18n } = useTranslation();
 
+  const chats = chatsQuery.data;
+  const personas = personasQuery.data;
+  const hasChats = chats !== undefined;
+  const hasPersonas = personas !== undefined;
   const chat = chats?.find((item) => item.uid === chatUid) ?? null;
   const currentUserUid = user?.uid ?? '';
+
+  const chatsLoadError =
+    chatsQuery.isError && !hasChats ? chatsQuery.error : null;
+
+  const personasLoadError =
+    personasQuery.isError && !hasPersonas ? personasQuery.error : null;
 
   const ownerNames: Record<string, string> = Object.fromEntries(
     (chat?.members ?? []).map((member) => [member.uid, member.username]),
@@ -65,9 +65,13 @@ export const useChatViewData = (chatUid: string) => {
     myPersonas,
     currentUserUid,
     messageContext,
-    isLoading: isChatsLoading || isPersonasLoading,
-    isError: isChatsError || isPersonasError,
+    isLoading: chatsQuery.isLoading || personasQuery.isLoading,
+    isError: Boolean(chatsLoadError || personasLoadError),
+    error: chatsLoadError ?? personasLoadError,
     isNotFound:
-      !isChatsLoading && !isChatsError && chats !== undefined && chat === null,
+      hasChats && !chatsQuery.isLoading && !chatsQuery.isError && chat === null,
+    refetch: async () => {
+      await Promise.all([chatsQuery.refetch(), personasQuery.refetch()]);
+    },
   };
 };
