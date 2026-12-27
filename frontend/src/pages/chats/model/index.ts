@@ -19,7 +19,6 @@ export type {
   ChatCharacter,
   ChatPersona,
   ChatUser,
-  RetryChatMessage,
   LoadChatHistory,
   ChatAdapterContext,
   ChatViewData,

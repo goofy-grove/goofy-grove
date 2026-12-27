@@ -32,5 +32,3 @@ export const YourPersona: Story = { args: { kind: 'persona' } };
 export const OtherPersona: Story = { args: { kind: 'companion' } };
 
 export const RichText: Story = { args: { rich: true } };
-
-export const Failed: Story = { args: { kind: 'persona', failed: true } };

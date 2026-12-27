@@ -14,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Reusable shared chat components with a Storybook-only local demo. Humans write through their own Persona; AI replies through a Character. Composer and messages share a TipTap JSON schema. Sending, editing, retry and stop run locally. The Character response is a fixed demo, not an AI call. No attachments or application routes.',
+          'Reusable shared chat components with a Storybook-only local demo. Humans write through their own Persona; AI replies through a Character. Composer and messages share a TipTap JSON schema. Sending, editing and stop run locally. The Character response is a fixed demo, not an AI call. No attachments or application routes.',
       },
     },
   },
@@ -35,8 +35,6 @@ export const Conversation: Story = {};
 export const FirstMessage: Story = { args: { state: 'empty' } };
 
 export const CharacterIsThinking: Story = { args: { state: 'generating' } };
-
-export const FailedMessage: Story = { args: { state: 'failed' } };
 
 export const ReadOnly: Story = { args: { state: 'read-only' } };
 

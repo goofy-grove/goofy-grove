@@ -1,4 +1,4 @@
-import type { ChatMessageData, RetryChatMessage } from '@pages/chats/model';
+import type { ChatMessageData } from '@pages/chats/model';
 
 import type { JSONContent } from '@tiptap/react';
 
@@ -14,6 +14,5 @@ export type ChatMessageEditing = {
 
 export type ChatMessageProps = {
   message: ChatMessageData;
-  onRetry?: RetryChatMessage;
   edit?: ChatMessageEditing;
 };

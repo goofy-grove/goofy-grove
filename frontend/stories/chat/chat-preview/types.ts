@@ -3,7 +3,6 @@ export type ChatPreviewProps = {
     | 'conversation'
     | 'empty'
     | 'generating'
-    | 'failed'
     | 'read-only'
     | 'history'
     | 'history-error';

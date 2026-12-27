@@ -109,7 +109,7 @@ export const RichEditor: FC<RichEditorProps> = ({
         editor.commands.focus();
       }
     } catch {
-      // The mutation exposes the error to the UI. Keep the draft so it can be retried
+      // Keep the draft so the user can try again.
     } finally {
       if (!editor.isDestroyed) {
         editor.setEditable(true, false);

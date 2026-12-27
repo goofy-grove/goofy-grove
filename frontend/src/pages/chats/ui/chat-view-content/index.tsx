@@ -34,12 +34,12 @@ export const ChatViewContent = ({
 
   const activePersonaId = activePersona?.id ?? '';
 
-  const handleSend = (content: JSONContent) => {
+  const handleSend = async (content: JSONContent) => {
     if (!activePersona) {
       throw new Error('Persona is required');
     }
 
-    chatMessages.send(content, activePersona);
+    await chatMessages.send(content, activePersona);
   };
 
   if (chatMessages.isLoading) {
@@ -73,9 +73,7 @@ export const ChatViewContent = ({
           messages={chatMessages.messages}
           hasOlder={chatMessages.hasOlder}
           loadOlder={chatMessages.loadOlder}
-          renderMessage={(message) => (
-            <ChatMessage message={message} onRetry={chatMessages.retry} />
-          )}
+          renderMessage={(message) => <ChatMessage message={message} />}
           empty={<ChatEmpty />}
         />
 

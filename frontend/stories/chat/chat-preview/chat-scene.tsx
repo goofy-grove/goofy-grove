@@ -169,19 +169,9 @@ export function ChatScene({ state, background }: ChatSceneProps) {
     );
   };
 
-  const retry = (id: string) => {
-    setMessages((current) =>
-      current.map((message) =>
-        message.id === id ? { ...message, status: 'sent' } : message,
-      ),
-    );
-    characterReply.trigger(characters[0].id);
-  };
-
   const renderMessage = (message: ChatMessageData) => (
     <ChatMessage
       message={message}
-      onRetry={isReadOnly ? undefined : retry}
       edit={{
         editing: messageEditing.editingIds.includes(message.id),
         disabled: isReadOnly,

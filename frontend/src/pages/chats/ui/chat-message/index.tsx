@@ -1,4 +1,4 @@
-import { IconPencil, IconRefresh } from '@tabler/icons-react';
+import { IconPencil } from '@tabler/icons-react';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -14,11 +14,7 @@ import type { FC } from 'react';
 
 import './styles.scss';
 
-export const ChatMessage: FC<ChatMessageProps> = ({
-  message,
-  onRetry,
-  edit,
-}) => {
+export const ChatMessage: FC<ChatMessageProps> = ({ message, edit }) => {
   const { t } = useTranslation('translation', { keyPrefix: 'chat' });
   const titleId = useId();
   const editing = edit?.editing ? edit : undefined;
@@ -29,12 +25,11 @@ export const ChatMessage: FC<ChatMessageProps> = ({
     message.author.own &&
     !edit.disabled &&
     !message.removed &&
-    message.status !== 'failed' &&
     !edit.editing;
 
   return (
     <article
-      className={`chat-message chat-message--${message.author?.kind ?? 'unknown'} ${message.status === 'failed' ? 'chat-message--failed' : ''}`}
+      className={`chat-message chat-message--${message.author?.kind ?? 'unknown'}`}
       aria-labelledby={titleId}
     >
       {message.author && <IdentityAvatar identity={message.author} />}
@@ -83,25 +78,6 @@ export const ChatMessage: FC<ChatMessageProps> = ({
           </div>
         ) : (
           <RichMessage content={message.content} />
-        )}
-
-        {!message.removed && message.status === 'failed' && (
-          <div className="chat-message__error" role="alert">
-            <span>{t('failed')}</span>
-
-            {onRetry && (
-              <Button
-                size="compact"
-                variant="ghost"
-                type="button"
-                onClick={() => onRetry(message.id)}
-              >
-                <IconRefresh size={16} />
-
-                {t('retry')}
-              </Button>
-            )}
-          </div>
         )}
       </div>
     </article>

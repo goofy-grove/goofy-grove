@@ -15,11 +15,6 @@ export const getInitialMessages = (
       return [];
     case 'generating':
       return sceneMessages.slice(0, 3);
-    case 'failed':
-      return [
-        ...sceneMessages.slice(0, 1),
-        { ...sceneMessages[1], status: 'failed' },
-      ];
     default:
       return sceneMessages;
   }
