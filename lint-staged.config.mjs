@@ -11,6 +11,8 @@ export default {
     'npm --workspace @goofy-grove/web run check:architecture',
     'npm --workspace @goofy-grove/web run check:storybook',
   ],
+  'packages/configs/**/*.{json,mjs}': 'prettier --write',
+  'packages/configs/**/*': () => 'npm run check:configs',
   'packages/api/**/*.{ts,mjs}': 'prettier --write',
   'packages/api/**/*': () => 'npm run check:api',
   'packages/ui/**/*.{ts,tsx,scss,mjs}': 'prettier --write',

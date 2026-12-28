@@ -1,18 +1,7 @@
 {
+  "extends": "@goofy-grove/configs/tsconfig/base.json",
   "compilerOptions": {
-    "target": "esnext",
-    "lib": ["esnext", "DOM", "DOM.Iterable"],
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "strict": true,
-    "noEmit": true,
-    "skipLibCheck": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true,
-    "verbatimModuleSyntax": true,
-    "moduleDetection": "force"
+    "lib": ["esnext", "DOM", "DOM.Iterable"]
   },
   "include": ["src"]
 }
