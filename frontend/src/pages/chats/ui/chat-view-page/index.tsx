@@ -6,7 +6,7 @@ import { ChatPageError } from '@pages/chats/ui/chat-page-error';
 import { ChatPageStateLayout } from '@pages/chats/ui/chat-page-state-layout';
 import { ChatViewContent } from '@pages/chats/ui/chat-view-content';
 
-import { getApiErrorMessage } from '@shared/api';
+import { getApiErrorMessage } from '@shared/lib';
 import { Button, IconLoader, Text } from '@shared/ui';
 
 import type { ChatViewPageProps } from './types';

@@ -12,7 +12,7 @@ import { ChatPageError } from '@pages/chats/ui/chat-page-error';
 import { ChatPageStateLayout } from '@pages/chats/ui/chat-page-state-layout';
 import { ChatSurface } from '@pages/chats/ui/chat-surface';
 
-import { getApiErrorMessage } from '@shared/api';
+import { getApiErrorMessage } from '@shared/lib';
 import { IconLoader } from '@shared/ui';
 
 import type { ChatViewContentProps } from './types';

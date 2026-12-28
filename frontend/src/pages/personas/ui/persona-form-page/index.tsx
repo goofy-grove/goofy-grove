@@ -14,7 +14,7 @@ import {
   useUpdatePersonaMutation,
 } from '@entities/persona';
 
-import { getApiErrorMessage } from '@shared/api';
+import { getApiErrorMessage } from '@shared/lib';
 import { FormLayout } from '@shared/ui';
 
 import type { PersonaFormPageProps } from './types';

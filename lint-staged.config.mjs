@@ -11,5 +11,7 @@ export default {
     'npm --prefix frontend run check:architecture',
     'npm --prefix frontend run check:storybook',
   ],
+  'packages/api/**/*.{ts,mjs}': 'prettier --write',
+  'packages/api/**/*': () => 'npm run check:api',
   'server/**/*.{rs,toml,lock}': () => 'npm run check:rust:fix',
 };

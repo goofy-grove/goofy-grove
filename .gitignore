@@ -8,3 +8,5 @@
 !.husky/pre-push
 !.husky/.gitignore
 /node_modules/
+/packages/*/node_modules/
+/packages/*/dist/

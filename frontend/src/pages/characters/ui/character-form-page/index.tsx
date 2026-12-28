@@ -14,7 +14,7 @@ import {
   useUpdateCharacterMutation,
 } from '@entities/character';
 
-import { getApiErrorMessage } from '@shared/api';
+import { getApiErrorMessage } from '@shared/lib';
 import { FormLayout } from '@shared/ui';
 
 import type { CharacterFormPageProps } from './types';

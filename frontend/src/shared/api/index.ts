@@ -1,28 +1,12 @@
-import { auth } from './auth';
-import { characters } from './characters';
-import { chats } from './chats';
-import { files } from './files';
-import { messages } from './messages';
-import { personas } from './personas';
-import { users } from './user';
+import { createApiClient } from '@goofy-grove/api';
 
-export type { Character } from './characters';
-export type { Chat } from './chats';
-export * from './common';
-export { FILE_SCOPES } from './files';
-export type { FileScope } from './files';
-export type { MessageDto, MessagesPageDto, SendMessageDto } from './messages';
-export type { Persona } from './personas';
-export * from './socket';
-export { UserSchema } from './user';
-export type { User } from './user';
+export * from '@goofy-grove/api';
 
-export const api = {
-  auth,
-  users,
-  personas,
-  characters,
-  files,
-  chats,
-  messages,
-};
+export const api = createApiClient({
+  apiUrl: import.meta.env.VITE_API_URL,
+  socketUrl: import.meta.env.VITE_SOCKET_URL,
+});
+
+export const socket = api.socket.socket;
+export const subscribeSocketConnect = api.socket.subscribeSocketConnect;
+export const subscribeServerEvent = api.socket.subscribeServerEvent;

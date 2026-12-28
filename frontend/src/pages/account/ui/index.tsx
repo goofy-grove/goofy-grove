@@ -8,7 +8,7 @@ import { useAvatarChange } from '@features/avatar-change';
 
 import { useAuth } from '@entities/auth';
 
-import { getApiErrorMessage } from '@shared/api';
+import { getApiErrorMessage } from '@shared/lib';
 import { Button, Form, Input, PageHeader, Text } from '@shared/ui';
 
 import './styles.scss';

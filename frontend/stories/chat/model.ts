@@ -6,8 +6,7 @@ import {
 } from '@pages/chats/model';
 import type { ChatMessageData } from '@pages/chats/model';
 
-import type { MessageAuthorDto } from '@shared/api/messages';
-
+import type { MessageAuthorDto } from '@goofy-grove/api';
 import type { JSONContent } from '@tiptap/react';
 
 export const text = (value: string, mark?: string): JSONContent => ({

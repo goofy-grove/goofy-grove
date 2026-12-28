@@ -9,7 +9,7 @@ import {
 } from '@pages/chats/model';
 import { ChatForm, type ChatFormValues } from '@pages/chats/ui/chat-form';
 
-import { getApiErrorMessage } from '@shared/api';
+import { getApiErrorMessage } from '@shared/lib';
 import { FormLayout } from '@shared/ui';
 
 import type { ChatFormPageProps } from './types';
