@@ -1,4 +1,4 @@
-# Copy paste this file to server/config.yml and modify as needed
+# Copy paste this file to config.yml and modify as needed
 
 # Server IP and Port Configuration
 host: 127.0.0.2

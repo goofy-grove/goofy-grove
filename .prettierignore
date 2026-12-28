@@ -1,5 +1,5 @@
 /apps/web/dist/
 /apps/web/dist-ssr/
 /apps/web/storybook-static/
-/server/target/
-/server/data/
+/apps/server/target/
+/apps/server/data/
