@@ -1,0 +1,58 @@
+{
+  "name": "@goofy-grove/ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
+    "./styles/*": "./src/styles/*",
+    "./package.json": "./package.json"
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "check": "npm run check:format && npm run check:lint && npm run check:types && npm run check:styles",
+    "check:format": "prettier --check \"src/**/*.{ts,tsx,scss}\" \"eslint.config.mjs\" \"stylelint.config.mjs\"",
+    "check:lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "check:lint:fix": "eslint \"src/**/*.{ts,tsx}\" --fix",
+    "check:styles": "stylelint \"src/**/*.scss\"",
+    "check:styles:fix": "stylelint \"src/**/*.scss\" --fix",
+    "check:types": "tsc --noEmit -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "dependencies": {
+    "@floating-ui/react": "^0.27.19",
+    "@tabler/icons-react": "^3.41.1",
+    "react-advanced-cropper": "0.20.1",
+    "react-responsive": "^10.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-plugin-import-x": "^4.16.2",
+    "eslint-plugin-prettier": "^5.5.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "postcss-scss": "^4.0.9",
+    "prettier": "3.8.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "stylelint": "^17.6.0",
+    "stylelint-config-sass-guidelines": "^13.0.0",
+    "stylelint-order": "^8.1.1",
+    "stylelint-prettier": "^5.0.3",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.58.0"
+  }
+}

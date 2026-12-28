@@ -1,8 +1,7 @@
+import { Alert, Button } from '@goofy-grove/ui';
 import { useTranslation } from 'react-i18next';
 
 import { ChatPageStateLayout } from '@pages/chats/ui/chat-page-state-layout';
-
-import { Alert, Button } from '@shared/ui';
 
 import type { ChatPageErrorProps } from './types';
 

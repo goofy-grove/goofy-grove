@@ -1,3 +1,4 @@
+import { useBreakpoint } from '@goofy-grove/ui';
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
@@ -5,8 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useDeleteCharacterMutation } from '@entities/character';
 
-import { useBreakpoint } from '@shared/ui';
-import type { ActionSheetItem } from '@shared/ui/action-sheet';
+import type { ActionSheetItem } from '@goofy-grove/ui';
 
 export const useCharacterActions = () => {
   const [isActionSheetOpen, setIsActionSheetOpen] = useState(false);

@@ -1,7 +1,7 @@
+import { useObjectUrl } from '@goofy-grove/ui';
 import { useState } from 'react';
 
 import type { FileChange } from '@shared/lib';
-import { useObjectUrl } from '@shared/ui/hooks';
 
 export const useAvatarChange = (avatarUid?: string) => {
   const [avatarChange, setAvatarChange] = useState<FileChange>({

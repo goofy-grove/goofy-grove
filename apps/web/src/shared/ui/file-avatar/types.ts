@@ -1,4 +1,4 @@
-import type { AvatarProps } from '@shared/ui/avatar';
+import type { AvatarProps } from '@goofy-grove/ui';
 
 export type FileAvatarProps = Omit<AvatarProps, 'src'> & {
   fileUid?: string | null;

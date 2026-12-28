@@ -23,6 +23,10 @@ export default defineConfig({
       '@widgets': path.resolve(__dirname, './src/widgets'),
       '@pages': path.resolve(__dirname, './src/pages'),
       '@app': path.resolve(__dirname, './src/app'),
+      '@goofy-grove/ui/styles': path.resolve(
+        __dirname,
+        '../../packages/ui/src/styles',
+      ),
     },
   },
 });

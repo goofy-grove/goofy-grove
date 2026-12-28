@@ -1,3 +1,4 @@
+import { IconLoader } from '@goofy-grove/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -13,7 +14,6 @@ import { ChatPageStateLayout } from '@pages/chats/ui/chat-page-state-layout';
 import { ChatSurface } from '@pages/chats/ui/chat-surface';
 
 import { getApiErrorMessage } from '@shared/lib';
-import { IconLoader } from '@shared/ui';
 
 import type { ChatViewContentProps } from './types';
 import type { JSONContent } from '@tiptap/react';

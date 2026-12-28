@@ -1,9 +1,9 @@
+import { Input } from '@goofy-grove/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useAvatarChange } from '@features/avatar-change';
 
-import { Input } from '@shared/ui';
 import { Form } from '@shared/ui/form';
 
 import type { ChatFormProps } from './types';

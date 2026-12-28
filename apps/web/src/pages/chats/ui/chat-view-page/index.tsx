@@ -1,3 +1,4 @@
+import { Button, IconLoader, Text } from '@goofy-grove/ui';
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
@@ -7,7 +8,6 @@ import { ChatPageStateLayout } from '@pages/chats/ui/chat-page-state-layout';
 import { ChatViewContent } from '@pages/chats/ui/chat-view-content';
 
 import { getApiErrorMessage } from '@shared/lib';
-import { Button, IconLoader, Text } from '@shared/ui';
 
 import type { ChatViewPageProps } from './types';
 

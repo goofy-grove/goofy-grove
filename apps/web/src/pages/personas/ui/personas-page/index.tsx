@@ -1,3 +1,4 @@
+import { Button, ConfirmModal, IconLoader, Text } from '@goofy-grove/ui';
 import { IconPlusFilled } from '@tabler/icons-react';
 import { useNavigate } from '@tanstack/react-router';
 import { useState, type FC } from 'react';
@@ -7,14 +8,7 @@ import { PersonaItem } from '@pages/personas/ui/persona-item';
 
 import { useDeletePersonaMutation, usePersonasQuery } from '@entities/persona';
 
-import {
-  Button,
-  ConfirmModal,
-  GroveScene,
-  IconLoader,
-  PageHeader,
-  Text,
-} from '@shared/ui';
+import { GroveScene, PageHeader } from '@shared/ui';
 
 import './styles.scss';
 

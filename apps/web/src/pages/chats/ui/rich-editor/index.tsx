@@ -1,3 +1,4 @@
+import { Button, matchesBreakpoint } from '@goofy-grove/ui';
 import {
   IconBlockquote,
   IconBold,
@@ -12,8 +13,6 @@ import { useTranslation } from 'react-i18next';
 
 import { richTextExtensions } from '@pages/chats/lib';
 import { FormattingToolbar } from '@pages/chats/ui/formatting-toolbar';
-
-import { Button, matchesBreakpoint } from '@shared/ui';
 
 import type { RichEditorProps, SelectionMenuProps } from './types';
 import type { FC } from 'react';

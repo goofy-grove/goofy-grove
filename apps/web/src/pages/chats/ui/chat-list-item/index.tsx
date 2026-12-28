@@ -1,8 +1,9 @@
+import { Button } from '@goofy-grove/ui';
 import { IconDotsVertical } from '@tabler/icons-react';
 import { useRef, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { FileAvatar, Button, IconForest } from '@shared/ui';
+import { FileAvatar, IconForest } from '@shared/ui';
 
 import { MAX_VISIBLE_CHARACTERS } from './constants';
 

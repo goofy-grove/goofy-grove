@@ -1,3 +1,4 @@
+import { Button, Input, Text } from '@goofy-grove/ui';
 import { IconLogout } from '@tabler/icons-react';
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +10,7 @@ import { useAvatarChange } from '@features/avatar-change';
 import { useAuth } from '@entities/auth';
 
 import { getApiErrorMessage } from '@shared/lib';
-import { Button, Form, Input, PageHeader, Text } from '@shared/ui';
+import { Form, PageHeader } from '@shared/ui';
 
 import './styles.scss';
 

@@ -1,9 +1,8 @@
+import { Select } from '@goofy-grove/ui';
 import { useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 
-import { Select } from '@shared/ui/select';
-import type { SelectItem } from '@shared/ui/select/types';
-
+import type { SelectItem } from '@goofy-grove/ui';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 function SelectPreview({

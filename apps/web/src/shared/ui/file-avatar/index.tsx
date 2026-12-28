@@ -1,6 +1,6 @@
+import { Avatar } from '@goofy-grove/ui';
 import { type FC } from 'react';
 
-import { Avatar } from '@shared/ui/avatar';
 import { useFileUrl } from '@shared/ui/hooks';
 
 import type { FileAvatarProps } from './types';

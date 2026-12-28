@@ -1,7 +1,7 @@
+import { Text } from '@goofy-grove/ui';
 import { type FC } from 'react';
 
 import { FileAvatar } from '@shared/ui/file-avatar';
-import { Text } from '@shared/ui/text';
 
 import type { PortraitCardProps } from './types';
 

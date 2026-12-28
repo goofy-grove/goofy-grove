@@ -1,6 +1,7 @@
+import { Text } from '@goofy-grove/ui';
 import { useTranslation } from 'react-i18next';
 
-import { LocaleSwitcher, PageHeader, Text } from '@shared/ui';
+import { LocaleSwitcher, PageHeader } from '@shared/ui';
 
 import type { FC } from 'react';
 

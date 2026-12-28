@@ -13,5 +13,7 @@ export default {
   ],
   'packages/api/**/*.{ts,mjs}': 'prettier --write',
   'packages/api/**/*': () => 'npm run check:api',
+  'packages/ui/**/*.{ts,tsx,scss,mjs}': 'prettier --write',
+  'packages/ui/**/*': () => 'npm run check:ui',
   'apps/server/**/*.{rs,toml,lock}': () => 'npm run check:rust:fix',
 };

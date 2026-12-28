@@ -1,8 +1,9 @@
+import { Button } from '@goofy-grove/ui';
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Button, PortraitCard } from '@shared/ui';
+import { PortraitCard } from '@shared/ui';
 
 import type { PersonaItemProps } from './types';
 

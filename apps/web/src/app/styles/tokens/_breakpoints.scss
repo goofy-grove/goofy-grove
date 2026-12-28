@@ -1,9 +1,0 @@
-@use '@shared/ui/styles/media' as media;
-
-:where(:root) {
-  --breakpoint-mobile-xs: #{media.$breakpoint-mobile-xs};
-  --breakpoint-mobile-sm: #{media.$breakpoint-mobile-sm};
-  --breakpoint-tablet-sm: #{media.$breakpoint-tablet-sm};
-  --breakpoint-tablet-lg: #{media.$breakpoint-tablet-lg};
-  --breakpoint-desktop-sm: #{media.$breakpoint-desktop-sm};
-}

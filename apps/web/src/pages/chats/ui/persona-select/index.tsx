@@ -1,8 +1,7 @@
+import { Select } from '@goofy-grove/ui';
 import { useTranslation } from 'react-i18next';
 
 import { IdentityAvatar } from '@pages/chats/ui/identity-avatar';
-
-import { Select } from '@shared/ui/select';
 
 import type { PersonaSelectProps } from './types';
 import type { FC } from 'react';

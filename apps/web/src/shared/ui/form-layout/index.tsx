@@ -1,9 +1,6 @@
+import { Button, IconLoader, Text } from '@goofy-grove/ui';
 import { IconArrowLeft } from '@tabler/icons-react';
 import { type FC } from 'react';
-
-import { Button } from '@shared/ui/button';
-import { IconLoader } from '@shared/ui/icons';
-import { Text } from '@shared/ui/text';
 
 import type { FormLayoutProps } from './types';
 

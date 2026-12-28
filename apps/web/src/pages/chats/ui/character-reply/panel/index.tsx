@@ -1,9 +1,8 @@
+import { Button } from '@goofy-grove/ui';
 import { IconPlayerPlay } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 
 import { IdentityAvatar } from '@pages/chats/ui/identity-avatar';
-
-import { Button } from '@shared/ui';
 
 import type { CharacterPanelProps } from './types';
 import type { FC } from 'react';

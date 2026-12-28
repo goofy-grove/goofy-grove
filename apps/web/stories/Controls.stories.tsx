@@ -1,7 +1,6 @@
+import { Button, Card, Dropdown, Input } from '@goofy-grove/ui';
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import { useState } from 'react';
-
-import { Button, Card, Dropdown, Input } from '@shared/ui';
 
 import type { VirtualElement } from '@floating-ui/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';

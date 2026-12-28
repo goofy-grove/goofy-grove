@@ -1,3 +1,4 @@
+import { Alert, Button, IconLoader, ImageCropModal } from '@goofy-grove/ui';
 import {
   IconCheck,
   IconPhotoPlus,
@@ -7,11 +8,7 @@ import {
 import { useRef, useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Alert } from '@shared/ui/alert';
-import { Button } from '@shared/ui/button';
 import { FileAvatar } from '@shared/ui/file-avatar';
-import { IconLoader } from '@shared/ui/icons';
-import { ImageCropModal } from '@shared/ui/image-crop-modal';
 
 import type { FormProps } from './types';
 
@@ -181,6 +178,15 @@ export const Form: FC<FormProps> = ({
       {imageToCrop && (
         <ImageCropModal
           image={imageToCrop}
+          labels={{
+            title: t('image_crop.title'),
+            hint: t('image_crop.hint'),
+            zoomIn: t('image_crop.zoom_in'),
+            zoomOut: t('image_crop.zoom_out'),
+            error: t('image_crop.error'),
+            cancel: t('common.cancel'),
+            apply: t('image_crop.apply'),
+          }}
           onCrop={handleCropApply}
           onCancel={handleCropCancel}
         />

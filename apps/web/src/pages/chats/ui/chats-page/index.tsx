@@ -1,3 +1,12 @@
+import {
+  Text,
+  IconLoader,
+  Button,
+  useBreakpoint,
+  ActionSheet,
+  Dropdown,
+  ConfirmModal,
+} from '@goofy-grove/ui';
 import { IconPlusFilled } from '@tabler/icons-react';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
@@ -10,17 +19,7 @@ import {
 } from '@pages/chats/model';
 import { ChatListItem } from '@pages/chats/ui/chat-list-item';
 
-import {
-  GroveScene,
-  PageHeader,
-  Text,
-  IconLoader,
-  Button,
-  useBreakpoint,
-  ActionSheet,
-  Dropdown,
-  ConfirmModal,
-} from '@shared/ui';
+import { GroveScene, PageHeader } from '@shared/ui';
 
 import './styles.scss';
 
@@ -106,6 +105,7 @@ export const ChatsPage = () => {
           <ActionSheet
             isOpened={isActionsOpened}
             items={actions}
+            closeTitle={t('common.close')}
             showClose
             onClose={handleClose}
           />

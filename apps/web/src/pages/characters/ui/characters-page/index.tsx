@@ -1,3 +1,11 @@
+import {
+  ActionSheet,
+  Button,
+  ConfirmModal,
+  IconLoader,
+  Text,
+  useBreakpoint,
+} from '@goofy-grove/ui';
 import { IconPlusFilled } from '@tabler/icons-react';
 import { useNavigate } from '@tanstack/react-router';
 import { type FC } from 'react';
@@ -8,16 +16,7 @@ import { CharacterItem } from '@pages/characters/ui/character-item';
 
 import { useCharactersQuery } from '@entities/character';
 
-import {
-  ActionSheet,
-  Button,
-  ConfirmModal,
-  GroveScene,
-  IconLoader,
-  PageHeader,
-  Text,
-  useBreakpoint,
-} from '@shared/ui';
+import { GroveScene, PageHeader } from '@shared/ui';
 
 import './styles.scss';
 
@@ -103,6 +102,7 @@ export const CharactersPage: FC = () => {
       <ActionSheet
         items={actions}
         isOpened={isActionSheetOpen}
+        closeTitle={t('common.close')}
         onClose={handleCloseActionSheet}
         showClose
       />

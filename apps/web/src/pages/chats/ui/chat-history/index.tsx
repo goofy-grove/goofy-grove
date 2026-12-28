@@ -1,3 +1,4 @@
+import { Button } from '@goofy-grove/ui';
 import { IconArrowDown } from '@tabler/icons-react';
 import { defaultRangeExtractor, useVirtualizer } from '@tanstack/react-virtual';
 import {
@@ -8,8 +9,6 @@ import {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { Button } from '@shared/ui';
 
 import type { ChatHistoryProps } from './types';
 import type { FC } from 'react';

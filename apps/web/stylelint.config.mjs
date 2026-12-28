@@ -24,18 +24,4 @@ export default {
       },
     ],
   },
-  overrides: [
-    {
-      files: ['src/app/styles/tokens/_palette.scss'],
-      rules: {
-        'color-no-hex': null,
-      },
-    },
-    {
-      files: ['src/app/styles/tokens/**/*.scss'],
-      rules: {
-        'declaration-property-value-disallowed-list': null,
-      },
-    },
-  ],
 };

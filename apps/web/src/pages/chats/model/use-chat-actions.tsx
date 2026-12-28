@@ -3,9 +3,9 @@ import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { ActionSheetItem } from '@shared/ui';
-
 import { useDeleteChatMutation } from './mutations';
+
+import type { ActionSheetItem } from '@goofy-grove/ui';
 
 export const useChatActions = () => {
   const { t } = useTranslation();

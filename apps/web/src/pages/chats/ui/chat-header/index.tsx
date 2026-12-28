@@ -1,8 +1,9 @@
+import { Avatar, Button, Dropdown } from '@goofy-grove/ui';
 import { IconTrees, IconUsers } from '@tabler/icons-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Avatar, Button, Dropdown, useFileUrl } from '@shared/ui';
+import { useFileUrl } from '@shared/ui';
 
 import type { ChatHeaderProps } from './types';
 import type { FC } from 'react';

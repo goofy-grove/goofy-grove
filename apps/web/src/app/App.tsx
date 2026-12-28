@@ -1,3 +1,4 @@
+import { HotkeysProvider } from '@goofy-grove/ui';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { RouterProvider } from '@tanstack/react-router';
@@ -20,11 +21,13 @@ export const App = () => {
   return (
     <StrictMode>
       <QueryClientProvider client={queryClient}>
-        <AuthProvider>
-          <RealtimeProvider>
-            <InnerApp />
-          </RealtimeProvider>
-        </AuthProvider>
+        <HotkeysProvider>
+          <AuthProvider>
+            <RealtimeProvider>
+              <InnerApp />
+            </RealtimeProvider>
+          </AuthProvider>
+        </HotkeysProvider>
 
         {import.meta.env.DEV && <ReactQueryDevtools initialIsOpen={false} />}
       </QueryClientProvider>

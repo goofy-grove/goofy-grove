@@ -1,8 +1,7 @@
+import { Select } from '@goofy-grove/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useLocaleSettings } from '@shared/lib';
-
-import { Select } from './select';
 
 export const LocaleSwitcher = () => {
   const { i18n, t } = useTranslation();

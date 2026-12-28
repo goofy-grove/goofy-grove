@@ -1,7 +1,6 @@
+import { Button } from '@goofy-grove/ui';
 import { IconLeaf, IconRefresh } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
-
-import { Button } from '@shared/ui';
 
 import type { ChatHistoryStatusProps } from './types';
 import type { FC } from 'react';

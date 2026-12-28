@@ -1,16 +1,9 @@
+import { Alert, Button, Card, IconLoader, Input } from '@goofy-grove/ui';
 import { useTranslation } from 'react-i18next';
 
 import { useLoginForm } from '@pages/login/model';
 
-import {
-  Alert,
-  Button,
-  Card,
-  GroveScene,
-  IconLoader,
-  Input,
-  LocaleSwitcher,
-} from '@shared/ui';
+import { GroveScene, LocaleSwitcher } from '@shared/ui';
 
 import './styles.scss';
 

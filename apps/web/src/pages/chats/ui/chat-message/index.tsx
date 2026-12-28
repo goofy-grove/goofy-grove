@@ -1,3 +1,4 @@
+import { Button } from '@goofy-grove/ui';
 import { IconPencil } from '@tabler/icons-react';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -6,8 +7,6 @@ import { ChatRole } from '@pages/chats/ui/chat-role';
 import { IdentityAvatar } from '@pages/chats/ui/identity-avatar';
 import { RichEditor } from '@pages/chats/ui/rich-editor';
 import { RichMessage } from '@pages/chats/ui/rich-message';
-
-import { Button } from '@shared/ui';
 
 import type { ChatMessageProps } from './types';
 import type { FC } from 'react';
