@@ -1,8 +1,8 @@
 {
   "overrides": [
     {
-      "files": ["frontend/**/*", "packages/**/*"],
-      "excludeFiles": ["frontend/**/*.md", "packages/**/*.md"],
+      "files": ["apps/web/**/*", "packages/**/*"],
+      "excludeFiles": ["apps/web/**/*.md", "packages/**/*.md"],
       "options": {
         "singleQuote": true,
         "trailingComma": "all",

@@ -1,15 +1,15 @@
 export default {
   '*.md': 'prettier --write',
-  'frontend/{src,stories,.storybook}/**/*.{ts,tsx}':
-    'npm --prefix frontend run check:lint:staged:fix --',
-  'frontend/{src,stories,.storybook}/**/*.scss': [
-    'npm --prefix frontend run check:styles:staged:fix --',
-    'npm --prefix frontend run check:format:staged:fix --',
+  'apps/web/{src,stories,.storybook}/**/*.{ts,tsx}':
+    'npm --workspace @goofy-grove/web run check:lint:staged:fix --',
+  'apps/web/{src,stories,.storybook}/**/*.scss': [
+    'npm --workspace @goofy-grove/web run check:styles:staged:fix --',
+    'npm --workspace @goofy-grove/web run check:format:staged:fix --',
   ],
-  'frontend/**/*': () => [
-    'npm --prefix frontend run check:types',
-    'npm --prefix frontend run check:architecture',
-    'npm --prefix frontend run check:storybook',
+  'apps/web/**/*': () => [
+    'npm --workspace @goofy-grove/web run check:types',
+    'npm --workspace @goofy-grove/web run check:architecture',
+    'npm --workspace @goofy-grove/web run check:storybook',
   ],
   'packages/api/**/*.{ts,mjs}': 'prettier --write',
   'packages/api/**/*': () => 'npm run check:api',

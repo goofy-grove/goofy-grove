@@ -18,7 +18,7 @@ export default defineConfig(
     'src/app/lib/@tanstack/router/route-tree.gen.ts',
   ]),
   {
-    name: 'frontend/typescript',
+    name: 'web/typescript',
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,

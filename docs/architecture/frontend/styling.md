@@ -1,7 +1,7 @@
 # Стандарт стилизации фронтенда
 
 Документ описывает действующий стандарт работы с SCSS, дизайн-токенами, BEM и базовыми компонентами
-во фронтенде Goofy Grove. Стандарт обязателен для `frontend/src`; Storybook использует те же токены.
+во фронтенде Goofy Grove. Стандарт обязателен для `apps/web/src`; Storybook использует те же токены.
 
 ## Область действия
 
@@ -18,27 +18,27 @@
 
 | Что                                                   | Где                                        |
 | :---------------------------------------------------- | :----------------------------------------- |
-| CSS reset, глобальные стили, шрифты и тема приложения | `frontend/src/app/styles`                  |
-| Дефолтные значения CSS-токенов                        | `frontend/src/app/styles/tokens`           |
+| CSS reset, глобальные стили, шрифты и тема приложения | `apps/web/src/app/styles`                  |
+| Дефолтные значения CSS-токенов                        | `apps/web/src/app/styles/tokens`           |
 | SCSS конкретного компонента                           | Рядом с этим компонентом                   |
-| Breakpoints и media-миксины для shared-компонентов    | `frontend/src/shared/ui/styles/media.scss` |
+| Breakpoints и media-миксины для shared-компонентов    | `apps/web/src/shared/ui/styles/media.scss` |
 
 CSS-переменные глобальны, поэтому компоненты из `shared` и других слоёв читают `var(--color-...)`
 без импорта файлов токенов. Тема приложения объявляется в `app`.
 
 Breakpoints - исключение из этого правила. Они находятся в
-`frontend/src/shared/ui/styles/media.scss` в виде Sass-переменных и миксинов, потому что
+`apps/web/src/shared/ui/styles/media.scss` в виде Sass-переменных и миксинов, потому что
 shared-компоненты импортируют media-миксины, а импорт из `app` в `shared` запрещён. Отдельных
 CSS-переменных для media queries нет: CSS custom properties нельзя использовать в media queries.
 Breakpoints в компонентах задаются только через media-миксины. Для JavaScript те же значения
 дополнительно публикуются как внутренние CSS-переменные `--breakpoint-*` из
-`frontend/src/app/styles/tokens/_breakpoints.scss`; они не участвуют в media queries и не входят в
+`apps/web/src/app/styles/tokens/_breakpoints.scss`; они не участвуют в media queries и не входят в
 публичный API темы.
 
 ## Файловая структура
 
 ```text
-frontend/src/app/styles/
+apps/web/src/app/styles/
   general.scss        - глобальная точка входа: reset, базовые стили, импорт шрифтов и токенов
   fonts.scss          - подключение шрифтов через @font-face
   tokens/
@@ -53,7 +53,7 @@ frontend/src/app/styles/
     _layout.scss      - ключевые параметры компоновки
     _breakpoints.scss - внутренние CSS-переменные breakpoints для JavaScript
 
-frontend/src/shared/ui/styles/
+apps/web/src/shared/ui/styles/
   media.scss          - breakpoints и media-миксины для компонентов
 ```
 
@@ -105,7 +105,7 @@ Breakpoints хранятся как Sass-переменные `$breakpoint-*`; �
 
 Семантические цветовые токены группируются по ролям: фон, границы, текст, акценты, статусы. Внутри
 группы имя уточняет вариант: primary, secondary, hover, active, on-accent, on-brand и т. п.
-Конкретный перечень имён и значений ведётся в `frontend/src/app/styles/tokens`.
+Конкретный перечень имён и значений ведётся в `apps/web/src/app/styles/tokens`.
 
 Брендовые цвета не образуют отдельную систему токенов. Они входят в `--palette-*` и используются для
 семантических ролей: акцент, вторичный акцент, фон бренда, текст на бренде.

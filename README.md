@@ -13,7 +13,7 @@ DATABASE_URL="sqlite://goofy_grove.sqlite?mode=rwc"
 
 ## Frontend (development)
 
-To connect frontend to the server you must create `.env` file in `frontend` directory and paste
+To connect the web app to the server you must create `.env` file in `apps/web` directory and paste
 something like this:
 
 ```sh

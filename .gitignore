@@ -7,6 +7,11 @@
 !.husky/pre-commit
 !.husky/pre-push
 !.husky/.gitignore
+!/apps/*/.editorconfig
+!/apps/*/.env.example
+!/apps/*/.prettierignore
 /node_modules/
+/apps/*/node_modules/
+/apps/*/dist/
 /packages/*/node_modules/
 /packages/*/dist/

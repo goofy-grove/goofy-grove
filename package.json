@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "frontend",
+    "apps/*",
     "packages/*"
   ],
   "scripts": {
@@ -14,7 +14,7 @@
     "markdown:check": "prettier --check \"**/*.md\"",
     "markdown:fix": "prettier --write \"**/*.md\"",
     "check:api": "npm run check --workspace @goofy-grove/api",
-    "check:web": "npm run check --workspace client",
+    "check:web": "npm run check --workspace @goofy-grove/web",
     "check:rust:fix": "cd server && cargo clippy --fix --workspace --allow-dirty && cargo fmt --all",
     "check:rust": "cd server && cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings"
   },
