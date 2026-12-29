@@ -35,7 +35,10 @@ export const PersonasPage: FC = () => {
 
   return (
     <div className="personas-page">
-      <PageHeader title={t('persona.list_title')}>
+      <PageHeader
+        className="personas-page__header"
+        title={t('persona.list_title')}
+      >
         <Button
           leftIcon={<IconPlusFilled size={18} />}
           onClick={() => void navigate({ to: '/personas/new' })}

@@ -35,7 +35,10 @@ export const CharactersPage: FC = () => {
 
   return (
     <div className="characters-page">
-      <PageHeader title={t('character.list_title')}>
+      <PageHeader
+        className="characters-page__header"
+        title={t('character.list_title')}
+      >
         <Button
           leftIcon={<IconPlusFilled size={18} />}
           onClick={() => void navigate({ to: '/characters/new' })}
