@@ -1,4 +1,5 @@
-import { ActionSheet } from '../action-sheet';
+import { BottomSheet } from '../bottom-sheet';
+import { Button } from '../button';
 import { Dropdown } from '../dropdown';
 import { useBreakpoint } from '../hooks';
 
@@ -7,6 +8,8 @@ import type { MouseEvent } from 'react';
 
 export const AdaptiveDropdown = ({
   closeTitle,
+  sheetHeader,
+  sheetFooter,
   onClose,
   ...props
 }: AdaptiveDropdownProps) => {
@@ -39,9 +42,21 @@ export const AdaptiveDropdown = ({
           {trigger}
         </div>
       )}
-      <ActionSheet isOpen={isOpen} closeTitle={closeTitle} onClose={onClose}>
+      <BottomSheet
+        isOpen={isOpen}
+        header={sheetHeader}
+        footer={
+          sheetFooter ??
+          (closeTitle && (
+            <Button variant="subtle" onClick={onClose}>
+              {closeTitle}
+            </Button>
+          ))
+        }
+        onClose={onClose}
+      >
         {children}
-      </ActionSheet>
+      </BottomSheet>
     </>
   );
 };

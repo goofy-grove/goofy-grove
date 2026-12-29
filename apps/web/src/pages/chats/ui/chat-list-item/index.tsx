@@ -15,6 +15,7 @@ export const ChatListItem: FC<ChatListItemProps> = ({
   uid,
   title,
   avatarUid,
+  imageUrl,
   characters,
   lastMessage,
   generatingCharacterName,
@@ -34,6 +35,7 @@ export const ChatListItem: FC<ChatListItemProps> = ({
     <article className="chat-list-item" onClick={() => onOpen?.(uid)}>
       <div className="chat-list-item__image">
         <FileAvatar
+          previewUrl={imageUrl}
           fileUid={avatarUid}
           fallback={<IconForest />}
           variant="unbordered"

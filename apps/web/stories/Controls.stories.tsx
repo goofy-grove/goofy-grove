@@ -1,4 +1,11 @@
-import { Button, AdaptiveDropdown, Card, Menu, Input } from '@goofy-grove/ui';
+import {
+  BottomSheet,
+  Button,
+  AdaptiveDropdown,
+  Card,
+  Menu,
+  Input,
+} from '@goofy-grove/ui';
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import { useState } from 'react';
 import { expect, userEvent, within, screen } from 'storybook/test';
@@ -244,6 +251,31 @@ export const SharedListActionMenu: Story = {
             },
           ]}
         />
+      </>
+    );
+  },
+};
+
+export const Sheet: Story = {
+  render: function Sheet() {
+    const [open, setOpen] = useState(false);
+    const close = () => setOpen(false);
+
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Open sheet</Button>
+        <BottomSheet
+          isOpen={open}
+          onClose={close}
+          header="Details"
+          footer={
+            <Button variant="subtle" onClick={close}>
+              Done
+            </Button>
+          }
+        >
+          <p>Drag the handle down or tap outside to close.</p>
+        </BottomSheet>
       </>
     );
   },

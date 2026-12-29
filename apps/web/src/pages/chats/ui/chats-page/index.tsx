@@ -9,7 +9,9 @@ import {
   useChatsQuery,
 } from '@pages/chats/model';
 import { ChatListItem } from '@pages/chats/ui/chat-list-item';
+import { ChatMenuHeader } from '@pages/chats/ui/chat-menu-header';
 
+import { useEntityMenu } from '@shared/lib';
 import { GroveScene, PageHeader } from '@shared/ui';
 
 import './styles.scss';
@@ -28,16 +30,15 @@ export const ChatsPage = () => {
     });
   };
 
+  const { selected, menuTrigger, toggleMenu, closeMenu } = useEntityMenu(chats);
+
   const {
     actions,
-    menuTrigger,
-    toggleMenu,
-    closeMenu,
     isDeleteConfirmationOpen,
     handleCloseDeleteConfirmation,
     handleConfirmDeletion,
     isRemovePending,
-  } = useChatActions();
+  } = useChatActions(selected?.uid);
 
   return (
     <div className="chats-page scrollbar">
@@ -68,7 +69,8 @@ export const ChatsPage = () => {
         isOpen={!!menuTrigger}
         virtualReference={menuTrigger}
         items={actions}
-        closeTitle={t('common.close')}
+        sheetHeader={selected && <ChatMenuHeader {...selected} />}
+        closeTitle={t('common.cancel')}
         onClose={closeMenu}
       />
 

@@ -9,7 +9,7 @@
     width: 100%;
   }
 
-  @media screen and (width > media.$breakpoint-mobile-sm) {
+  @include media.above-mobile-sm {
     &__item.button {
       justify-content: flex-start;
       padding: 10px 12px;
@@ -20,9 +20,14 @@
 
   @include media.mobile-sm {
     gap: 0;
+    padding-block: 4px;
 
     &__item.button {
-      border-radius: 0;
+      min-height: 48px;
+      padding: 10px 8px;
+      justify-content: flex-start;
+      gap: 12px;
+      font-weight: var(--font-weight-semibold);
     }
   }
 }

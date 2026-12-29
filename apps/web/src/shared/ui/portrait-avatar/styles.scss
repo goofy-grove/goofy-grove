@@ -1,0 +1,13 @@
+.portrait-avatar.avatar {
+  border-radius: var(--radius-avatar);
+  background: var(--color-bg-accent-muted);
+  color: var(--color-accent-secondary);
+  border: 1px solid
+    color-mix(in srgb, var(--color-accent-secondary) 18%, transparent);
+}
+
+.portrait-avatar svg {
+  width: 50%;
+  height: 50%;
+  stroke-width: 1.2;
+}

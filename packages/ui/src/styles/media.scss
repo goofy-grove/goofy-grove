@@ -16,6 +16,12 @@ $breakpoint-desktop-sm: 1280px;
   }
 }
 
+@mixin above-mobile-sm {
+  @media screen and (width > $breakpoint-mobile-sm) {
+    @content;
+  }
+}
+
 @mixin tablet-sm {
   @media screen and (max-width: $breakpoint-tablet-sm) {
     @content;

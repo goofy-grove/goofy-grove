@@ -11,6 +11,7 @@ export {
   toSendMessage,
 } from './adapters';
 export type {
+  ChatMenuTarget,
   ChatIdentity,
   ChatIdentityCharacter,
   ChatIdentityPersona,

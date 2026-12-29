@@ -9,12 +9,15 @@ import { PersonaItem } from '@pages/personas/ui/persona-item';
 
 import { usePersonasQuery } from '@entities/persona';
 
-import { GroveScene, PageHeader } from '@shared/ui';
+import { useEntityMenu } from '@shared/lib';
+import { GroveScene, PageHeader, PortraitPreview } from '@shared/ui';
 
 import './styles.scss';
 
 export const PersonasPage: FC = () => {
   const { data, isLoading } = usePersonasQuery();
+
+  const { selected, menuTrigger, toggleMenu, closeMenu } = useEntityMenu(data);
 
   const {
     pendingDeleteUid,
@@ -22,10 +25,7 @@ export const PersonasPage: FC = () => {
     handleCancelDelete,
     handleConfirmDelete,
     actions,
-    menuTrigger,
-    toggleMenu,
-    closeMenu,
-  } = usePersonaActions();
+  } = usePersonaActions(selected?.uid);
 
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -89,7 +89,16 @@ export const PersonasPage: FC = () => {
         isOpen={!!menuTrigger}
         virtualReference={menuTrigger}
         items={actions}
-        closeTitle={t('common.close')}
+        sheetHeader={
+          selected && (
+            <PortraitPreview
+              name={selected.name}
+              description={selected.description}
+              avatarUid={selected.avatar_uid}
+            />
+          )
+        }
+        closeTitle={t('common.cancel')}
         onClose={closeMenu}
       />
     </div>

@@ -1,18 +1,14 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-import { Button } from '../button';
+import { SheetContent } from './sheet-content';
 
-import type { ActionSheetProps } from './types';
+import type { BottomSheetProps } from './types';
 
 import './styles.scss';
 
-export const ActionSheet = ({
-  isOpen,
-  children,
-  closeTitle,
-  onClose,
-}: ActionSheetProps) => {
+export const BottomSheet = (props: BottomSheetProps) => {
+  const { isOpen, onClose } = props;
   const sheetRef = useRef<HTMLDivElement>(null);
   const [isMounted, setIsMounted] = useState(isOpen);
 
@@ -57,28 +53,14 @@ export const ActionSheet = ({
 
   return createPortal(
     <div
-      className={`action-sheet__wrapper ${isOpen ? 'action-sheet__wrapper--opened' : ''}`}
+      className={`bottom-sheet__wrapper ${isOpen ? 'bottom-sheet__wrapper--opened' : ''}`}
       onClick={handleClose}
     >
       <div
         ref={sheetRef}
-        className={`action-sheet ${isOpen ? 'action-sheet--opened' : ''}`}
+        className={`bottom-sheet ${isOpen ? 'bottom-sheet--opened' : ''}`}
       >
-        {isMounted && (
-          <>
-            <div className="action-sheet__content">{children}</div>
-
-            {closeTitle && (
-              <Button
-                variant="subtle"
-                className="action-sheet__close"
-                onClick={onClose}
-              >
-                {closeTitle}
-              </Button>
-            )}
-          </>
-        )}
+        {isMounted && <SheetContent {...props} sheetRef={sheetRef} />}
       </div>
     </div>,
     document.body,

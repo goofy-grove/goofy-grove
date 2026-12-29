@@ -1,5 +1,4 @@
-export { ActionSheet } from './action-sheet';
-export type { ActionSheetProps } from './action-sheet/types';
+export { BottomSheet, type BottomSheetProps } from './bottom-sheet';
 export { AdaptiveDropdown } from './adaptive-dropdown';
 export type { AdaptiveDropdownProps } from './adaptive-dropdown/types';
 export { Alert } from './alert';

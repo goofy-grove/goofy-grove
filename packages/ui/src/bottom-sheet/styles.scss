@@ -1,0 +1,100 @@
+.bottom-sheet {
+  width: 100%;
+  max-width: 640px;
+  max-height: 92%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--color-bg-panel);
+  border-top: 1px solid var(--color-border-default);
+  transform: translateY(100%);
+  transition: transform var(--motion-duration-slide) var(--motion-ease-slide);
+
+  &--opened {
+    transform: translateY(var(--bottom-sheet-offset, 0));
+  }
+
+  &__grip {
+    flex: none;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+    padding-top: 10px;
+  }
+
+  &__grip:active {
+    cursor: grabbing;
+  }
+
+  &__handle {
+    width: 40px;
+    height: 4px;
+    margin: 0 auto 12px;
+    border-radius: var(--radius-full);
+    background: var(--color-border-active);
+  }
+
+  &__header {
+    padding: 0 4px 12px;
+    border-bottom: 1px solid var(--color-border-default);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-bold);
+    overflow-wrap: anywhere;
+  }
+
+  &__content {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  &__footer {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border-default);
+  }
+
+  &__wrapper {
+    position: fixed;
+    z-index: var(--z-dropdown);
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s var(--motion-duration-slide);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      touch-action: none;
+      background: color-mix(in srgb, var(--color-bg-primary) 65%, transparent);
+      opacity: 0;
+      transition: opacity var(--motion-duration-fade) var(--motion-ease-fade);
+    }
+
+    &--opened {
+      visibility: visible;
+      pointer-events: auto;
+      transition-delay: 0s;
+
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-sheet,
+  .bottom-sheet__wrapper,
+  .bottom-sheet__wrapper::before {
+    transition: none;
+  }
+}

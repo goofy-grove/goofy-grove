@@ -5,20 +5,16 @@ import { PortraitCard } from '@shared/ui';
 import type { CharacterItemProps } from './types';
 
 export const CharacterItem: FC<CharacterItemProps> = ({
-  uid,
-  name,
-  description,
-  avatarUid,
-
   onClick,
   onOpenAction,
+  ...portrait
 }) => (
   <PortraitCard
     className="character-item"
-    name={name}
-    description={description}
-    avatarUid={avatarUid}
-    onClick={() => onClick?.(uid)}
-    onOpenAction={(button) => onOpenAction(uid, button)}
+    name={portrait.name}
+    description={portrait.description}
+    avatarUid={portrait.avatarUid}
+    onClick={() => onClick?.(portrait.uid)}
+    onOpenAction={(button) => onOpenAction(portrait.uid, button)}
   />
 );

@@ -1,14 +1,19 @@
 import { Menu } from '@goofy-grove/ui';
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 
-import { useItemMenu } from '@shared/lib';
+import { useEntityMenu } from '@shared/lib';
+import { PortraitPreview } from '@shared/ui';
 
 import { edit, remove } from './constants';
 
+import type { PortraitStoryArgs } from './types';
 import type { Decorator } from '@storybook/react-vite';
 
-export const WithActions: Decorator = (Story, { args }) => {
-  const { target, toggleMenu, closeMenu } = useItemMenu<string>();
+export const WithActions: Decorator<PortraitStoryArgs> = (Story, { args }) => {
+  const { selected, menuTrigger, toggleMenu, closeMenu } = useEntityMenu([
+    args,
+    ...(args.additionalPortraits ?? []),
+  ]);
 
   return (
     <div style={{ width: 'min(100%, 300px)' }}>
@@ -19,17 +24,18 @@ export const WithActions: Decorator = (Story, { args }) => {
         }}
       />
       <Menu
-        isOpen={!!target}
-        virtualReference={target?.trigger}
+        isOpen={!!menuTrigger}
+        virtualReference={menuTrigger}
         onClose={closeMenu}
-        closeTitle="Close"
+        sheetHeader={selected && <PortraitPreview {...selected} />}
+        closeTitle="Cancel"
         items={[
           {
             id: 'edit',
             title: 'Edit',
             Icon: <IconPencil size={17} />,
             onClick: () => {
-              edit(target?.value);
+              edit(selected?.uid);
             },
           },
           {
@@ -38,7 +44,7 @@ export const WithActions: Decorator = (Story, { args }) => {
             Icon: <IconTrash size={17} />,
             color: 'error',
             onClick: () => {
-              remove(target?.value);
+              remove(selected?.uid);
             },
           },
         ]}

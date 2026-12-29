@@ -67,3 +67,11 @@ export type ChatViewData = {
   isNotFound: boolean;
   refetch: () => Promise<void>;
 };
+
+export type ChatMenuTarget = {
+  uid: string;
+  title: string;
+  avatarUid?: string | null;
+  imageUrl?: string;
+  lastMessage?: { author: string; text: string };
+};

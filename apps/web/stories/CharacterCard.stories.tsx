@@ -5,6 +5,7 @@ import { CharacterItem } from '@pages/characters/ui/character-item';
 import { edit, remove } from './portrait-card/constants';
 import { WithActions } from './portrait-card/with-actions';
 
+import type { PortraitStoryArgs } from './portrait-card/types';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
@@ -19,10 +20,10 @@ const meta = {
     onOpenAction: fn(),
   },
   decorators: [WithActions],
-} satisfies Meta<typeof CharacterItem>;
+} satisfies Meta<PortraitStoryArgs>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<PortraitStoryArgs>;
 
 export const Default: Story = {};
 
@@ -56,10 +57,15 @@ export const MenuActions: Story = {
 };
 
 export const SwitchMenu: Story = {
-  render: (args) => (
+  args: {
+    additionalPortraits: [{ uid: 'second', name: 'Лист', description: '' }],
+  },
+  render: ({ additionalPortraits, ...args }) => (
     <>
       <CharacterItem {...args} />
-      <CharacterItem {...args} uid="second" name="Лист" />
+      {additionalPortraits?.map((portrait) => (
+        <CharacterItem key={portrait.uid} {...args} {...portrait} />
+      ))}
     </>
   ),
   play: async ({ canvasElement }) => {

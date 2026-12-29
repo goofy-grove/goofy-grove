@@ -9,24 +9,23 @@ import { CharacterItem } from '@pages/characters/ui/character-item';
 
 import { useCharactersQuery } from '@entities/character';
 
-import { GroveScene, PageHeader } from '@shared/ui';
+import { useEntityMenu } from '@shared/lib';
+import { GroveScene, PageHeader, PortraitPreview } from '@shared/ui';
 
 import './styles.scss';
 
 export const CharactersPage: FC = () => {
+  const { data, isLoading } = useCharactersQuery();
+  const { selected, menuTrigger, toggleMenu, closeMenu } = useEntityMenu(data);
+
   const {
     pendingDeleteUid,
     deleteCharacter,
     actions,
-    menuTrigger,
-    toggleMenu,
-    closeMenu,
     handleCancelDelete,
     handleConfirmDelete,
     handleEdit,
-  } = useCharacterActions();
-
-  const { data, isLoading } = useCharactersQuery();
+  } = useCharacterActions(selected?.uid);
 
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -91,7 +90,16 @@ export const CharactersPage: FC = () => {
         isOpen={!!menuTrigger}
         virtualReference={menuTrigger}
         items={actions}
-        closeTitle={t('common.close')}
+        sheetHeader={
+          selected && (
+            <PortraitPreview
+              name={selected.name}
+              description={selected.description}
+              avatarUid={selected.avatar_uid}
+            />
+          )
+        }
+        closeTitle={t('common.cancel')}
         onClose={closeMenu}
       />
     </div>

@@ -1,7 +1,12 @@
+import { Menu } from '@goofy-grove/ui';
+import { IconPencil, IconTrash } from '@tabler/icons-react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
 import { toChatSummary } from '@pages/chats/model';
 import { ChatListItem } from '@pages/chats/ui/chat-list-item';
+import { ChatMenuHeader } from '@pages/chats/ui/chat-menu-header';
+
+import { useEntityMenu } from '@shared/lib';
 
 import forest from './assets/forest.svg';
 
@@ -157,20 +162,51 @@ export const InList: Story = {
   ),
 };
 
+export const Actions: Story = {
+  render: function Actions(args) {
+    const { selected, menuTrigger, toggleMenu, closeMenu } = useEntityMenu([
+      args,
+    ]);
+
+    return (
+      <>
+        <ChatListItem {...args} onActions={toggleMenu} />
+        <Menu
+          isOpen={!!menuTrigger}
+          virtualReference={menuTrigger}
+          sheetHeader={selected && <ChatMenuHeader {...selected} />}
+          closeTitle="Отмена"
+          onClose={closeMenu}
+          items={[
+            {
+              id: 'edit',
+              title: 'Изменить',
+              Icon: <IconPencil size={17} />,
+              onClick: fn(),
+            },
+            {
+              id: 'delete',
+              title: 'Удалить',
+              Icon: <IconTrash size={17} />,
+              color: 'error',
+              onClick: fn(),
+            },
+          ]}
+        />
+      </>
+    );
+  },
+};
+
 export const OpenAndActions: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    const open = canvas.getByRole('button', { name: args.title });
-
-    const actions = canvas.getByRole('button', {
-      name: `Действия: ${args.title}`,
-    });
+    const actions = canvas.getByRole('button');
 
     await userEvent.click(actions);
-    await expect(args.onActions).toHaveBeenCalledWith(args.uid);
+    await expect(args.onActions).toHaveBeenCalledWith(args.uid, actions);
     await expect(args.onOpen).not.toHaveBeenCalled();
-    open.focus();
-    await userEvent.keyboard('{Enter}');
+    await userEvent.click(canvas.getByText(args.title));
     await expect(args.onOpen).toHaveBeenCalledWith(args.uid);
   },
 };

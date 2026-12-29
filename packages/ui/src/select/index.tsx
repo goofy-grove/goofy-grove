@@ -47,6 +47,7 @@ export const Select: FC<SelectProps> = ({
         isOpen={isOpen}
         matchTriggerWidth
         onShow={() => setIsOpen(true)}
+        sheetHeader={placeholder}
         closeTitle={closeTitle}
         onClose={() => setIsOpen(false)}
         trigger={

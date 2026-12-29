@@ -3,16 +3,13 @@ import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useItemMenu } from '@shared/lib';
-
 import { useDeleteChatMutation } from './mutations';
 
 import type { MenuItem } from '@goofy-grove/ui';
 
-export const useChatActions = () => {
+export const useChatActions = (selectedUid?: string) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { target, toggleMenu, closeMenu } = useItemMenu<string>();
 
   const [deletePendingUid, setDeletePendingUid] = useState<string | null>(null);
   const isDeleteConfirmationOpen = Boolean(deletePendingUid);
@@ -44,22 +41,19 @@ export const useChatActions = () => {
       id: 'edit',
       title: t('chat.actions.edit'),
       Icon: <IconPencil size={17} />,
-      onClick: () => target && handleEdit(target.value),
+      onClick: () => selectedUid && handleEdit(selectedUid),
     },
     {
       id: 'delete',
       title: t('chat.actions.delete'),
       Icon: <IconTrash size={17} />,
       color: 'error',
-      onClick: () => target && handleDelete(target.value),
+      onClick: () => selectedUid && handleDelete(selectedUid),
     },
   ];
 
   return {
     actions,
-    menuTrigger: target?.trigger,
-    toggleMenu,
-    closeMenu,
     isDeleteConfirmationOpen,
     handleCloseDeleteConfirmation,
     handleConfirmDeletion,

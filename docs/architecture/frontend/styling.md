@@ -62,7 +62,9 @@ packages/ui/src/styles/
 - Компонентные SCSS не импортируют файлы токенов. Они только используют CSS-переменные и
   media-миксины.
 - В `packages/ui/src/styles` находится `media.scss` с breakpoints и media-миксинами.
-- Компоненты подключают media-миксины через `@use '@goofy-grove/ui/styles/media' as media;`.
+- Для подключения media-миксинов действуют [общие правила импортов](./conventions.md#импорты). В
+  `apps/web` используйте `@use '@goofy-grove/ui/styles/media' as media;`, внутри `packages/ui`
+  допустим относительный путь, например `@use '../styles/media' as media;`.
 
 ## Модель токенов
 

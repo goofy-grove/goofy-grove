@@ -5,16 +5,13 @@ import { useTranslation } from 'react-i18next';
 
 import { useDeletePersonaMutation } from '@entities/persona';
 
-import { useItemMenu } from '@shared/lib';
-
 import type { MenuItem } from '@goofy-grove/ui';
 
-export const usePersonaActions = () => {
+export const usePersonaActions = (selectedUid?: string) => {
   const { t } = useTranslation();
   const [pendingDeleteUid, setPendingDeleteUid] = useState<string | null>(null);
   const deletePersona = useDeletePersonaMutation();
   const navigate = useNavigate();
-  const { target, toggleMenu, closeMenu } = useItemMenu<string>();
 
   const handleEdit = (uid: string) =>
     void navigate({ to: '/personas/$uid', params: { uid } });
@@ -44,22 +41,19 @@ export const usePersonaActions = () => {
       id: 'edit',
       title: t('persona.actions.edit'),
       Icon: <IconPencil size={17} />,
-      onClick: () => target && handleEdit(target.value),
+      onClick: () => selectedUid && handleEdit(selectedUid),
     },
     {
       id: 'delete',
       title: t('persona.actions.delete'),
       Icon: <IconTrash size={17} />,
       color: 'error',
-      onClick: () => target && handleDelete(target.value),
+      onClick: () => selectedUid && handleDelete(selectedUid),
     },
   ];
 
   return {
     actions,
-    menuTrigger: target?.trigger,
-    toggleMenu,
-    closeMenu,
     pendingDeleteUid,
     deletePersona,
 
