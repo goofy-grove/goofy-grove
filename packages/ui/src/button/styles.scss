@@ -92,6 +92,17 @@ $button-semantic-colors: (
     min-width: 44px;
   }
 
+  &.button--subtle {
+    --button-text: var(--button-semantic-accent, var(--color-text-primary));
+    --button-bg: color-mix(in srgb, var(--button-text) 8%, transparent);
+    --button-border: transparent;
+    --button-hover-bg: color-mix(in srgb, var(--button-text) 14%, transparent);
+    --button-active-bg: color-mix(in srgb, var(--button-text) 20%, transparent);
+    --button-focus-border: transparent;
+    --button-focus-ring: 0 0 0 2px
+      color-mix(in srgb, var(--button-text) 35%, transparent);
+  }
+
   &.button--ghost {
     --button-text: var(--color-text-primary);
     --button-ghost-accent: var(--color-bg-hover);

@@ -29,6 +29,32 @@ export const Buttons: Story = {
   ),
 };
 
+export const SubtleButtons: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+      <Button variant="subtle">Cancel</Button>
+      <Button variant="subtle" color="error">
+        Delete
+      </Button>
+      <Button variant="subtle" color="warning">
+        Warning
+      </Button>
+      <Button variant="subtle" color="success">
+        Success
+      </Button>
+      <Button variant="subtle" color="info">
+        Info
+      </Button>
+      <Button variant="subtle" size="compact">
+        Compact
+      </Button>
+      <Button variant="subtle" disabled>
+        Disabled
+      </Button>
+    </div>
+  ),
+};
+
 export const Fields: Story = {
   render: function Fields() {
     const [value, setValue] = useState('Moss');

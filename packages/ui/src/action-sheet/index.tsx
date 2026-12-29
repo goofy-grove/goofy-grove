@@ -69,7 +69,11 @@ export const ActionSheet = ({
             <div className="action-sheet__content">{children}</div>
 
             {closeTitle && (
-              <Button className="action-sheet__close" onClick={onClose}>
+              <Button
+                variant="subtle"
+                className="action-sheet__close"
+                onClick={onClose}
+              >
                 {closeTitle}
               </Button>
             )}
