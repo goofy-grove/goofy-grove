@@ -9,6 +9,10 @@
   &__main {
     flex: 1;
     min-width: 0;
+    padding: 16px 20px;
+    background: var(--color-bg-panel);
+    border: 1px solid var(--color-border-default);
+    border-radius: 4px 18px 18px;
   }
 
   &__header {
@@ -16,7 +20,9 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 7px;
-    margin: 2px 0 10px;
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border-default);
   }
 
   h3 {
@@ -43,11 +49,18 @@
     border-radius: 4px 18px 18px;
   }
 
-  &--character &__document {
+  &__main > &__document {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+
+  &--character &__main {
     border-left: 2px solid var(--color-accent-secondary);
   }
 
-  &--persona &__document {
+  &--persona &__main {
     background: color-mix(
       in srgb,
       var(--color-bg-message-user) 45%,
@@ -83,6 +96,7 @@
     gap: 5px;
   }
 
+  .chat-message__main,
   .chat-message__document {
     padding: 12px 14px;
   }

@@ -38,19 +38,15 @@
 }
 
 .chat-scene-divider {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  margin: 24px 0;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-panel);
+  white-space: nowrap;
   font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
-}
-
-.chat-scene-divider::before,
-.chat-scene-divider::after {
-  content: '';
-  height: 1px;
-  width: 48px;
-  background: var(--color-border-default);
+  color: var(--color-text-secondary);
 }

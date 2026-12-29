@@ -46,7 +46,6 @@
 
 .chat-surface--background .chat-header,
 .chat-surface--background .chat-characters,
-.chat-surface--background .chat-message__header,
 .chat-surface--background .chat-empty {
   text-shadow: 0 2px 18px
     color-mix(in srgb, var(--color-bg-primary) 95%, transparent);
@@ -60,7 +59,7 @@
   border-top-color: transparent;
 }
 
-.chat-surface--background .chat-message__document {
+.chat-surface--background .chat-message__main {
   border-color: color-mix(
     in srgb,
     var(--color-border-default) 38%,
@@ -69,7 +68,7 @@
   box-shadow: var(--shadow-md);
 }
 
-.chat-surface--background .chat-message--character .chat-message__document {
+.chat-surface--background .chat-message--character .chat-message__main {
   border-left-color: var(--color-accent-secondary);
 }
 
