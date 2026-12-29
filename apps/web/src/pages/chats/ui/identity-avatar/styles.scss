@@ -5,6 +5,12 @@
   flex-shrink: 0;
   width: 40px;
   height: 40px;
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--color-accent-secondary) 18%,
+      var(--color-bg-accent-muted)
+    );
   border-radius: var(--radius-avatar);
   background: var(--color-bg-hover);
   color: var(--color-accent-primary);

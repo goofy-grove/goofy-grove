@@ -18,7 +18,7 @@ export const ChatSurface: FC<ChatSurfaceProps> = ({
       className={`chat-surface ${backgroundUrl ? 'chat-surface--background' : ''}`}
       style={style}
     >
-      {children}
+      <div className="chat-surface__chat">{children}</div>
     </section>
   );
 };

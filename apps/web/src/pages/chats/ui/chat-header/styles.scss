@@ -16,7 +16,11 @@
     height: 48px;
     border-radius: var(--radius-avatar);
     border: 1px solid
-      color-mix(in srgb, var(--color-accent-secondary) 18%, transparent);
+      color-mix(
+        in srgb,
+        var(--color-accent-secondary) 18%,
+        var(--color-bg-accent-muted)
+      );
     background: var(--color-bg-hover);
     color: var(--color-accent-primary);
   }
