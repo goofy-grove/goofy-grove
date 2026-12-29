@@ -19,13 +19,14 @@ export const CharactersPage: FC = () => {
   const { selected, menuTrigger, toggleMenu, closeMenu } = useEntityMenu(data);
 
   const {
-    pendingDeleteUid,
-    deleteCharacter,
     actions,
-    handleCancelDelete,
+    deletionTarget,
+    deleteFailed,
+    isPending,
     handleConfirmDelete,
+    handleCancelDelete,
     handleEdit,
-  } = useCharacterActions(selected?.uid);
+  } = useCharacterActions(data, selected?.uid);
 
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -77,14 +78,24 @@ export const CharactersPage: FC = () => {
       </div>
 
       <ConfirmModal
-        isOpen={pendingDeleteUid !== null}
-        message={t('character.confirm_delete')}
+        isOpen={!!deletionTarget}
+        title={t('character.confirm_delete')}
+        message={t('common.irreversible_action')}
         confirmLabel={t('character.actions.delete')}
         cancelLabel={t('common.cancel')}
-        isPending={deleteCharacter.isPending}
+        isPending={isPending}
+        errorMessage={deleteFailed ? t('common.delete_failed') : undefined}
         onConfirm={handleConfirmDelete}
         onCancel={handleCancelDelete}
-      />
+      >
+        {deletionTarget && (
+          <PortraitPreview
+            name={deletionTarget.name}
+            description={deletionTarget.description}
+            avatarUid={deletionTarget.avatar_uid}
+          />
+        )}
+      </ConfirmModal>
 
       <Menu
         isOpen={!!menuTrigger}

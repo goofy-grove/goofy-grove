@@ -1,40 +1,29 @@
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import { useNavigate } from '@tanstack/react-router';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { useDeleteConfirmation } from '@shared/lib';
 
 import { useDeleteChatMutation } from './mutations';
 
+import type { ChatMenuTarget } from './types';
 import type { MenuItem } from '@goofy-grove/ui';
 
-export const useChatActions = (selectedUid?: string) => {
+export const useChatActions = (
+  items: readonly ChatMenuTarget[] | undefined,
+  selectedUid?: string,
+) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { mutateAsync } = useDeleteChatMutation();
 
-  const [deletePendingUid, setDeletePendingUid] = useState<string | null>(null);
-  const isDeleteConfirmationOpen = Boolean(deletePendingUid);
-
-  const { isPending: isRemovePending, mutateAsync: removeChat } =
-    useDeleteChatMutation();
-
-  const handleCloseDeleteConfirmation = () => setDeletePendingUid(null);
-
-  const handleConfirmDeletion = async () => {
-    if (!deletePendingUid) {
-      return;
-    }
-
-    try {
-      await removeChat({ uid: deletePendingUid });
-    } finally {
-      handleCloseDeleteConfirmation();
-    }
-  };
+  const { handleDelete, ...confirmation } = useDeleteConfirmation(
+    items,
+    (uid) => mutateAsync({ uid }),
+  );
 
   const handleEdit = (uid: string) =>
     void navigate({ to: '/chats/$uid/edit', params: { uid } });
-
-  const handleDelete = (uid: string) => setDeletePendingUid(uid);
 
   const actions: MenuItem[] = [
     {
@@ -54,9 +43,6 @@ export const useChatActions = (selectedUid?: string) => {
 
   return {
     actions,
-    isDeleteConfirmationOpen,
-    handleCloseDeleteConfirmation,
-    handleConfirmDeletion,
-    isRemovePending,
+    ...confirmation,
   };
 };

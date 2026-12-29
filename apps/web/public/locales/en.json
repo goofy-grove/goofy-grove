@@ -20,6 +20,8 @@
     "back": "Back",
     "cancel": "Cancel",
     "close": "Close",
+    "delete_failed": "Could not delete this item. Please try again",
+    "irreversible_action": "This action cannot be undone",
     "coming_soon": "Coming soon",
     "errors": {
       "unexpected": "Something went wrong. Please try again",

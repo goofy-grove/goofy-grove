@@ -34,11 +34,12 @@ export const ChatsPage = () => {
 
   const {
     actions,
-    isDeleteConfirmationOpen,
-    handleCloseDeleteConfirmation,
-    handleConfirmDeletion,
-    isRemovePending,
-  } = useChatActions(selected?.uid);
+    deletionTarget,
+    deleteFailed,
+    isPending,
+    handleConfirmDelete,
+    handleCancelDelete,
+  } = useChatActions(chats, selected?.uid);
 
   return (
     <div className="chats-page scrollbar">
@@ -93,14 +94,18 @@ export const ChatsPage = () => {
       )}
 
       <ConfirmModal
-        isOpen={isDeleteConfirmationOpen}
-        message={t('chat.confirm_delete')}
+        isOpen={!!deletionTarget}
+        title={t('chat.confirm_delete')}
+        message={t('common.irreversible_action')}
         confirmLabel={t('chat.actions.delete')}
         cancelLabel={t('common.cancel')}
-        isPending={isRemovePending}
-        onConfirm={handleConfirmDeletion}
-        onCancel={handleCloseDeleteConfirmation}
-      />
+        isPending={isPending}
+        errorMessage={deleteFailed ? t('common.delete_failed') : undefined}
+        onConfirm={handleConfirmDelete}
+        onCancel={handleCancelDelete}
+      >
+        {deletionTarget && <ChatMenuHeader {...deletionTarget} />}
+      </ConfirmModal>
     </div>
   );
 };
