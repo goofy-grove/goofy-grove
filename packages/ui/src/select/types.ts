@@ -32,4 +32,5 @@ export type SelectProps = {
   renderOption?: (item: SelectItem) => ReactNode;
   renderValue?: (items: SelectItem[]) => ReactNode;
   placeholder?: string;
+  closeTitle?: string;
 } & SelectState;

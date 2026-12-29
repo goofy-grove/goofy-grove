@@ -1,16 +1,8 @@
-import type { ButtonProps } from '../button/types';
-
-export type ActionSheetItem = Pick<ButtonProps, 'color'> & {
-  title: string;
-  Icon?: React.ReactNode;
-  onClick?: () => void;
-};
+import type { ReactNode } from 'react';
 
 export type ActionSheetProps = {
-  isOpened: boolean;
-  items: ActionSheetItem[];
-  closeTitle: string;
-  showClose?: boolean;
-
+  isOpen: boolean;
+  children: ReactNode;
+  closeTitle?: string;
   onClose: () => void;
 };

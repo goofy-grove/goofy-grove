@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { Button } from '../button';
@@ -7,43 +8,72 @@ import type { ActionSheetProps } from './types';
 import './styles.scss';
 
 export const ActionSheet = ({
-  isOpened,
-  items,
+  isOpen,
+  children,
   closeTitle,
-  showClose,
   onClose,
 }: ActionSheetProps) => {
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const [isMounted, setIsMounted] = useState(isOpen);
+
+  if (isOpen && !isMounted) {
+    setIsMounted(true);
+  }
+
+  useLayoutEffect(() => {
+    if (isOpen || !isMounted) {
+      return;
+    }
+
+    let cancelled = false;
+
+    const transitions =
+      sheetRef.current
+        ?.getAnimations()
+        .filter(
+          (animation) =>
+            animation instanceof CSSTransition &&
+            animation.transitionProperty === 'transform',
+        ) ?? [];
+
+    void Promise.allSettled(
+      transitions.map((animation) => animation.finished),
+    ).then(() => {
+      if (!cancelled) {
+        setIsMounted(false);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, isMounted]);
+
   const handleClose = (event: React.MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) {
-      onClose?.();
+      onClose();
     }
   };
 
   return createPortal(
     <div
-      className={`action-sheet__wrapper ${isOpened ? 'action-sheet__wrapper--opened' : ''}`}
+      className={`action-sheet__wrapper ${isOpen ? 'action-sheet__wrapper--opened' : ''}`}
       onClick={handleClose}
     >
-      <div className={`action-sheet ${isOpened ? 'action-sheet--opened' : ''}`}>
-        <div className="action-sheet__content">
-          {items.map((item, index) => (
-            <Button
-              key={index}
-              className="action-sheet__item"
-              variant="ghost"
-              leftIcon={item.Icon}
-              color={item.color}
-              onClick={item.onClick}
-            >
-              {item.title}
-            </Button>
-          ))}
-        </div>
+      <div
+        ref={sheetRef}
+        className={`action-sheet ${isOpen ? 'action-sheet--opened' : ''}`}
+      >
+        {isMounted && (
+          <>
+            <div className="action-sheet__content">{children}</div>
 
-        {showClose && (
-          <Button className="action-sheet__close" onClick={onClose}>
-            {closeTitle}
-          </Button>
+            {closeTitle && (
+              <Button className="action-sheet__close" onClick={onClose}>
+                {closeTitle}
+              </Button>
+            )}
+          </>
         )}
       </div>
     </div>,

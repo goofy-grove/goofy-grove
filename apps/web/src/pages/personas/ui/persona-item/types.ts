@@ -4,6 +4,5 @@ export type PersonaItemProps = {
   description: string;
   avatarUid?: string | null;
 
-  onEdit?: (uid: string) => void;
-  onDelete?: (uid: string) => void;
+  onOpenAction: (uid: string, button: HTMLButtonElement) => void;
 };

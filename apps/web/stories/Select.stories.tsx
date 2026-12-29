@@ -1,6 +1,6 @@
 import { Select } from '@goofy-grove/ui';
 import { useState } from 'react';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import type { SelectItem } from '@goofy-grove/ui';
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -20,6 +20,7 @@ function SelectPreview({
 
   return multiple ? (
     <Select
+      closeTitle="Закрыть"
       items={items}
       placeholder={placeholder}
       multiselect
@@ -28,6 +29,7 @@ function SelectPreview({
     />
   ) : (
     <Select
+      closeTitle="Закрыть"
       items={items}
       placeholder={placeholder}
       selected={selected[0]}
@@ -67,12 +69,14 @@ export const Single: Story = {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Язык истории' }));
-    await userEvent.click(await page.findByRole('option', { name: 'English' }));
-    await expect(
-      canvas.getByRole('button', { name: 'Язык истории' }),
-    ).toHaveTextContent('English');
-    await expect(page.queryByRole('listbox')).not.toBeInTheDocument();
+    const trigger = canvas.getByRole('button');
+
+    await userEvent.click(trigger);
+    const option = await page.findByRole('button', { name: 'English' });
+
+    await userEvent.click(option);
+    await expect(trigger).toHaveTextContent('English');
+    await waitFor(() => expect(option).not.toBeInTheDocument());
   },
 };
 
@@ -84,13 +88,21 @@ export const Multiple: Story = {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Язык истории' }));
-    const option = await page.findByRole('option', { name: 'Русский' });
+    const trigger = canvas.getByRole('button');
+
+    await userEvent.click(trigger);
+    const option = await page.findByRole('button', { name: 'English' });
 
     await userEvent.click(option);
-    await expect(option).toHaveAttribute('aria-selected', 'false');
-    await userEvent.keyboard('{Escape}');
-    await expect(page.queryByRole('listbox')).not.toBeInTheDocument();
+    await expect(trigger).toHaveTextContent('Русский, English');
+    await expect(option).toHaveClass('select__option--selected');
+    await userEvent.click(option);
+    await expect(option).not.toHaveClass('select__option--selected');
+
+    const closeButton = page.queryByRole('button', { name: 'Закрыть' });
+
+    await userEvent.click(closeButton ?? trigger);
+    await waitFor(() => expect(option).not.toBeInTheDocument());
   },
 };
 

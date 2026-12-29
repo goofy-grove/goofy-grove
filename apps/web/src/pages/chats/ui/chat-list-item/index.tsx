@@ -1,6 +1,6 @@
 import { Button } from '@goofy-grove/ui';
 import { IconDotsVertical } from '@tabler/icons-react';
-import { useRef, type FC } from 'react';
+import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FileAvatar, IconForest } from '@shared/ui';
@@ -23,12 +23,11 @@ export const ChatListItem: FC<ChatListItemProps> = ({
 }) => {
   const { t } = useTranslation();
   const visibleCharacters = characters.slice(0, MAX_VISIBLE_CHARACTERS);
-  const buttonRef = useRef<HTMLButtonElement>(null);
 
-  const handleActions = (e: React.MouseEvent) => {
+  const handleActions = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
 
-    onActions?.(uid, buttonRef.current);
+    onActions?.(uid, e.currentTarget);
   };
 
   return (
@@ -95,7 +94,6 @@ export const ChatListItem: FC<ChatListItemProps> = ({
       {onActions && (
         <div className="chat-list-item__actions">
           <Button
-            ref={buttonRef}
             variant="ghost"
             leftIcon={<IconDotsVertical size={24} />}
             onClick={handleActions}

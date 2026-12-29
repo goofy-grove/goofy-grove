@@ -1,6 +1,9 @@
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, screen, userEvent, within } from 'storybook/test';
 
 import { PersonaItem } from '@pages/personas/ui/persona-item';
+
+import { edit, remove } from './portrait-card/constants';
+import { WithActions } from './portrait-card/with-actions';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
@@ -13,16 +16,9 @@ const meta = {
     description:
       'Хранитель рощи. Собирает потерянные истории и никогда не выходит из дома без термоса.',
     avatarUid: null,
-    onEdit: fn(),
-    onDelete: fn(),
+    onOpenAction: fn(),
   },
-  decorators: [
-    (Story) => (
-      <div style={{ width: 'min(100%, 300px)' }}>
-        <Story />
-      </div>
-    ),
-  ],
+  decorators: [WithActions],
 } satisfies Meta<typeof PersonaItem>;
 
 export default meta;
@@ -39,14 +35,22 @@ export const LongContent: Story = {
 
 export const WithoutDescription: Story = { args: { description: '' } };
 
-export const DirectActions: Story = {
+export const MenuActions: Story = {
   play: async ({ canvasElement, args }) => {
-    const buttons = within(canvasElement).getAllByRole('button');
+    const trigger = within(canvasElement).getByRole('button');
 
-    await expect(buttons).toHaveLength(2);
-    await userEvent.click(buttons[0]);
-    await expect(args.onEdit).toHaveBeenCalledWith(args.uid);
-    await userEvent.click(buttons[1]);
-    await expect(args.onDelete).toHaveBeenCalledWith(args.uid);
+    await userEvent.click(trigger);
+
+    const editItem = await screen.findByText(/Изменить|Edit/);
+
+    await userEvent.click(editItem);
+    await expect(edit).toHaveBeenCalledWith(args.uid);
+
+    await userEvent.click(trigger);
+
+    const deleteItem = await screen.findByText(/Удалить|Delete/);
+
+    await userEvent.click(deleteItem);
+    await expect(remove).toHaveBeenCalledWith(args.uid);
   },
 };

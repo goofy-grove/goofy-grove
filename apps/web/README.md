@@ -102,10 +102,8 @@ integration.
 The token, SCSS and base-component conventions are defined in the
 [frontend styling standard](../../docs/architecture/frontend/styling.md).
 
-Constants always live in a dedicated `constants.ts` next to the code that uses them. Keep them in
-the component/module folder by default and lift them to the slice/feature `constants.ts` only when
-several modules on that level need the same value. Do not collect unrelated constants in one global
-file.
+See the [shared frontend conventions](../../docs/architecture/frontend/conventions.md) for rules on
+organizing types, constants, and React components across frontend packages.
 
 Avatars are always 1:1. All avatar containers use the shared `--radius-avatar` token so the
 rounded-square shape stays consistent across cards, chats, and the crop editor.

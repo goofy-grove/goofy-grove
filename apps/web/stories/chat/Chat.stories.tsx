@@ -75,16 +75,13 @@ export const ChoosePersona: Story = {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
 
-    await userEvent.click(
-      canvas.getByRole('button', { name: 'Choose your Persona' }),
-    );
-    await expect(
-      page.queryByRole('option', { name: 'Moss' }),
-    ).not.toBeInTheDocument();
-    await expect(
-      page.queryByRole('option', { name: 'Clover' }),
-    ).not.toBeInTheDocument();
-    await userEvent.click(await page.findByRole('option', { name: 'Robin' }));
+    await userEvent.click(canvas.getByRole('button', { name: /Fern/ }));
+    const robin = await page.findByRole('button', { name: /Robin/ });
+    const options = within(robin.closest('.select__options') as HTMLElement);
+
+    await expect(options.queryByText('Moss')).not.toBeInTheDocument();
+    await expect(options.queryByText('Clover')).not.toBeInTheDocument();
+    await userEvent.click(robin);
     await userEvent.type(
       await canvas.findByRole('textbox', { name: 'Message text' }),
       'Is anyone home?',

@@ -1,6 +1,9 @@
-import { Button, Card, Dropdown, Input } from '@goofy-grove/ui';
+import { Button, AdaptiveDropdown, Card, Menu, Input } from '@goofy-grove/ui';
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import { useState } from 'react';
+import { expect, userEvent, within, screen } from 'storybook/test';
+
+import { useItemMenu } from '@shared/lib';
 
 import type { VirtualElement } from '@floating-ui/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -56,37 +59,67 @@ export const Panel: Story = {
   ),
 };
 
-export const ActionMenu: Story = {
-  render: function ActionMenu() {
+export const AdaptiveContent: Story = {
+  render: function AdaptiveContent() {
     const [open, setOpen] = useState(false);
 
     return (
-      <Dropdown
+      <AdaptiveDropdown
         isOpen={open}
         onShow={() => setOpen(true)}
-        onHide={() => setOpen(false)}
-        trigger={<Button variant="ghost">Actions</Button>}
+        onClose={() => setOpen(false)}
+        closeTitle="Close"
+        trigger={<Button>Details</Button>}
       >
-        <Button
-          variant="ghost"
-          leftIcon={<IconPencil size={18} />}
-          onClick={() => setOpen(false)}
-        >
-          Edit
-        </Button>
-
-        <hr className="dropdown__separator" />
-
-        <Button
-          variant="ghost"
-          color="error"
-          leftIcon={<IconTrash size={18} />}
-          onClick={() => setOpen(false)}
-        >
-          Delete
-        </Button>
-      </Dropdown>
+        <Card>Arbitrary content</Card>
+      </AdaptiveDropdown>
     );
+  },
+};
+
+export const ActionMenu: Story = {
+  render: function ActionMenu() {
+    const [open, setOpen] = useState(false);
+    const [selected, setSelected] = useState('');
+
+    return (
+      <>
+        <Menu
+          isOpen={open}
+          onShow={() => setOpen(true)}
+          onClose={() => setOpen(false)}
+          closeTitle="Close"
+          trigger={<Button variant="ghost">Actions</Button>}
+          items={[
+            {
+              id: 'edit',
+              title: 'Edit',
+              Icon: <IconPencil size={18} />,
+              onClick: () => setSelected('Edited'),
+            },
+            {
+              id: 'delete',
+              title: 'Delete',
+              Icon: <IconTrash size={18} />,
+              color: 'error',
+              disabled: true,
+              onClick: () => setSelected('Deleted'),
+            },
+          ]}
+        />
+        <span>{selected}</span>
+      </>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Actions' }));
+    await expect(
+      await screen.findByRole('button', { name: 'Delete' }),
+    ).toBeDisabled();
+    await userEvent.click(await screen.findByRole('button', { name: 'Edit' }));
+    await expect(canvas.getByText('Edited')).toBeVisible();
   },
 };
 
@@ -116,30 +149,27 @@ export const VirtualActionMenu: Story = {
           Right-click to open the menu.
         </div>
 
-        <Dropdown
+        <Menu
           isOpen={open}
           virtualReference={anchor}
-          onHide={() => setOpen(false)}
-        >
-          <Button
-            variant="ghost"
-            leftIcon={<IconPencil size={18} />}
-            onClick={() => setOpen(false)}
-          >
-            Edit
-          </Button>
-
-          <hr className="dropdown__separator" />
-
-          <Button
-            variant="ghost"
-            color="error"
-            leftIcon={<IconTrash size={18} />}
-            onClick={() => setOpen(false)}
-          >
-            Delete
-          </Button>
-        </Dropdown>
+          closeTitle="Close"
+          onClose={() => setOpen(false)}
+          items={[
+            {
+              id: 'edit',
+              title: 'Edit',
+              Icon: <IconPencil size={18} />,
+              onClick: () => setOpen(false),
+            },
+            {
+              id: 'delete',
+              title: 'Delete',
+              color: 'error',
+              Icon: <IconTrash size={18} />,
+              onClick: () => setOpen(false),
+            },
+          ]}
+        />
       </>
     );
   },
@@ -147,10 +177,8 @@ export const VirtualActionMenu: Story = {
 
 export const SharedListActionMenu: Story = {
   render: function SharedListActionMenu() {
-    const [activeItem, setActiveItem] = useState<{
-      name: string;
-      anchor: HTMLButtonElement;
-    } | null>(null);
+    const { target, toggleMenu, closeMenu } = useItemMenu<string>();
+    const [selected, setSelected] = useState('');
 
     return (
       <>
@@ -160,7 +188,7 @@ export const SharedListActionMenu: Story = {
               key={name}
               onClick={(event) => {
                 event.stopPropagation();
-                setActiveItem({ name, anchor: event.currentTarget });
+                toggleMenu(name, event.currentTarget);
               }}
             >
               Actions for {name}
@@ -168,30 +196,28 @@ export const SharedListActionMenu: Story = {
           ))}
         </div>
 
-        <Dropdown
-          isOpen={activeItem !== null}
-          virtualReference={activeItem?.anchor}
-          onHide={() => setActiveItem(null)}
-        >
-          <Button
-            variant="ghost"
-            leftIcon={<IconPencil size={18} />}
-            onClick={() => setActiveItem(null)}
-          >
-            Edit {activeItem?.name}
-          </Button>
-
-          <hr className="dropdown__separator" />
-
-          <Button
-            variant="ghost"
-            color="error"
-            leftIcon={<IconTrash size={18} />}
-            onClick={() => setActiveItem(null)}
-          >
-            Delete {activeItem?.name}
-          </Button>
-        </Dropdown>
+        <span>{selected}</span>
+        <Menu
+          isOpen={!!target}
+          virtualReference={target?.trigger}
+          onClose={closeMenu}
+          closeTitle="Close"
+          items={[
+            {
+              id: 'edit',
+              title: `Edit ${target?.value}`,
+              Icon: <IconPencil size={18} />,
+              onClick: () => setSelected(`Edited ${target?.value}`),
+            },
+            {
+              id: 'delete',
+              title: `Delete ${target?.value}`,
+              color: 'error',
+              Icon: <IconTrash size={18} />,
+              onClick: () => setSelected(`Deleted ${target?.value}`),
+            },
+          ]}
+        />
       </>
     );
   },

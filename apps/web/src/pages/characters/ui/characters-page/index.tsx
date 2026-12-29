@@ -1,11 +1,4 @@
-import {
-  ActionSheet,
-  Button,
-  ConfirmModal,
-  IconLoader,
-  Text,
-  useBreakpoint,
-} from '@goofy-grove/ui';
+import { Button, ConfirmModal, IconLoader, Menu, Text } from '@goofy-grove/ui';
 import { IconPlusFilled } from '@tabler/icons-react';
 import { useNavigate } from '@tanstack/react-router';
 import { type FC } from 'react';
@@ -22,19 +15,17 @@ import './styles.scss';
 
 export const CharactersPage: FC = () => {
   const {
-    actions,
     pendingDeleteUid,
-    isActionSheetOpen,
-    handleOpenActionSheet,
-    handleCloseActionSheet,
     deleteCharacter,
-    handleDelete,
+    actions,
+    menuTrigger,
+    toggleMenu,
+    closeMenu,
     handleCancelDelete,
     handleConfirmDelete,
     handleEdit,
   } = useCharacterActions();
 
-  const isMobileSm = useBreakpoint('mobile-sm');
   const { data, isLoading } = useCharactersQuery();
 
   const { t } = useTranslation();
@@ -80,10 +71,7 @@ export const CharactersPage: FC = () => {
               description={character.description}
               avatarUid={character.avatar_uid}
               key={character.uid}
-              onDelete={handleDelete}
-              onEdit={handleEdit}
-              showActions={!isMobileSm}
-              onOpenAction={handleOpenActionSheet}
+              onOpenAction={toggleMenu}
               onClick={handleEdit}
             />
           ))}
@@ -99,12 +87,12 @@ export const CharactersPage: FC = () => {
         onCancel={handleCancelDelete}
       />
 
-      <ActionSheet
+      <Menu
+        isOpen={!!menuTrigger}
+        virtualReference={menuTrigger}
         items={actions}
-        isOpened={isActionSheetOpen}
         closeTitle={t('common.close')}
-        onClose={handleCloseActionSheet}
-        showClose
+        onClose={closeMenu}
       />
     </div>
   );

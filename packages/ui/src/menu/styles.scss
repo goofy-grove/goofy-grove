@@ -1,0 +1,28 @@
+@use '../styles/media' as media;
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &__item.button {
+    width: 100%;
+  }
+
+  @media screen and (width > media.$breakpoint-mobile-sm) {
+    &__item.button {
+      justify-content: flex-start;
+      padding: 10px 12px;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+    }
+  }
+
+  @include media.mobile-sm {
+    gap: 0;
+
+    &__item.button {
+      border-radius: 0;
+    }
+  }
+}

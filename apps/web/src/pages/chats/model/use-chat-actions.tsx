@@ -3,28 +3,22 @@ import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useItemMenu } from '@shared/lib';
+
 import { useDeleteChatMutation } from './mutations';
 
-import type { ActionSheetItem } from '@goofy-grove/ui';
+import type { MenuItem } from '@goofy-grove/ui';
 
 export const useChatActions = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-
-  const [selectedElementUid, setSelectedElementUid] = useState<string | null>(
-    null,
-  );
+  const { target, toggleMenu, closeMenu } = useItemMenu<string>();
 
   const [deletePendingUid, setDeletePendingUid] = useState<string | null>(null);
-  const isActionsOpened = Boolean(selectedElementUid);
   const isDeleteConfirmationOpen = Boolean(deletePendingUid);
 
   const { isPending: isRemovePending, mutateAsync: removeChat } =
     useDeleteChatMutation();
-
-  const handleOpen = (uid: string) => setSelectedElementUid(uid);
-
-  const handleClose = () => setSelectedElementUid(null);
 
   const handleCloseDeleteConfirmation = () => setDeletePendingUid(null);
 
@@ -40,38 +34,33 @@ export const useChatActions = () => {
     }
   };
 
-  const actions: ActionSheetItem[] = [
+  const handleEdit = (uid: string) =>
+    void navigate({ to: '/chats/$uid/edit', params: { uid } });
+
+  const handleDelete = (uid: string) => setDeletePendingUid(uid);
+
+  const actions: MenuItem[] = [
     {
-      Icon: <IconPencil size={17} />,
+      id: 'edit',
       title: t('chat.actions.edit'),
-      onClick: () => {
-        if (selectedElementUid) {
-          void navigate({
-            to: '/chats/$uid/edit',
-            params: { uid: selectedElementUid },
-          });
-        }
-      },
+      Icon: <IconPencil size={17} />,
+      onClick: () => target && handleEdit(target.value),
     },
     {
-      Icon: <IconTrash size={17} />,
+      id: 'delete',
       title: t('chat.actions.delete'),
+      Icon: <IconTrash size={17} />,
       color: 'error',
-      onClick: () => {
-        if (selectedElementUid) {
-          setDeletePendingUid(selectedElementUid);
-          setSelectedElementUid(null);
-        }
-      },
+      onClick: () => target && handleDelete(target.value),
     },
   ];
 
   return {
     actions,
-    isActionsOpened,
+    menuTrigger: target?.trigger,
+    toggleMenu,
+    closeMenu,
     isDeleteConfirmationOpen,
-    handleOpen,
-    handleClose,
     handleCloseDeleteConfirmation,
     handleConfirmDeletion,
     isRemovePending,

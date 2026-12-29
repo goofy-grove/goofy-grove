@@ -1,5 +1,7 @@
 export { ActionSheet } from './action-sheet';
-export type { ActionSheetItem, ActionSheetProps } from './action-sheet/types';
+export type { ActionSheetProps } from './action-sheet/types';
+export { AdaptiveDropdown } from './adaptive-dropdown';
+export type { AdaptiveDropdownProps } from './adaptive-dropdown/types';
 export { Alert } from './alert';
 export type { AlertProps } from './alert/types';
 export { Avatar } from './avatar';
@@ -43,6 +45,7 @@ export type {
 } from './image-crop-modal/types';
 export { Input } from './input';
 export type { InputProps } from './input/types';
+export { Menu, type MenuItem, type MenuProps } from './menu';
 export { Modal } from './modal';
 export type { ModalProps } from './modal/types';
 export { Select } from './select';

@@ -1,15 +1,6 @@
-import {
-  Text,
-  IconLoader,
-  Button,
-  useBreakpoint,
-  ActionSheet,
-  Dropdown,
-  ConfirmModal,
-} from '@goofy-grove/ui';
+import { Text, IconLoader, Button, Menu, ConfirmModal } from '@goofy-grove/ui';
 import { IconPlusFilled } from '@tabler/icons-react';
 import { Link, useNavigate } from '@tanstack/react-router';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -37,22 +28,16 @@ export const ChatsPage = () => {
     });
   };
 
-  const isMobileSm = useBreakpoint('mobile-sm');
-
   const {
     actions,
-    isActionsOpened,
+    menuTrigger,
+    toggleMenu,
+    closeMenu,
     isDeleteConfirmationOpen,
-    handleClose,
-    handleOpen,
     handleCloseDeleteConfirmation,
     handleConfirmDeletion,
     isRemovePending,
   } = useChatActions();
-
-  const [actionButton, setActionButton] = useState<HTMLButtonElement | null>(
-    null,
-  );
 
   return (
     <div className="chats-page scrollbar">
@@ -73,44 +58,19 @@ export const ChatsPage = () => {
             key={chat.uid}
             {...chat}
             onOpen={handleRedirectToChat}
-            onActions={(uid, ref) => {
-              setActionButton(ref);
-              handleOpen(uid);
-            }}
+            onActions={toggleMenu}
           />
         ))}
-
-        {!isMobileSm && (
-          <Dropdown
-            contentClass="chats-page__list__dropdown"
-            virtualReference={actionButton}
-            isOpen={isActionsOpened}
-            onHide={handleClose}
-          >
-            {actions.map(({ Icon, title, color, onClick }, index) => (
-              <Button
-                key={index}
-                variant="ghost"
-                color={color}
-                leftIcon={Icon}
-                onClick={onClick}
-              >
-                {title}
-              </Button>
-            ))}
-          </Dropdown>
-        )}
-
-        {isMobileSm && (
-          <ActionSheet
-            isOpened={isActionsOpened}
-            items={actions}
-            closeTitle={t('common.close')}
-            showClose
-            onClose={handleClose}
-          />
-        )}
       </div>
+
+      <Menu
+        contentClass="chats-page__list__dropdown"
+        isOpen={!!menuTrigger}
+        virtualReference={menuTrigger}
+        items={actions}
+        closeTitle={t('common.close')}
+        onClose={closeMenu}
+      />
 
       {isLoading && <IconLoader size={64} isAnimated />}
 

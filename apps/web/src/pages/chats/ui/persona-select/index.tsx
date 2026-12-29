@@ -13,7 +13,7 @@ export const PersonaSelect: FC<PersonaSelectProps> = ({
   selectedId,
   onChange,
 }) => {
-  const { t } = useTranslation('translation', { keyPrefix: 'chat' });
+  const { t } = useTranslation();
 
   const renderPersona = (id: string) => {
     const persona = personas.find((item) => item.id === id);
@@ -37,7 +37,8 @@ export const PersonaSelect: FC<PersonaSelectProps> = ({
         label: persona.name,
       }))}
       selected={selectedId}
-      placeholder={t('choose')}
+      placeholder={t('chat.choose')}
+      closeTitle={t('common.close')}
       onChange={onChange}
       renderOption={(item) => renderPersona(item.value)}
       renderValue={(items) => renderPersona(items[0].value)}

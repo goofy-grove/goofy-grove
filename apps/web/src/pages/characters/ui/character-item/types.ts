@@ -3,10 +3,7 @@ export type CharacterItemProps = {
   name: string;
   description: string;
   avatarUid?: string | null;
-  showActions?: boolean;
 
-  onEdit?: (uid: string) => void;
-  onDelete?: (uid: string) => void;
-  onOpenAction?: (uid: string) => void;
+  onOpenAction: (uid: string, button: HTMLButtonElement) => void;
   onClick?: (uid: string) => void;
 };

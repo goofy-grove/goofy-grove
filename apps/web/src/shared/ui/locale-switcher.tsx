@@ -18,6 +18,7 @@ export const LocaleSwitcher = () => {
 
   return (
     <Select
+      closeTitle={t('common.close')}
       items={items}
       selected={i18n.language}
       onChange={(lang) => handleChange(lang)}

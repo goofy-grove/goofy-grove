@@ -1,7 +1,9 @@
-import { IconCheck, IconChevronDown } from '@tabler/icons-react';
-import { useId, useState, type FC } from 'react';
+import { IconChevronDown } from '@tabler/icons-react';
+import { useState, type FC } from 'react';
 
-import { Dropdown } from '../dropdown';
+import { AdaptiveDropdown } from '../adaptive-dropdown';
+
+import { SelectOptions } from './select-options';
 
 import type { SelectProps } from './types';
 
@@ -15,10 +17,10 @@ export const Select: FC<SelectProps> = ({
   selected,
   multiselect,
   placeholder,
+  closeTitle,
   onChange,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const listId = useId();
 
   const selectedItems = items.filter((item) =>
     multiselect ? selected?.includes(item.value) : selected === item.value,
@@ -41,19 +43,16 @@ export const Select: FC<SelectProps> = ({
 
   return (
     <div className={`select ${className ?? ''}`}>
-      <Dropdown
+      <AdaptiveDropdown
         isOpen={isOpen}
         matchTriggerWidth
         onShow={() => setIsOpen(true)}
-        onHide={() => setIsOpen(false)}
+        closeTitle={closeTitle}
+        onClose={() => setIsOpen(false)}
         trigger={
           <button
             type="button"
             className={`select__trigger ${isOpen ? 'select__trigger--open' : ''}`}
-            aria-label={placeholder}
-            aria-haspopup="listbox"
-            aria-expanded={isOpen}
-            aria-controls={isOpen ? listId : undefined}
           >
             <span
               className={
@@ -66,47 +65,17 @@ export const Select: FC<SelectProps> = ({
                 : placeholder}
             </span>
 
-            <IconChevronDown
-              size={18}
-              className="select__chevron"
-              aria-hidden="true"
-            />
+            <IconChevronDown size={18} className="select__chevron" />
           </button>
         }
       >
-        <div
-          id={listId}
-          role="listbox"
-          aria-label={placeholder}
-          aria-multiselectable={multiselect || undefined}
-          className="select__options"
-        >
-          {items.map((item) => {
-            const isSelected = selectedItems.some(
-              (value) => value.value === item.value,
-            );
-
-            return (
-              <button
-                key={item.value}
-                type="button"
-                role="option"
-                aria-selected={isSelected}
-                className="select__option"
-                onClick={() => handleSelect(item.value)}
-              >
-                <span>{renderOption?.(item) ?? item.label}</span>
-
-                <IconCheck
-                  size={17}
-                  className="select__check"
-                  aria-hidden="true"
-                />
-              </button>
-            );
-          })}
-        </div>
-      </Dropdown>
+        <SelectOptions
+          items={items}
+          selectedItems={selectedItems}
+          renderOption={renderOption}
+          onSelect={handleSelect}
+        />
+      </AdaptiveDropdown>
     </div>
   );
 };

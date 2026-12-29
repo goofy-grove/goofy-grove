@@ -1,4 +1,3 @@
-import { useBreakpoint } from '@goofy-grove/ui';
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
@@ -6,71 +5,26 @@ import { useTranslation } from 'react-i18next';
 
 import { useDeleteCharacterMutation } from '@entities/character';
 
-import type { ActionSheetItem } from '@goofy-grove/ui';
+import { useItemMenu } from '@shared/lib';
+
+import type { MenuItem } from '@goofy-grove/ui';
 
 export const useCharacterActions = () => {
-  const [isActionSheetOpen, setIsActionSheetOpen] = useState(false);
-  const [pendingDeleteUid, setPendingDeleteUid] = useState<string | null>(null);
-
-  const [selectedCharacterUid, setSelectedCharacterUid] = useState<
-    string | null
-  >(null);
-
   const { t } = useTranslation();
-
-  const actions: ActionSheetItem[] = [
-    {
-      Icon: <IconPencil size={17} />,
-      title: t('character.actions.edit'),
-      onClick: () => {
-        if (selectedCharacterUid) {
-          handleEdit(selectedCharacterUid);
-        }
-      },
-    },
-    {
-      Icon: <IconTrash size={17} />,
-      title: t('character.actions.delete'),
-      onClick: () => {
-        if (selectedCharacterUid) {
-          handleDelete(selectedCharacterUid);
-        }
-      },
-      color: 'error',
-    },
-  ];
-
-  const isMobileSm = useBreakpoint('mobile-sm');
+  const [pendingDeleteUid, setPendingDeleteUid] = useState<string | null>(null);
   const deleteCharacter = useDeleteCharacterMutation();
-
   const navigate = useNavigate();
-
-  const handleOpenActionSheet = (uid: string) => {
-    if (isMobileSm) {
-      setSelectedCharacterUid(uid);
-      setIsActionSheetOpen(true);
-    }
-  };
-
-  const handleCloseActionSheet = () => {
-    if (isMobileSm) {
-      setIsActionSheetOpen(false);
-      setSelectedCharacterUid(null);
-    }
-  };
+  const { target, toggleMenu, closeMenu } = useItemMenu<string>();
 
   const handleEdit = (uid: string) =>
     void navigate({ to: '/characters/$uid', params: { uid } });
 
   const handleDelete = (uid: string) => {
-    setIsActionSheetOpen(false);
     setPendingDeleteUid(uid);
   };
 
   const handleCancelDelete = () => {
     setPendingDeleteUid(null);
-
-    handleCloseActionSheet();
   };
 
   const handleConfirmDelete = async () => {
@@ -82,21 +36,35 @@ export const useCharacterActions = () => {
       await deleteCharacter.mutateAsync({ uid: pendingDeleteUid });
     } finally {
       setPendingDeleteUid(null);
-      handleCloseActionSheet();
     }
   };
 
+  const actions: MenuItem[] = [
+    {
+      id: 'edit',
+      title: t('character.actions.edit'),
+      Icon: <IconPencil size={17} />,
+      onClick: () => target && handleEdit(target.value),
+    },
+    {
+      id: 'delete',
+      title: t('character.actions.delete'),
+      Icon: <IconTrash size={17} />,
+      color: 'error',
+      onClick: () => target && handleDelete(target.value),
+    },
+  ];
+
   return {
     actions,
-    isActionSheetOpen,
+    menuTrigger: target?.trigger,
+    toggleMenu,
+    closeMenu,
     pendingDeleteUid,
     deleteCharacter,
 
-    handleDelete,
     handleCancelDelete,
     handleConfirmDelete,
     handleEdit,
-    handleOpenActionSheet,
-    handleCloseActionSheet,
   };
 };

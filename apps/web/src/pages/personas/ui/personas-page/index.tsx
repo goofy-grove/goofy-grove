@@ -1,12 +1,13 @@
-import { Button, ConfirmModal, IconLoader, Text } from '@goofy-grove/ui';
+import { Button, ConfirmModal, IconLoader, Menu, Text } from '@goofy-grove/ui';
 import { IconPlusFilled } from '@tabler/icons-react';
 import { useNavigate } from '@tanstack/react-router';
-import { useState, type FC } from 'react';
+import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { usePersonaActions } from '@pages/personas/model';
 import { PersonaItem } from '@pages/personas/ui/persona-item';
 
-import { useDeletePersonaMutation, usePersonasQuery } from '@entities/persona';
+import { usePersonasQuery } from '@entities/persona';
 
 import { GroveScene, PageHeader } from '@shared/ui';
 
@@ -14,30 +15,22 @@ import './styles.scss';
 
 export const PersonasPage: FC = () => {
   const { data, isLoading } = usePersonasQuery();
-  const deletePersona = useDeletePersonaMutation();
+
+  const {
+    pendingDeleteUid,
+    deletePersona,
+    handleCancelDelete,
+    handleConfirmDelete,
+    actions,
+    menuTrigger,
+    toggleMenu,
+    closeMenu,
+  } = usePersonaActions();
+
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [pendingDeleteUid, setPendingDeleteUid] = useState<string | null>(null);
 
   const hasPersonas = !isLoading && !!data?.length;
-
-  const handleEdit = (uid: string) =>
-    void navigate({ to: '/personas/$uid', params: { uid } });
-
-  const handleDelete = (uid: string) => setPendingDeleteUid(uid);
-
-  const handleCancelDelete = () => setPendingDeleteUid(null);
-
-  const handleConfirmDelete = () => {
-    if (!pendingDeleteUid) {
-      return;
-    }
-
-    void deletePersona
-      .mutateAsync({ uid: pendingDeleteUid })
-      .then(() => setPendingDeleteUid(null))
-      .catch(() => undefined);
-  };
 
   return (
     <div className="personas-page">
@@ -77,8 +70,7 @@ export const PersonasPage: FC = () => {
               description={persona.description}
               avatarUid={persona.avatar_uid}
               key={persona.uid}
-              onDelete={handleDelete}
-              onEdit={handleEdit}
+              onOpenAction={toggleMenu}
             />
           ))}
       </div>
@@ -91,6 +83,14 @@ export const PersonasPage: FC = () => {
         isPending={deletePersona.isPending}
         onConfirm={handleConfirmDelete}
         onCancel={handleCancelDelete}
+      />
+
+      <Menu
+        isOpen={!!menuTrigger}
+        virtualReference={menuTrigger}
+        items={actions}
+        closeTitle={t('common.close')}
+        onClose={closeMenu}
       />
     </div>
   );

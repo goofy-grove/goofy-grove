@@ -19,13 +19,6 @@
       color-mix(in srgb, var(--color-bg-primary) 75%, transparent);
   }
 
-  &__content .button {
-    border-radius: 0;
-    padding: 10px 12px;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-bold);
-  }
-
   &__content :focus-visible {
     outline-offset: -3px;
   }
