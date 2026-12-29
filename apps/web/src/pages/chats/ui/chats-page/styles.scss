@@ -75,6 +75,10 @@
   @include media.mobile-sm {
     padding-top: 12px;
 
+    &__list {
+      gap: 10px;
+    }
+
     &__intro {
       margin-bottom: 16px;
       font-size: var(--font-size-sm);

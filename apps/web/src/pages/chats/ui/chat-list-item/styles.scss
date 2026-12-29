@@ -83,12 +83,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-
-    @include media.mobile-sm {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
   }
 
   &__author {
@@ -108,12 +102,6 @@
 
     &::before {
       content: ': ';
-    }
-
-    @include media.mobile-sm {
-      &::before {
-        content: none;
-      }
     }
   }
 
@@ -201,12 +189,45 @@
 
 @include media.mobile-sm {
   .chat-list-item {
+    gap: 12px;
+    padding: 8px;
+    min-height: 90px;
+
     &__title {
       font-size: var(--font-size-base);
     }
 
+    &__image {
+      width: 72px;
+      height: 72px;
+    }
+
+    &__content {
+      gap: 2px;
+    }
+
+    &__preview {
+      display: block;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: var(--font-size-xs);
+    }
+
     &__cast {
       display: none;
+    }
+
+    &__actions > .button {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      min-height: 36px;
+    }
+
+    &__actions svg {
+      width: 20px;
+      height: 20px;
     }
   }
 }

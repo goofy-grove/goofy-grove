@@ -1,3 +1,5 @@
+@use '@goofy-grove/ui/styles/media' as media;
+
 .portrait-card {
   position: relative;
   display: flex;
@@ -69,5 +71,102 @@
     line-height: 1.6;
     font-size: var(--font-size-sm);
     color: var(--color-text-secondary);
+  }
+}
+
+@include media.above-mobile-xs {
+  @include media.mobile-sm {
+    .portrait-card {
+      padding: 10px;
+      border-radius: var(--radius-lg);
+    }
+
+    .portrait-card .portrait-card__info {
+      padding: 10px 4px 2px;
+    }
+
+    .portrait-card .portrait-card__name {
+      font-size: var(--font-size-base);
+    }
+
+    .portrait-card .portrait-card__description.text {
+      display: block;
+      min-height: 1.5em;
+      margin-top: 2px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: var(--font-size-xs);
+    }
+  }
+}
+
+@include media.mobile-xs {
+  .portrait-card {
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    &:hover,
+    &:focus-within {
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .portrait-card__avatar.avatar {
+      border: 0;
+      border-radius: var(--radius-avatar);
+    }
+  }
+
+  .portrait-card .portrait-card__info,
+  .portrait-card .portrait-card__header {
+    display: contents;
+  }
+
+  .portrait-card .portrait-card__description {
+    display: none;
+  }
+
+  .portrait-card .portrait-card__name {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    z-index: 1;
+    display: block;
+    max-width: calc(100% - 16px);
+    padding: 4px 8px;
+    overflow: hidden;
+    border: 1px solid
+      color-mix(in srgb, var(--color-text-primary) 10%, transparent);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--color-bg-primary) 82%, transparent);
+    color: var(--color-text-primary);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    backdrop-filter: blur(8px);
+  }
+
+  .portrait-card .portrait-card__menu.button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    padding: 0;
+    border: 1px solid
+      color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--color-bg-primary) 75%, transparent);
+    color: var(--color-text-primary);
+    backdrop-filter: blur(8px);
+
+    &:hover,
+    &:focus-visible {
+      background: color-mix(in srgb, var(--color-bg-primary) 92%, transparent);
+    }
   }
 }
