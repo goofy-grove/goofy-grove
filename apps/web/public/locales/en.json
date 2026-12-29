@@ -224,7 +224,7 @@
       "unread_one": "{{count}} unread message",
       "unread_other": "{{count}} unread messages"
     },
-    "unknown_author": "Unknown author",
+    "deleted_author": "[deleted]",
     "removed_message": "Message deleted"
   }
 }

@@ -61,7 +61,7 @@ export const ChatListItem: FC<ChatListItemProps> = ({
           ) : lastMessage ? (
             <div className="chat-list-item__message-block">
               <span className="chat-list-item__author">
-                {lastMessage.author}
+                {lastMessage.author ?? t('chat.deleted_author')}
               </span>
 
               <span className="chat-list-item__text">{lastMessage.text}</span>

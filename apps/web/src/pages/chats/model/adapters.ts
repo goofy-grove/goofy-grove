@@ -82,7 +82,7 @@ export const toChatSummary = (chat: Chat) => ({
   characters: chat.characters.map(toChatCharacter),
   lastMessage: chat.last_message
     ? {
-        author: chat.last_message.author?.name ?? '[deleted]',
+        author: chat.last_message.author?.name ?? null,
         text: contentToPlainText(
           parseMessageContent(chat.last_message.content),
         ),

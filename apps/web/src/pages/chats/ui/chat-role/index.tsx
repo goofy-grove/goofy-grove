@@ -8,9 +8,9 @@ import './styles.scss';
 export const ChatRole: FC<ChatRoleProps> = ({ kind }) => {
   const { t } = useTranslation('translation', { keyPrefix: 'chat' });
 
-  return (
-    <span className={`chat-role chat-role--${kind ?? 'unknown'}`}>
-      {t(kind ?? 'unknown_author')}
-    </span>
-  );
+  if (!kind) {
+    return null;
+  }
+
+  return <span className={`chat-role chat-role--${kind}`}>{t(kind)}</span>;
 };

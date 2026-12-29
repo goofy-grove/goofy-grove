@@ -1,3 +1,5 @@
+import { IconUserQuestion } from '@tabler/icons-react';
+
 import { FileAvatar } from '@shared/ui';
 
 import type { IdentityAvatarProps } from './types';
@@ -10,13 +12,19 @@ export const IdentityAvatar: FC<IdentityAvatarProps> = ({
   small = false,
 }) => (
   <span
-    className={`chat-avatar chat-avatar--${identity.kind} ${small ? 'chat-avatar--small' : ''}`}
+    className={`chat-avatar chat-avatar--${identity?.kind ?? 'deleted'} ${small ? 'chat-avatar--small' : ''}`}
     aria-hidden="true"
   >
     <FileAvatar
-      fileUid={identity.avatarUid}
-      previewUrl={identity.previewUrl}
-      fallback={identity.initials}
+      fileUid={identity?.avatarUid}
+      previewUrl={identity?.previewUrl}
+      fallback={
+        identity ? (
+          identity.initials
+        ) : (
+          <IconUserQuestion size={22} stroke={1.5} aria-hidden="true" />
+        )
+      }
       alt=""
     />
   </span>

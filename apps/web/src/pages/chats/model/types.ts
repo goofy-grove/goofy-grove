@@ -73,5 +73,5 @@ export type ChatMenuTarget = {
   title: string;
   avatarUid?: string | null;
   imageUrl?: string;
-  lastMessage?: { author: string; text: string };
+  lastMessage?: { author: string | null; text: string };
 };

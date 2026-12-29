@@ -228,7 +228,7 @@
       "unread_many": "{{count}} непрочитанных сообщений",
       "unread_other": "{{count}} непрочитанных сообщения"
     },
-    "unknown_author": "Неизвестный автор",
+    "deleted_author": "[удалён]",
     "removed_message": "Сообщение удалено"
   }
 }

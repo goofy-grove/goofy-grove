@@ -11,6 +11,7 @@ export const ChatMenuHeader = ({
   lastMessage,
 }: ChatMenuTarget) => {
   const { t } = useTranslation();
+  const author = lastMessage?.author ?? t('chat.deleted_author');
 
   return (
     <PortraitPreview
@@ -20,7 +21,7 @@ export const ChatMenuHeader = ({
       fallback={<IconForest />}
       description={
         lastMessage
-          ? `${lastMessage.author}: ${lastMessage.text}`
+          ? `${author}: ${lastMessage.text}`
           : t('chat.list.no_messages')
       }
     />

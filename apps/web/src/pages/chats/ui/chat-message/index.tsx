@@ -28,16 +28,16 @@ export const ChatMessage: FC<ChatMessageProps> = ({ message, edit }) => {
 
   return (
     <article
-      className={`chat-message chat-message--${message.author?.kind ?? 'unknown'}`}
+      className={`chat-message chat-message--${message.author?.kind ?? 'deleted'}`}
       aria-labelledby={titleId}
     >
-      {message.author && <IdentityAvatar identity={message.author} />}
+      <IdentityAvatar identity={message.author} />
 
       <div className="chat-message__main">
         <header className="chat-message__header">
-          <h3 id={titleId}>{message.author?.name ?? t('unknown_author')}</h3>
+          <h3 id={titleId}>{message.author?.name ?? t('deleted_author')}</h3>
 
-          <ChatRole kind={message.author?.kind} />
+          {message.author && <ChatRole kind={message.author.kind} />}
 
           <time>{message.time}</time>
 
@@ -52,7 +52,7 @@ export const ChatMessage: FC<ChatMessageProps> = ({ message, edit }) => {
               type="button"
               className="chat-message__edit"
               onClick={() => edit.onStartEdit(message.id)}
-              aria-label={`${t('edit')}: ${message.author?.name ?? t('unknown_author')}`}
+              aria-label={`${t('edit')}: ${message.author?.name ?? t('deleted_author')}`}
             >
               <IconPencil size={14} />
 
