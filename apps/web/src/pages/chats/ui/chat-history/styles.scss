@@ -21,6 +21,18 @@
   flex: 1;
   min-height: 0;
   border-top: 1px solid var(--color-border-default);
+  border-image-source: linear-gradient(
+    to right,
+    transparent,
+    var(--color-border-default) 12%,
+    var(--color-border-default) 88%,
+    transparent
+  );
+  border-image-slice: 1;
+
+  @include media.tablet-lg {
+    border-image: none;
+  }
 }
 
 .chat-history .chat-history__scroller {
