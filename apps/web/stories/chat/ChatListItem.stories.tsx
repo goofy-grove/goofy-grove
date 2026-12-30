@@ -104,7 +104,6 @@ export const LongContent: Story = {
     characters: Array.from({ length: 8 }, (_, index) => ({
       id: `character-${index}`,
       name: `Персонаж ${index + 1}`,
-      initials: String(index + 1),
     })),
   },
 };
@@ -130,8 +129,8 @@ export const English: Story = {
     title: 'A night at the old lighthouse',
     generatingCharacterName: 'Owl',
     characters: [
-      { id: 'owl', name: 'Owl', initials: 'O' },
-      { id: 'moss', name: 'Moss', initials: 'M' },
+      { id: 'owl', name: 'Owl' },
+      { id: 'moss', name: 'Moss' },
     ],
   },
 };

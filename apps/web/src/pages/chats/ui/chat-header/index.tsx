@@ -1,9 +1,9 @@
 import { Avatar, Button, Dropdown } from '@goofy-grove/ui';
-import { IconTrees, IconUsers } from '@tabler/icons-react';
+import { IconUsers } from '@tabler/icons-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useFileUrl } from '@shared/ui';
+import { IconForest, useFileUrl } from '@shared/ui';
 
 import type { ChatHeaderProps } from './types';
 import type { FC } from 'react';
@@ -25,8 +25,8 @@ export const ChatHeader: FC<ChatHeaderProps> = ({
       <div className="chat-header__mark">
         <Avatar
           src={avatarUrl || undefined}
-          fallback={<IconTrees size={27} stroke={1.5} />}
-          variant="unbordered"
+          fallback={<IconForest />}
+          size="fluid"
         />
       </div>
 

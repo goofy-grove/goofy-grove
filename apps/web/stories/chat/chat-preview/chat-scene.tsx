@@ -62,7 +62,6 @@ export function ChatScene({ state, background }: ChatSceneProps) {
         id: 'owl',
         kind: 'character',
         name: isEnglish ? 'Owl' : 'Сова',
-        initials: isEnglish ? 'O' : 'С',
         ownerId: 'sasha',
       },
     ],

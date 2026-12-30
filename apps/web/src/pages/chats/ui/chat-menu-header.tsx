@@ -15,10 +15,12 @@ export const ChatMenuHeader = ({
 
   return (
     <PortraitPreview
+      avatarProps={{
+        fallback: <IconForest />,
+        fileUid: avatarUid,
+        previewUrl: imageUrl,
+      }}
       name={title}
-      avatarUid={avatarUid}
-      previewUrl={imageUrl}
-      fallback={<IconForest />}
       description={
         lastMessage
           ? `${author}: ${lastMessage.text}`

@@ -38,7 +38,7 @@ export const ChatListItem: FC<ChatListItemProps> = ({
           previewUrl={imageUrl}
           fileUid={avatarUid}
           fallback={<IconForest />}
-          variant="unbordered"
+          size="fluid"
         />
       </div>
 
@@ -78,8 +78,9 @@ export const ChatListItem: FC<ChatListItemProps> = ({
                 <FileAvatar
                   previewUrl={character.previewUrl}
                   fileUid={character.avatarUid}
-                  fallback={character.initials}
-                  variant="unbordered"
+                  color="secondary"
+                  fallbackName={character.name}
+                  size="fluid"
                 />
               </div>
             ))}

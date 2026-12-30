@@ -1,9 +1,8 @@
-import { Button } from '@goofy-grove/ui';
+import { Badge, Button } from '@goofy-grove/ui';
 import { IconPencil } from '@tabler/icons-react';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ChatRole } from '@pages/chats/ui/chat-role';
 import { IdentityAvatar } from '@pages/chats/ui/identity-avatar';
 import { RichEditor } from '@pages/chats/ui/rich-editor';
 import { RichMessage } from '@pages/chats/ui/rich-message';
@@ -37,7 +36,15 @@ export const ChatMessage: FC<ChatMessageProps> = ({ message, edit }) => {
         <header className="chat-message__header">
           <h3 id={titleId}>{message.author?.name ?? t('deleted_author')}</h3>
 
-          {message.author && <ChatRole kind={message.author.kind} />}
+          {message.author && (
+            <Badge
+              color={
+                message.author.kind === 'character' ? 'secondary' : 'primary'
+              }
+            >
+              {t(message.author.kind)}
+            </Badge>
+          )}
 
           <time>{message.time}</time>
 

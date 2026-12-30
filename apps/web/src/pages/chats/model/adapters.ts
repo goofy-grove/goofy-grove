@@ -20,15 +20,6 @@ import type {
 } from './types';
 import type { JSONContent } from '@tiptap/react';
 
-const initials = (name: string) =>
-  name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0] ?? '')
-    .join('')
-    .toLocaleUpperCase();
-
 export const formatChatTime = (date: Date, locale: string) =>
   new Intl.DateTimeFormat(locale, {
     hour: '2-digit',
@@ -41,7 +32,6 @@ export const toChatCharacter = (character: Character): ChatCharacter => ({
   name: character.name,
   description: character.description,
   ownerId: character.creator_uid,
-  initials: initials(character.name),
   avatarUid: character.avatar_uid,
 });
 
@@ -54,7 +44,6 @@ export const toChatPersona = (
   name: persona.name,
   owner: context.ownerNames[persona.creator_uid] ?? persona.creator_uid,
   own: persona.creator_uid === context.currentUserUid,
-  initials: initials(persona.name),
   avatarUid: persona.avatar_uid,
 });
 

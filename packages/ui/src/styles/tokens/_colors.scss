@@ -3,12 +3,24 @@
   --color-bg-panel: var(--palette-forest-800);
   --color-bg-surface: var(--palette-forest-700);
   --color-bg-hover: var(--palette-forest-600);
+  --color-bg-avatar-primary: var(--palette-forest-975);
+  --color-bg-avatar-secondary: var(--palette-plum-950);
   --color-bg-accent-muted: var(--palette-plum-900);
   --color-bg-brand: var(--palette-forest-900);
   --color-bg-brand-hover: var(--palette-forest-400);
   --color-bg-message-user: var(--palette-forest-600);
   --color-bg-code: var(--palette-forest-950);
 
+  --color-border-avatar-primary: color-mix(
+    in srgb,
+    var(--color-accent-avatar-primary) 75%,
+    transparent
+  );
+  --color-border-avatar-secondary: color-mix(
+    in srgb,
+    var(--color-accent-avatar-secondary) 75%,
+    transparent
+  );
   --color-border-default: var(--palette-forest-500);
   --color-border-active: var(--palette-moss-400);
   --color-border-on-media: color-mix(
@@ -27,6 +39,8 @@
   --color-text-on-brand-muted: var(--palette-sage-300);
   --color-text-code: var(--palette-lilac-200);
 
+  --color-accent-avatar-primary: var(--palette-lime-500);
+  --color-accent-avatar-secondary: var(--palette-lilac-300);
   --color-accent-primary: var(--palette-lime-300);
   --color-accent-primary-hover: var(--palette-lime-200);
   --color-accent-primary-active: var(--palette-lime-400);

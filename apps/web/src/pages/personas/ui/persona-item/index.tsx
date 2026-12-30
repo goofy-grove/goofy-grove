@@ -9,10 +9,10 @@ export const PersonaItem: FC<PersonaItemProps> = ({
   ...portrait
 }) => (
   <PortraitCard
+    avatarProps={{ fileUid: portrait.avatarUid }}
     className="persona-item"
     name={portrait.name}
     description={portrait.description}
-    avatarUid={portrait.avatarUid}
     onOpenAction={(button) => onOpenAction(portrait.uid, button)}
   />
 );

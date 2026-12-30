@@ -21,9 +21,7 @@ export const Form: FC<FormProps> = ({
   submitLabel,
   headingHint,
   headingText,
-  avatarPreviewUrl,
-  hasPortrait,
-  avatarUid,
+  avatarProps,
   onSubmit,
   onCancel,
   onPortraitChange,
@@ -34,7 +32,10 @@ export const Form: FC<FormProps> = ({
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [imageToCrop, setImageToCrop] = useState<File | null>(null);
-  const hasAvatarImage = Boolean(avatarUid || avatarPreviewUrl);
+
+  const hasAvatarImage = Boolean(
+    avatarProps?.fileUid || avatarProps?.previewUrl,
+  );
 
   const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
@@ -66,9 +67,9 @@ export const Form: FC<FormProps> = ({
     <>
       <form className="app-form" aria-busy={isPending} onSubmit={handleSubmit}>
         <div
-          className={`app-form__body ${!hasPortrait ? 'app-form__body--without-portrait' : ''}`}
+          className={`app-form__body ${!avatarProps ? 'app-form__body--without-portrait' : ''}`}
         >
-          {hasPortrait && (
+          {avatarProps && (
             <section
               className="app-form__portrait"
               aria-label={t('forms.portrait')}
@@ -76,10 +77,9 @@ export const Form: FC<FormProps> = ({
               <span className="app-form__eyebrow">{t('forms.portrait')}</span>
 
               <FileAvatar
+                {...avatarProps}
                 className="app-form__avatar"
-                variant="unbordered"
-                fileUid={avatarUid}
-                previewUrl={avatarPreviewUrl}
+                size="fluid"
                 alt={t('forms.portrait')}
               />
 

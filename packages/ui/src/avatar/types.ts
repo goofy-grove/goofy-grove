@@ -1,7 +1,8 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
-export type AvatarProps = ComponentPropsWithoutRef<'img'> & {
+export type AvatarProps = Omit<ComponentPropsWithoutRef<'img'>, 'color'> & {
+  fallbackName?: string;
   fallback?: ReactNode;
-  size?: 'small' | 'medium' | 'large';
-  variant?: 'default' | 'unbordered';
+  color?: 'primary' | 'secondary';
+  size?: 'small' | 'medium' | 'large' | 'fluid';
 };

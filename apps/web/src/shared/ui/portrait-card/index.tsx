@@ -2,7 +2,7 @@ import { Button, Text } from '@goofy-grove/ui';
 import { IconDots } from '@tabler/icons-react';
 import { type FC } from 'react';
 
-import { PortraitAvatar } from '@shared/ui/portrait-avatar';
+import { FileAvatar } from '@shared/ui/file-avatar';
 
 import type { PortraitCardProps } from './types';
 
@@ -11,7 +11,7 @@ import './styles.scss';
 export const PortraitCard: FC<PortraitCardProps> = ({
   name,
   description,
-  avatarUid,
+  avatarProps,
   className,
   onClick,
   onOpenAction,
@@ -20,10 +20,11 @@ export const PortraitCard: FC<PortraitCardProps> = ({
     className={`portrait-card${className ? ` ${className}` : ''}`}
     onClick={onClick}
   >
-    <PortraitAvatar
+    <FileAvatar
+      fallbackName={avatarProps.fallback === undefined ? name : undefined}
+      {...avatarProps}
       className="portrait-card__avatar"
-      variant="unbordered"
-      fileUid={avatarUid}
+      size="fluid"
       alt={name}
     />
 

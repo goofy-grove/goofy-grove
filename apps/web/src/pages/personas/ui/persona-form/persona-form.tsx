@@ -43,14 +43,16 @@ export const PersonaForm: FC<PersonaFormProps> = ({
 
   return (
     <Form
+      avatarProps={{
+        fallbackName: name,
+        fileUid: resolvedAvatarUid,
+        previewUrl: avatarPreviewUrl,
+      }}
       isPending={isPending}
       errorMessage={errorMessage}
-      avatarUid={resolvedAvatarUid}
-      avatarPreviewUrl={avatarPreviewUrl}
       submitLabel={submitLabel}
       headingText={t('forms.persona_heading')}
       headingHint={t('forms.persona_hint')}
-      hasPortrait
       onSubmit={handleSubmit}
       onCancel={onCancel}
       onPortraitChange={selectFile}

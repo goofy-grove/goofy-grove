@@ -22,19 +22,7 @@
   &__image {
     height: 104px;
     width: 104px;
-    aspect-ratio: 1;
     flex-shrink: 0;
-    overflow: hidden;
-    border-radius: var(--radius-avatar);
-    background: var(--color-bg-brand);
-    border: 1px solid
-      color-mix(in srgb, var(--color-accent-secondary) 18%, transparent);
-
-    > img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
   }
 
   &__content {
@@ -141,33 +129,11 @@
   }
 
   &__avatar {
-    display: grid;
     width: 26px;
     height: 26px;
-    overflow: hidden;
-    place-items: center;
-    border: 2px solid var(--color-bg-panel);
-    border-radius: var(--radius-avatar);
-    background: var(--color-bg-accent-muted);
-    color: var(--color-accent-secondary);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-extrabold);
 
     + .chat-list-item__avatar {
       margin-left: -6px;
-    }
-
-    > .avatar {
-      width: 100%;
-      height: 100%;
-      min-width: 0;
-      min-height: 0;
-      border-radius: inherit;
-
-      svg {
-        width: 16px;
-        height: 16px;
-      }
     }
   }
 

@@ -6,15 +6,24 @@
   overflow: hidden;
   border-radius: var(--radius-avatar);
 
-  background-color: var(--color-bg-surface);
-  border: 1px solid var(--color-border-default);
+  border: 1px solid;
 
-  &.unbordered {
-    border: 0;
-    border-radius: 0;
-    background-color: transparent;
+  &--primary {
+    background-color: var(--color-bg-avatar-primary);
+    border-color: var(--color-border-avatar-primary);
+    color: var(--color-accent-avatar-primary);
+  }
+
+  &--secondary {
+    background-color: var(--color-bg-avatar-secondary);
+    border-color: var(--color-border-avatar-secondary);
+    color: var(--color-accent-avatar-secondary);
+  }
+
+  &:where(.fluid) {
     width: 100%;
     height: auto;
+    min-height: 0;
     aspect-ratio: 1 / 1;
   }
 
@@ -31,6 +40,13 @@
   &.large {
     width: 64px;
     height: 64px;
+  }
+
+  &__initial {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+    font-weight: var(--font-weight-black);
   }
 
   img {

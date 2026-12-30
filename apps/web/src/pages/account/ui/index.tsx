@@ -69,6 +69,11 @@ export const AccountPage = () => {
       <Text className="account-page__intro">{t('account.intro')}</Text>
 
       <Form
+        avatarProps={{
+          fallbackName: user?.username,
+          fileUid: avatarUid,
+          previewUrl: avatarPreviewUrl,
+        }}
         headingText={t('account.info.title')}
         submitLabel={t('account.info.save')}
         isPending={updateCurrentUser.isPending}
@@ -78,9 +83,6 @@ export const AccountPage = () => {
             ? getApiErrorMessage(updateCurrentUser.error, t)
             : undefined
         }
-        avatarUid={avatarUid}
-        avatarPreviewUrl={avatarPreviewUrl}
-        hasPortrait
         onSubmit={handleSubmit}
         onPortraitChange={selectFile}
         onPortraitRemove={canRemove ? remove : undefined}

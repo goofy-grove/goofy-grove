@@ -1,10 +1,10 @@
-export { BottomSheet, type BottomSheetProps } from './bottom-sheet';
 export { AdaptiveDropdown } from './adaptive-dropdown';
 export type { AdaptiveDropdownProps } from './adaptive-dropdown/types';
 export { Alert } from './alert';
 export type { AlertProps } from './alert/types';
-export { Avatar } from './avatar';
-export type { AvatarProps } from './avatar/types';
+export { Avatar, type AvatarProps } from './avatar';
+export { Badge, type BadgeProps } from './badge';
+export { BottomSheet, type BottomSheetProps } from './bottom-sheet';
 export { Button } from './button';
 export type { ButtonColor, ButtonProps } from './button/types';
 export { Card } from './card';

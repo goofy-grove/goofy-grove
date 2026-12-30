@@ -92,9 +92,11 @@ export const PersonasPage: FC = () => {
       >
         {deletionTarget && (
           <PortraitPreview
+            avatarProps={{
+              fileUid: deletionTarget.avatar_uid,
+            }}
             name={deletionTarget.name}
             description={deletionTarget.description}
-            avatarUid={deletionTarget.avatar_uid}
           />
         )}
       </ConfirmModal>
@@ -106,9 +108,9 @@ export const PersonasPage: FC = () => {
         sheetHeader={
           selected && (
             <PortraitPreview
+              avatarProps={{ fileUid: selected.avatar_uid }}
               name={selected.name}
               description={selected.description}
-              avatarUid={selected.avatar_uid}
             />
           )
         }

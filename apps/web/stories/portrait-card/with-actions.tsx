@@ -9,7 +9,10 @@ import { edit, remove } from './constants';
 import type { PortraitStoryArgs } from './types';
 import type { Decorator } from '@storybook/react-vite';
 
-export const WithActions: Decorator<PortraitStoryArgs> = (Story, { args }) => {
+export const WithActions: Decorator<PortraitStoryArgs> = (
+  Story,
+  { args, parameters },
+) => {
   const { selected, menuTrigger, toggleMenu, closeMenu } = useEntityMenu([
     args,
     ...(args.additionalPortraits ?? []),
@@ -27,7 +30,21 @@ export const WithActions: Decorator<PortraitStoryArgs> = (Story, { args }) => {
         isOpen={!!menuTrigger}
         virtualReference={menuTrigger}
         onClose={closeMenu}
-        sheetHeader={selected && <PortraitPreview {...selected} />}
+        sheetHeader={
+          selected && (
+            <PortraitPreview
+              name={selected.name}
+              description={selected.description}
+              avatarProps={{
+                color:
+                  parameters.avatarColor === 'secondary'
+                    ? 'secondary'
+                    : undefined,
+                fileUid: selected.avatarUid,
+              }}
+            />
+          )
+        }
         closeTitle="Cancel"
         items={[
           {

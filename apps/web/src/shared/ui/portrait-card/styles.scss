@@ -25,12 +25,6 @@
     );
   }
 
-  &__avatar.avatar {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-  }
-
   &__info {
     width: 100%;
     min-width: 0;
@@ -110,11 +104,6 @@
     &:focus-within {
       border-color: transparent;
       background: transparent;
-    }
-
-    .portrait-card__avatar.avatar {
-      border: 0;
-      border-radius: var(--radius-avatar);
     }
   }
 

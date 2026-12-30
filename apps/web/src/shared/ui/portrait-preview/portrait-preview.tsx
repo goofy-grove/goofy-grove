@@ -1,5 +1,4 @@
 import { FileAvatar } from '@shared/ui/file-avatar';
-import { PortraitAvatar } from '@shared/ui/portrait-avatar';
 
 import type { PortraitPreviewProps } from './types';
 
@@ -8,18 +7,13 @@ import './styles.scss';
 export const PortraitPreview = ({
   name,
   description,
-  avatarUid,
-  previewUrl,
-  fallback,
+  avatarProps,
 }: PortraitPreviewProps) => {
-  const Avatar = fallback === undefined ? PortraitAvatar : FileAvatar;
-
   return (
     <div className="portrait-preview">
-      <Avatar
-        previewUrl={previewUrl}
-        fallback={fallback}
-        fileUid={avatarUid}
+      <FileAvatar
+        fallbackName={avatarProps.fallback === undefined ? name : undefined}
+        {...avatarProps}
         alt={name}
         draggable={false}
       />

@@ -12,19 +12,16 @@ export const IdentityAvatar: FC<IdentityAvatarProps> = ({
   small = false,
 }) => (
   <span
-    className={`chat-avatar chat-avatar--${identity?.kind ?? 'deleted'} ${small ? 'chat-avatar--small' : ''}`}
+    className={small ? 'chat-avatar chat-avatar--small' : 'chat-avatar'}
     aria-hidden="true"
   >
     <FileAvatar
+      size="fluid"
+      color={identity?.kind === 'character' ? 'secondary' : undefined}
       fileUid={identity?.avatarUid}
       previewUrl={identity?.previewUrl}
-      fallback={
-        identity ? (
-          identity.initials
-        ) : (
-          <IconUserQuestion size={22} stroke={1.5} aria-hidden="true" />
-        )
-      }
+      fallbackName={identity?.name}
+      fallback={<IconUserQuestion size={22} stroke={1.5} aria-hidden="true" />}
       alt=""
     />
   </span>

@@ -2,8 +2,7 @@ import { expect, fn, screen, userEvent, within } from 'storybook/test';
 
 import { PersonaItem } from '@pages/personas/ui/persona-item';
 
-import { edit, remove } from './portrait-card/constants';
-import { WithActions } from './portrait-card/with-actions';
+import { edit, remove, WithActions } from './portrait-card';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 

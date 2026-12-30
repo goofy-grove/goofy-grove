@@ -43,14 +43,17 @@ export const CharacterForm: FC<CharacterFormProps> = ({
 
   return (
     <Form
+      avatarProps={{
+        color: 'secondary',
+        fallbackName: name,
+        fileUid: resolvedAvatarUid,
+        previewUrl: avatarPreviewUrl,
+      }}
       isPending={isPending}
       errorMessage={errorMessage}
-      avatarUid={resolvedAvatarUid}
-      avatarPreviewUrl={avatarPreviewUrl}
       submitLabel={submitLabel}
       headingText={t('forms.character_heading')}
       headingHint={t('forms.character_hint')}
-      hasPortrait
       onSubmit={handleSubmit}
       onCancel={onCancel}
       onPortraitChange={selectFile}

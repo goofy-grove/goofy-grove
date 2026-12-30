@@ -14,7 +14,6 @@ export type ChatIdentityPersona = {
   name: string;
   owner: string;
   own: boolean;
-  initials: string;
   avatarUid?: string | null;
   previewUrl?: string;
 };
@@ -23,7 +22,6 @@ export type ChatIdentityCharacter = {
   id: string;
   kind: 'character';
   name: string;
-  initials: string;
   avatarUid?: string | null;
   previewUrl?: string;
   ownerId?: string;

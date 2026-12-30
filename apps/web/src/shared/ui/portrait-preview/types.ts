@@ -1,4 +1,4 @@
-import type { FileAvatarProps } from '@shared/ui/file-avatar/types';
+import type { AvatarDisplayProps } from '@shared/ui/file-avatar';
 
 export type Portrait = {
   uid: string;
@@ -7,5 +7,6 @@ export type Portrait = {
   avatarUid?: string | null;
 };
 
-export type PortraitPreviewProps = Omit<Portrait, 'uid'> &
-  Pick<FileAvatarProps, 'previewUrl' | 'fallback'>;
+export type PortraitPreviewProps = Pick<Portrait, 'name' | 'description'> & {
+  avatarProps: AvatarDisplayProps;
+};

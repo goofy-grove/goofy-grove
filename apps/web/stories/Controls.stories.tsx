@@ -1,14 +1,15 @@
 import {
+  AdaptiveDropdown,
+  Avatar,
   BottomSheet,
   Button,
-  AdaptiveDropdown,
   Card,
-  Menu,
   Input,
+  Menu,
 } from '@goofy-grove/ui';
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import { useState } from 'react';
-import { expect, userEvent, within, screen } from 'storybook/test';
+import { expect, screen, userEvent, within } from 'storybook/test';
 
 import { useItemMenu } from '@shared/lib';
 
@@ -278,5 +279,28 @@ export const Sheet: Story = {
         </BottomSheet>
       </>
     );
+  },
+};
+
+export const AvatarInitials: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+      <Avatar fallbackName="  ярослав" size="small" />
+      <Avatar fallbackName="Alex" color="secondary" />
+      <Avatar fallbackName="😭" size="large" />
+      <Avatar fallbackName="👩🏽‍💻 Developer" color="secondary" />
+      <Avatar fallbackName="🇷🇺" />
+      <Avatar fallbackName="❤️" color="secondary" />
+      <div style={{ width: 190 }}>
+        <Avatar fallbackName="👨‍👩‍👧‍👦 Family" size="fluid" />
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    for (const initial of ['Я', 'A', '😭', '👩🏽‍💻', '🇷🇺', '❤️', '👨‍👩‍👧‍👦']) {
+      await expect(canvas.getByText(initial)).toBeInTheDocument();
+    }
   },
 };

@@ -34,22 +34,6 @@
     text-transform: uppercase;
   }
 
-  &__avatar.avatar {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    border: 1px solid var(--color-border-default);
-    border-radius: var(--radius-avatar);
-    background: var(--color-bg-accent-muted);
-    color: var(--color-accent-secondary);
-  }
-
-  &__avatar svg {
-    width: 52px;
-    height: 52px;
-    stroke-width: 1;
-  }
-
   &__portrait-actions {
     display: flex;
     flex-direction: column;

@@ -1,17 +1,17 @@
+import type { AvatarDisplayProps } from '@shared/ui/file-avatar';
+
 import type { PropsWithChildren } from 'react';
 
 export type FormProps = PropsWithChildren<{
   isPending?: boolean;
   isSubmitDisabled?: boolean;
-  hasPortrait?: boolean;
 
   errorMessage?: string;
   submitLabel?: string;
   headingText?: string;
   headingHint?: string;
 
-  avatarPreviewUrl?: string;
-  avatarUid?: string;
+  avatarProps?: AvatarDisplayProps;
 
   onSubmit?: () => void;
   onCancel?: () => void;

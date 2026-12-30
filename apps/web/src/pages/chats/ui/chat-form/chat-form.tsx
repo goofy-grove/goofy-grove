@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useAvatarChange } from '@features/avatar-change';
 
-import { Form } from '@shared/ui/form';
+import { Form, IconForest } from '@shared/ui';
 
 import type { ChatFormProps } from './types';
 import type { FC } from 'react';
@@ -40,14 +40,16 @@ export const ChatForm: FC<ChatFormProps> = ({
 
   return (
     <Form
+      avatarProps={{
+        fallback: <IconForest />,
+        fileUid: resolvedAvatarUid,
+        previewUrl: avatarPreviewUrl,
+      }}
       isPending={isPending}
       errorMessage={errorMessage}
-      avatarUid={resolvedAvatarUid}
-      avatarPreviewUrl={avatarPreviewUrl}
       submitLabel={submitLabel}
       headingText={t('forms.chat_heading')}
       headingHint={t('forms.chat_hint')}
-      hasPortrait
       onSubmit={handleSubmit}
       onCancel={onCancel}
       onPortraitChange={selectFile}

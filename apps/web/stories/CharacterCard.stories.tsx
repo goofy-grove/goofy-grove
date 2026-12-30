@@ -2,10 +2,13 @@ import { expect, fn, screen, userEvent, within } from 'storybook/test';
 
 import { CharacterItem } from '@pages/characters/ui/character-item';
 
-import { edit, remove } from './portrait-card/constants';
-import { WithActions } from './portrait-card/with-actions';
+import {
+  edit,
+  remove,
+  WithActions,
+  type PortraitStoryArgs,
+} from './portrait-card';
 
-import type { PortraitStoryArgs } from './portrait-card/types';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
@@ -19,6 +22,7 @@ const meta = {
     avatarUid: null,
     onOpenAction: fn(),
   },
+  parameters: { avatarColor: 'secondary' },
   decorators: [WithActions],
 } satisfies Meta<PortraitStoryArgs>;
 
