@@ -5,6 +5,7 @@
 }
 
 .chat-rich-editor__input {
+  min-height: 104px; // 80px content + 2 * 12px padding
   padding: 12px 18px;
 }
 
@@ -98,6 +99,7 @@
 
 @include media.mobile-sm {
   .chat-rich-editor__input {
+    min-height: 38px; // 30px content + 2 * 4px padding
     padding: 4px 12px;
   }
 

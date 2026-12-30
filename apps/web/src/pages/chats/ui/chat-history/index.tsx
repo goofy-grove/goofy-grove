@@ -84,22 +84,31 @@ export const ChatHistory: FC<ChatHistoryProps> = ({
   }, [messages.length, virtualizer]);
 
   useEffect(() => {
-    const content = scroller.current?.firstElementChild;
+    const element = scroller.current;
+    const content = element?.firstElementChild;
 
-    if (!content) {
+    if (!element || !content) {
       return;
     }
 
     const observer = new ResizeObserver(() => {
-      if (pinned.current && scroller.current) {
-        scroller.current.scrollTop = scroller.current.scrollHeight;
+      if (pinned.current) {
+        virtualizer.scrollToEnd();
+
+        return;
       }
+
+      const bottom =
+        element.scrollHeight - element.scrollTop - element.clientHeight < 64;
+
+      setAtBottom(bottom);
     });
 
     observer.observe(content);
+    observer.observe(element);
 
     return () => observer.disconnect();
-  }, []);
+  }, [virtualizer]);
 
   const onScroll = () => {
     const element = scroller.current;
@@ -115,7 +124,6 @@ export const ChatHistory: FC<ChatHistoryProps> = ({
     setAtBottom(bottom);
 
     if (element.scrollTop < 120) {
-      pinned.current = false;
       onReachStart?.();
     }
   };
