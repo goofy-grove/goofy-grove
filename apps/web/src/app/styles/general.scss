@@ -112,3 +112,8 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+html:has(> body > .modal),
+body:has(> .modal) {
+  overflow: hidden;
+}

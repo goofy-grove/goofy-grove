@@ -1,0 +1,29 @@
+.navigation-example {
+  &__links,
+  &__overview {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__overview {
+    align-items: center;
+    padding: 16px;
+  }
+
+  &__links .button {
+    justify-content: flex-start;
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-surface);
+  }
+
+  &__item:has(:checked) {
+    outline: 1px solid var(--color-border-active);
+  }
+}

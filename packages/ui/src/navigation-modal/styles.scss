@@ -1,0 +1,139 @@
+.navigation-modal {
+  width: min(100%, 880px);
+  height: 620px;
+
+  &__layout {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 198px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  &__header,
+  &__row,
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__header {
+    grid-column: 1 / -1;
+    padding: 18px 16px 18px 24px;
+    border-bottom: 1px solid var(--color-border-default);
+  }
+
+  &__heading {
+    min-width: 0;
+    flex: 1;
+
+    h2,
+    p {
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    h2 {
+      font-size: var(--font-size-2xl);
+    }
+
+    p {
+      margin-top: 4px;
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-xs);
+    }
+  }
+
+  &__sidebar,
+  &__scroll {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    overscroll-behavior: contain;
+    gap: 16px;
+    padding: 24px;
+
+    > * {
+      flex-shrink: 0;
+    }
+  }
+
+  &__sidebar {
+    padding: 20px 12px;
+    border-right: 1px solid var(--color-border-default);
+  }
+
+  &__nav-footer {
+    margin-top: auto;
+  }
+
+  &__screen {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  &__scroll {
+    min-width: 0;
+
+    > .button {
+      align-self: flex-start;
+    }
+  }
+
+  &__row h3 {
+    margin: 0;
+    font-size: var(--font-size-xl);
+  }
+
+  &__footer {
+    border-top: 1px solid var(--color-border-default);
+    padding: 14px 24px;
+
+    &:has(> :only-child) {
+      justify-content: flex-end;
+    }
+  }
+
+  &--mobile {
+    .navigation-modal__layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .navigation-modal__header {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      padding: 6px 8px;
+      gap: 8px;
+    }
+
+    .navigation-modal__heading {
+      grid-column: 2;
+
+      h2 {
+        font-size: var(--font-size-xl);
+      }
+    }
+
+    .navigation-modal__sidebar,
+    .navigation-modal__scroll {
+      padding: 16px;
+      border: 0;
+    }
+
+    .navigation-modal__nav-footer {
+      margin-top: 0;
+    }
+
+    .navigation-modal__footer {
+      padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+}

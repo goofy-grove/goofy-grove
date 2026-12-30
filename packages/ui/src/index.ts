@@ -46,7 +46,7 @@ export { Input } from './input';
 export type { InputProps } from './input/types';
 export { Menu, type MenuItem, type MenuProps } from './menu';
 export { Modal } from './modal';
-export type { ModalProps } from './modal/types';
+export type { ModalProps } from './modal';
 export { Select } from './select';
 export type {
   SelectItem,
@@ -56,3 +56,8 @@ export type {
 } from './select/types';
 export { Text } from './text';
 export type { TextProps } from './text/types';
+export { NavigationModal, useNavigationStack } from './navigation-modal';
+export type {
+  NavigationModalProps,
+  NavigationScreen,
+} from './navigation-modal';
