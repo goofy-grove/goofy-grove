@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { fn } from 'storybook/test';
 
 import {
   CHAT_PAGE_SIZE,
@@ -222,14 +223,7 @@ export function ChatScene({ state, background }: ChatSceneProps) {
 
   return (
     <ChatSurface backgroundUrl={background ? forest : undefined}>
-      <ChatHeader
-        title={t('title')}
-        subtitle={t('subtitle')}
-        users={[
-          { id: 'me', name: t('you') },
-          { id: 'sasha', name: isEnglish ? 'Sasha' : 'Саша' },
-        ]}
-      />
+      <ChatHeader title={t('title')} subtitle={t('subtitle')} onBack={fn()} />
 
       <CharacterPanel
         characters={characters}

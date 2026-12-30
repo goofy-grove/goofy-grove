@@ -1,5 +1,5 @@
-import { Avatar, Button, Dropdown } from '@goofy-grove/ui';
-import { IconUsers } from '@tabler/icons-react';
+import { Avatar, Button, Modal } from '@goofy-grove/ui';
+import { IconArrowLeft, IconDots } from '@tabler/icons-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -14,14 +14,21 @@ export const ChatHeader: FC<ChatHeaderProps> = ({
   title,
   avatarUid,
   subtitle,
-  users,
+  onBack,
 }) => {
-  const { t } = useTranslation('translation', { keyPrefix: 'chat' });
+  const { t } = useTranslation();
   const avatarUrl = useFileUrl(avatarUid);
-  const [isUsersOpen, setIsUsersOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <header className="chat-header">
+      <Button
+        variant="ghost"
+        leftIcon={<IconArrowLeft size={22} />}
+        title={t('common.back')}
+        onClick={onBack}
+      />
+
       <div className="chat-header__mark">
         <Avatar
           src={avatarUrl || undefined}
@@ -36,30 +43,18 @@ export const ChatHeader: FC<ChatHeaderProps> = ({
         {subtitle && <p>{subtitle}</p>}
       </div>
 
-      <div className="chat-users">
-        <Dropdown
-          isOpen={isUsersOpen}
-          onShow={() => setIsUsersOpen(true)}
-          onHide={() => setIsUsersOpen(false)}
-          trigger={
-            <Button
-              variant="ghost"
-              leftIcon={<IconUsers size={17} />}
-              aria-label={t('users')}
-            >
-              {users.length}
-            </Button>
-          }
-        >
-          <ul className="chat-users__list">
-            {users.map((user) => (
-              <li key={user.id} className="chat-users__item">
-                {user.name}
-              </li>
-            ))}
-          </ul>
-        </Dropdown>
-      </div>
+      <Button
+        variant="ghost"
+        leftIcon={<IconDots size={22} />}
+        aria-label={t('chat.options')}
+        onClick={() => setIsModalOpen(true)}
+      />
+
+      <Modal
+        className="chat-header__modal"
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
     </header>
   );
 };

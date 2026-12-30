@@ -67,7 +67,7 @@ export const ChatViewContent = ({
         <ChatHeader
           avatarUid={viewData.avatarUid ?? undefined}
           title={viewData.title}
-          users={viewData.users}
+          onBack={onBack}
         />
 
         <ChatHistory

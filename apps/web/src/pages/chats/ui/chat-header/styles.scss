@@ -5,7 +5,11 @@
   align-items: center;
   flex-shrink: 0;
   gap: 16px;
-  padding: 24px 28px 18px;
+  margin: 8px 16px 0;
+  padding: 12px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-panel);
 
   &__mark {
     flex-shrink: 0;
@@ -14,10 +18,18 @@
   }
 
   &__title {
+    flex: 1;
     min-width: 0;
   }
 
+  &__modal {
+    min-height: 180px;
+  }
+
   h1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     margin: 0;
     font-size: clamp(18px, 2.5vw, 23px);
     font-weight: var(--font-weight-black);
@@ -31,25 +43,17 @@
   }
 }
 
-.chat-users {
-  margin-left: auto;
-}
-
-.chat-users__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chat-users__item {
-  padding: 8px 12px;
-  font-size: var(--font-size-sm);
-  white-space: nowrap;
+@include media.tablet-lg {
+  .chat-header {
+    margin: 0;
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
 }
 
 @include media.mobile-sm {
   .chat-header {
-    padding: 10px 12px;
+    padding: 6px 4px;
     gap: 10px;
   }
 
