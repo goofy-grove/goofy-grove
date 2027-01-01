@@ -1,6 +1,9 @@
 # Goofy Grove [Русский](./README.ru.md)
 
-blah-blah-blah chat
+**Goofy Grove** is a web app inspired by SillyTavern for roleplaying with other people, AI, or both
+in the same chat. Players write as their personas, and AI writes as characters.
+
+See [key concepts](./docs/domain/participants.md) for definitions and an example in Russian.
 
 ## Server (development)
 
