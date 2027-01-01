@@ -5,6 +5,7 @@ import { PortraitCard } from '@shared/ui';
 import type { PersonaItemProps } from './types';
 
 export const PersonaItem: FC<PersonaItemProps> = ({
+  onClick,
   onOpenAction,
   ...portrait
 }) => (
@@ -13,6 +14,7 @@ export const PersonaItem: FC<PersonaItemProps> = ({
     className="persona-item"
     name={portrait.name}
     description={portrait.description}
+    onClick={() => onClick?.(portrait.uid)}
     onOpenAction={(button) => onOpenAction(portrait.uid, button)}
   />
 );

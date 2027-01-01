@@ -64,7 +64,7 @@ export const CharacterSettings = ({ target }: CharacterSettingsProps) => {
 
   const { t } = useTranslation();
   const title = uid ? t('character.edit_title') : t('character.create_title');
-  const generalTitle = t('character.general');
+  const generalTitle = t('settings_modal.general');
   const submitLabel = uid ? t('forms.save_changes') : title;
 
   const handleSubmit = (values: CharacterFormValues) => {
@@ -128,7 +128,7 @@ export const CharacterSettings = ({ target }: CharacterSettingsProps) => {
     ) : (
       <div className="character-settings__sections">
         <Text variant="secondary" className="character-settings__caption">
-          {t('character.sections')}
+          {t('settings_modal.sections')}
         </Text>
         <Button
           className="character-settings__active"

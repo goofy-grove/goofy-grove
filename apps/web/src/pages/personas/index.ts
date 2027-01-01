@@ -1,1 +1,1 @@
-export { PersonasPage, PersonaFormPage } from './ui';
+export { PersonasPage } from './ui';

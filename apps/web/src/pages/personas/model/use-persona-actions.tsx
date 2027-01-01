@@ -1,11 +1,11 @@
 import { IconPencil, IconTrash } from '@tabler/icons-react';
-import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { useDeletePersonaMutation } from '@entities/persona';
+import { usePersonaDeletion } from '@features/persona-delete';
+
+import { usePersonaNavigation } from '@entities/persona';
 
 import type { Persona } from '@shared/api';
-import { useDeleteConfirmation } from '@shared/lib';
 
 import type { MenuItem } from '@goofy-grove/ui';
 
@@ -14,16 +14,8 @@ export const usePersonaActions = (
   selectedUid?: string,
 ) => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const { mutateAsync } = useDeletePersonaMutation();
-
-  const { handleDelete, ...confirmation } = useDeleteConfirmation(
-    items,
-    (uid) => mutateAsync({ uid }),
-  );
-
-  const handleEdit = (uid: string) =>
-    void navigate({ to: '/personas/$uid', params: { uid } });
+  const { openEdit: handleEdit } = usePersonaNavigation();
+  const { handleDelete, confirmationProps } = usePersonaDeletion(items);
 
   const actions: MenuItem[] = [
     {
@@ -43,6 +35,6 @@ export const usePersonaActions = (
 
   return {
     actions,
-    ...confirmation,
+    confirmationProps,
   };
 };

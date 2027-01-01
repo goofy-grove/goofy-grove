@@ -1,9 +1,8 @@
 import { Outlet, useLocation } from '@tanstack/react-router';
 
+import { SettingsSchema } from '@pages/main-layout/model/schema';
 import { SettingsOutlet } from '@pages/main-layout/ui/settings-outlet';
 import { Sidebar } from '@pages/main-layout/ui/sidebar';
-
-import { CharacterSettingsSchema } from '@entities/character';
 
 import './styles.scss';
 
@@ -11,7 +10,7 @@ export const MainLayout = () => {
   const settings = useLocation({
     select: ({ search }) =>
       'settings' in search
-        ? CharacterSettingsSchema.safeParse(search.settings).data
+        ? SettingsSchema.safeParse(search.settings).data
         : undefined,
   });
 

@@ -1,13 +1,14 @@
-import { Button, ConfirmModal, IconLoader, Menu, Text } from '@goofy-grove/ui';
+import { Button, IconLoader, Menu, Text } from '@goofy-grove/ui';
 import { IconPlusFilled } from '@tabler/icons-react';
-import { useNavigate } from '@tanstack/react-router';
 import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { usePersonaActions } from '@pages/personas/model';
 import { PersonaItem } from '@pages/personas/ui/persona-item';
 
-import { usePersonasQuery } from '@entities/persona';
+import { PersonaDeleteModal } from '@features/persona-delete';
+
+import { usePersonasQuery, usePersonaNavigation } from '@entities/persona';
 
 import { useEntityMenu } from '@shared/lib';
 import { GroveScene, PageHeader, PortraitPreview } from '@shared/ui';
@@ -16,20 +17,12 @@ import './styles.scss';
 
 export const PersonasPage: FC = () => {
   const { data, isLoading } = usePersonasQuery();
-
   const { selected, menuTrigger, toggleMenu, closeMenu } = useEntityMenu(data);
 
-  const {
-    actions,
-    deletionTarget,
-    deleteFailed,
-    isPending,
-    handleConfirmDelete,
-    handleCancelDelete,
-  } = usePersonaActions(data, selected?.uid);
+  const { actions, confirmationProps } = usePersonaActions(data, selected?.uid);
 
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const { openCreate, openEdit } = usePersonaNavigation();
 
   const hasPersonas = !isLoading && !!data?.length;
 
@@ -39,10 +32,7 @@ export const PersonasPage: FC = () => {
         className="personas-page__header"
         title={t('persona.list_title')}
       >
-        <Button
-          leftIcon={<IconPlusFilled size={18} />}
-          onClick={() => void navigate({ to: '/personas/new' })}
-        >
+        <Button leftIcon={<IconPlusFilled size={18} />} onClick={openCreate}>
           {t('persona.create_title')}
         </Button>
       </PageHeader>
@@ -75,31 +65,12 @@ export const PersonasPage: FC = () => {
               avatarUid={persona.avatar_uid}
               key={persona.uid}
               onOpenAction={toggleMenu}
+              onClick={openEdit}
             />
           ))}
       </div>
 
-      <ConfirmModal
-        isOpen={!!deletionTarget}
-        title={t('persona.confirm_delete')}
-        message={t('common.irreversible_action')}
-        confirmLabel={t('persona.actions.delete')}
-        cancelLabel={t('common.cancel')}
-        isPending={isPending}
-        errorMessage={deleteFailed ? t('common.delete_failed') : undefined}
-        onConfirm={handleConfirmDelete}
-        onCancel={handleCancelDelete}
-      >
-        {deletionTarget && (
-          <PortraitPreview
-            avatarProps={{
-              fileUid: deletionTarget.avatar_uid,
-            }}
-            name={deletionTarget.name}
-            description={deletionTarget.description}
-          />
-        )}
-      </ConfirmModal>
+      <PersonaDeleteModal {...confirmationProps} />
 
       <Menu
         isOpen={!!menuTrigger}

@@ -44,6 +44,10 @@
       "message_not_found": "Чат, автор или сообщение не найдены"
     }
   },
+  "settings_modal": {
+    "sections": "Разделы",
+    "general": "Основные"
+  },
   "persona": {
     "list_title": "Персоны",
     "edit_title": "Изменить персону",
@@ -63,8 +67,6 @@
     }
   },
   "character": {
-    "sections": "Разделы",
-    "general": "Основные",
     "list_title": "Персонажи",
     "edit_title": "Изменить персонажа",
     "create_title": "Создать персонажа",

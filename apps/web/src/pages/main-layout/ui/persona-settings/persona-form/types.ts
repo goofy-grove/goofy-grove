@@ -1,5 +1,7 @@
 import type { FileChange } from '@shared/lib';
 
+import type { usePersonaDraft } from './use-persona-draft';
+
 export type PersonaFormValues = {
   name: string;
   description: string;
@@ -7,12 +9,10 @@ export type PersonaFormValues = {
 };
 
 export type PersonaFormProps = {
+  formId: string;
+  draft: ReturnType<typeof usePersonaDraft>;
   initialValues: Pick<PersonaFormValues, 'name' | 'description'>;
   isPending: boolean;
-  submitLabel: string;
-  errorMessage?: string;
-  avatarUid?: string;
 
-  onCancel: () => void;
   onSubmit: (values: PersonaFormValues) => void;
 };
