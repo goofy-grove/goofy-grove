@@ -1,4 +1,6 @@
-import { CHAT_PAGE_SIZE, type ChatMessageData } from '@pages/chats/model';
+import type { ChatMessageData } from '@pages/chats/model';
+
+import { CHAT_PAGE_SIZE } from '@entities/chat';
 
 import type { ChatSceneProps } from './types';
 

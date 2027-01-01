@@ -1,8 +1,6 @@
-import {
-  contentToPlainText,
-  parseMessageContent,
-  serializeMessageContent,
-} from '@pages/chats/lib';
+import { parseMessageContent, serializeMessageContent } from '@pages/chats/lib';
+
+import { toChatMenuTarget } from '@entities/chat';
 
 import type {
   Character,
@@ -64,19 +62,9 @@ export const toChatMessage = (
 });
 
 export const toChatSummary = (chat: Chat) => ({
-  uid: chat.uid,
-  title: chat.name,
-  avatarUid: chat.avatar_uid,
+  ...toChatMenuTarget(chat),
   users: chat.members.map((user) => ({ id: user.uid, name: user.username })),
   characters: chat.characters.map(toChatCharacter),
-  lastMessage: chat.last_message
-    ? {
-        author: chat.last_message.author?.name ?? null,
-        text: contentToPlainText(
-          parseMessageContent(chat.last_message.content),
-        ),
-      }
-    : undefined,
 });
 
 export const toSendMessage = (

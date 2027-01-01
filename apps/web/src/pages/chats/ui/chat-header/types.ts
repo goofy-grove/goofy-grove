@@ -3,4 +3,5 @@ export type ChatHeaderProps = {
   avatarUid?: string;
   subtitle?: string;
   onBack: () => void;
+  onOptions: () => void;
 };

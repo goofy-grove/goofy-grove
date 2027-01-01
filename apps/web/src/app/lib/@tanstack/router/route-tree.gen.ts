@@ -17,9 +17,7 @@ import { Route as MainLayoutPersonasIndexRouteImport } from './routes/_main-layo
 import { Route as MainLayoutChatsIndexRouteImport } from './routes/_main-layout/chats/index'
 import { Route as MainLayoutCharactersIndexRouteImport } from './routes/_main-layout/characters/index'
 import { Route as MainLayoutAccountIndexRouteImport } from './routes/_main-layout/account/index'
-import { Route as MainLayoutChatsNewRouteImport } from './routes/_main-layout/chats/new'
 import { Route as MainLayoutChatsUidRouteImport } from './routes/_main-layout/chats/$uid'
-import { Route as MainLayoutChatsUidEditRouteImport } from './routes/_main-layout/chats/$uid_.edit'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
@@ -61,19 +59,9 @@ const MainLayoutAccountIndexRoute = MainLayoutAccountIndexRouteImport.update({
   path: '/account/',
   getParentRoute: () => MainLayoutRoute,
 } as any)
-const MainLayoutChatsNewRoute = MainLayoutChatsNewRouteImport.update({
-  id: '/chats/new',
-  path: '/chats/new',
-  getParentRoute: () => MainLayoutRoute,
-} as any)
 const MainLayoutChatsUidRoute = MainLayoutChatsUidRouteImport.update({
   id: '/chats/$uid',
   path: '/chats/$uid',
-  getParentRoute: () => MainLayoutRoute,
-} as any)
-const MainLayoutChatsUidEditRoute = MainLayoutChatsUidEditRouteImport.update({
-  id: '/chats/$uid_/edit',
-  path: '/chats/$uid/edit',
   getParentRoute: () => MainLayoutRoute,
 } as any)
 
@@ -81,25 +69,21 @@ export interface FileRoutesByFullPath {
   '/': typeof MainLayoutIndexRoute
   '/login': typeof LoginRoute
   '/chats/$uid': typeof MainLayoutChatsUidRoute
-  '/chats/new': typeof MainLayoutChatsNewRoute
   '/account/': typeof MainLayoutAccountIndexRoute
   '/characters/': typeof MainLayoutCharactersIndexRoute
   '/chats/': typeof MainLayoutChatsIndexRoute
   '/personas/': typeof MainLayoutPersonasIndexRoute
   '/settings/': typeof MainLayoutSettingsIndexRoute
-  '/chats/$uid/edit': typeof MainLayoutChatsUidEditRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/': typeof MainLayoutIndexRoute
   '/chats/$uid': typeof MainLayoutChatsUidRoute
-  '/chats/new': typeof MainLayoutChatsNewRoute
   '/account': typeof MainLayoutAccountIndexRoute
   '/characters': typeof MainLayoutCharactersIndexRoute
   '/chats': typeof MainLayoutChatsIndexRoute
   '/personas': typeof MainLayoutPersonasIndexRoute
   '/settings': typeof MainLayoutSettingsIndexRoute
-  '/chats/$uid/edit': typeof MainLayoutChatsUidEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,13 +91,11 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/_main-layout/': typeof MainLayoutIndexRoute
   '/_main-layout/chats/$uid': typeof MainLayoutChatsUidRoute
-  '/_main-layout/chats/new': typeof MainLayoutChatsNewRoute
   '/_main-layout/account/': typeof MainLayoutAccountIndexRoute
   '/_main-layout/characters/': typeof MainLayoutCharactersIndexRoute
   '/_main-layout/chats/': typeof MainLayoutChatsIndexRoute
   '/_main-layout/personas/': typeof MainLayoutPersonasIndexRoute
   '/_main-layout/settings/': typeof MainLayoutSettingsIndexRoute
-  '/_main-layout/chats/$uid_/edit': typeof MainLayoutChatsUidEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,38 +103,32 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/chats/$uid'
-    | '/chats/new'
     | '/account/'
     | '/characters/'
     | '/chats/'
     | '/personas/'
     | '/settings/'
-    | '/chats/$uid/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
     | '/'
     | '/chats/$uid'
-    | '/chats/new'
     | '/account'
     | '/characters'
     | '/chats'
     | '/personas'
     | '/settings'
-    | '/chats/$uid/edit'
   id:
     | '__root__'
     | '/_main-layout'
     | '/login'
     | '/_main-layout/'
     | '/_main-layout/chats/$uid'
-    | '/_main-layout/chats/new'
     | '/_main-layout/account/'
     | '/_main-layout/characters/'
     | '/_main-layout/chats/'
     | '/_main-layout/personas/'
     | '/_main-layout/settings/'
-    | '/_main-layout/chats/$uid_/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -218,25 +194,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MainLayoutAccountIndexRouteImport
       parentRoute: typeof MainLayoutRoute
     }
-    '/_main-layout/chats/new': {
-      id: '/_main-layout/chats/new'
-      path: '/chats/new'
-      fullPath: '/chats/new'
-      preLoaderRoute: typeof MainLayoutChatsNewRouteImport
-      parentRoute: typeof MainLayoutRoute
-    }
     '/_main-layout/chats/$uid': {
       id: '/_main-layout/chats/$uid'
       path: '/chats/$uid'
       fullPath: '/chats/$uid'
       preLoaderRoute: typeof MainLayoutChatsUidRouteImport
-      parentRoute: typeof MainLayoutRoute
-    }
-    '/_main-layout/chats/$uid_/edit': {
-      id: '/_main-layout/chats/$uid_/edit'
-      path: '/chats/$uid/edit'
-      fullPath: '/chats/$uid/edit'
-      preLoaderRoute: typeof MainLayoutChatsUidEditRouteImport
       parentRoute: typeof MainLayoutRoute
     }
   }
@@ -245,25 +207,21 @@ declare module '@tanstack/react-router' {
 interface MainLayoutRouteChildren {
   MainLayoutIndexRoute: typeof MainLayoutIndexRoute
   MainLayoutChatsUidRoute: typeof MainLayoutChatsUidRoute
-  MainLayoutChatsNewRoute: typeof MainLayoutChatsNewRoute
   MainLayoutAccountIndexRoute: typeof MainLayoutAccountIndexRoute
   MainLayoutCharactersIndexRoute: typeof MainLayoutCharactersIndexRoute
   MainLayoutChatsIndexRoute: typeof MainLayoutChatsIndexRoute
   MainLayoutPersonasIndexRoute: typeof MainLayoutPersonasIndexRoute
   MainLayoutSettingsIndexRoute: typeof MainLayoutSettingsIndexRoute
-  MainLayoutChatsUidEditRoute: typeof MainLayoutChatsUidEditRoute
 }
 
 const MainLayoutRouteChildren: MainLayoutRouteChildren = {
   MainLayoutIndexRoute: MainLayoutIndexRoute,
   MainLayoutChatsUidRoute: MainLayoutChatsUidRoute,
-  MainLayoutChatsNewRoute: MainLayoutChatsNewRoute,
   MainLayoutAccountIndexRoute: MainLayoutAccountIndexRoute,
   MainLayoutCharactersIndexRoute: MainLayoutCharactersIndexRoute,
   MainLayoutChatsIndexRoute: MainLayoutChatsIndexRoute,
   MainLayoutPersonasIndexRoute: MainLayoutPersonasIndexRoute,
   MainLayoutSettingsIndexRoute: MainLayoutSettingsIndexRoute,
-  MainLayoutChatsUidEditRoute: MainLayoutChatsUidEditRoute,
 }
 
 const MainLayoutRouteWithChildren = MainLayoutRoute._addFileChildren(

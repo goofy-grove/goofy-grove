@@ -1,12 +1,10 @@
 import { IconPencil, IconTrash } from '@tabler/icons-react';
-import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { useDeleteConfirmation } from '@shared/lib';
+import { useChatDeletion } from '@features/chat-delete';
 
-import { useDeleteChatMutation } from './mutations';
+import { useChatNavigation, type ChatMenuTarget } from '@entities/chat';
 
-import type { ChatMenuTarget } from './types';
 import type { MenuItem } from '@goofy-grove/ui';
 
 export const useChatActions = (
@@ -14,16 +12,8 @@ export const useChatActions = (
   selectedUid?: string,
 ) => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const { mutateAsync } = useDeleteChatMutation();
-
-  const { handleDelete, ...confirmation } = useDeleteConfirmation(
-    items,
-    (uid) => mutateAsync({ uid }),
-  );
-
-  const handleEdit = (uid: string) =>
-    void navigate({ to: '/chats/$uid/edit', params: { uid } });
+  const { openEdit: handleEdit } = useChatNavigation();
+  const { handleDelete, confirmationProps } = useChatDeletion(items);
 
   const actions: MenuItem[] = [
     {
@@ -43,6 +33,6 @@ export const useChatActions = (
 
   return {
     actions,
-    ...confirmation,
+    confirmationProps,
   };
 };

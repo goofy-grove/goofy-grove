@@ -2,10 +2,10 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useAuth } from '@entities/auth';
+import { useChatsQuery } from '@entities/chat';
 import { usePersonasQuery } from '@entities/persona';
 
 import { toChatCharacter, toChatPersona } from './adapters';
-import { useChatsQuery } from './query';
 
 import type {
   ChatAdapterContext,

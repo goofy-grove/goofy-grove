@@ -1,8 +1,5 @@
 import { Input } from '@goofy-grove/ui';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { useAvatarChange } from '@features/avatar-change';
 
 import { Form, IconForest } from '@shared/ui';
 
@@ -10,16 +7,15 @@ import type { ChatFormProps } from './types';
 import type { FC } from 'react';
 
 export const ChatForm: FC<ChatFormProps> = ({
+  draft,
+  formId,
   initialValues,
   isPending,
-  submitLabel,
-  errorMessage,
-  avatarUid,
   onSubmit,
-  onCancel,
 }) => {
   const { t } = useTranslation();
-  const [name, setName] = useState(initialValues.name);
+
+  const { name = initialValues.name, setName, portrait } = draft;
 
   const {
     avatarChange,
@@ -30,7 +26,7 @@ export const ChatForm: FC<ChatFormProps> = ({
     remove,
     reset,
     selectFile,
-  } = useAvatarChange(avatarUid);
+  } = portrait;
 
   const handleSubmit = () => {
     if (!isPending) {
@@ -40,18 +36,14 @@ export const ChatForm: FC<ChatFormProps> = ({
 
   return (
     <Form
+      externalActionsId={formId}
       avatarProps={{
         fallback: <IconForest />,
         fileUid: resolvedAvatarUid,
         previewUrl: avatarPreviewUrl,
       }}
       isPending={isPending}
-      errorMessage={errorMessage}
-      submitLabel={submitLabel}
-      headingText={t('forms.chat_heading')}
-      headingHint={t('forms.chat_hint')}
       onSubmit={handleSubmit}
-      onCancel={onCancel}
       onPortraitChange={selectFile}
       onPortraitRemove={canRemove ? remove : undefined}
       onPortraitReset={canReset ? reset : undefined}

@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState } from 'react';
 
+import { useMessagesQuery, useSendMessageMutation } from '@entities/chat';
+
 import { toChatMessage, toSendMessage } from './adapters';
-import { useSendMessageMutation } from './mutations';
-import { useMessagesQuery } from './query';
 
 import type { ChatAdapterContext, ChatMessageData, ChatPersona } from './types';
 import type { JSONContent } from '@tiptap/react';

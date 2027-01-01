@@ -4,7 +4,8 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 
 import { toChatSummary } from '@pages/chats/model';
 import { ChatListItem } from '@pages/chats/ui/chat-list-item';
-import { ChatMenuHeader } from '@pages/chats/ui/chat-menu-header';
+
+import { ChatMenuHeader } from '@entities/chat';
 
 import { useEntityMenu } from '@shared/lib';
 

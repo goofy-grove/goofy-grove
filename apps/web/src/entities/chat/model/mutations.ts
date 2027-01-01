@@ -1,14 +1,13 @@
 import { useMutation, type InfiniteData } from '@tanstack/react-query';
 import { v7 } from 'uuid';
 
-import { useAuthStore } from '@entities/auth';
-
 import {
   api,
   FILE_SCOPES,
   type Chat,
   type MessagesPageDto,
   type SendMessageDto,
+  type User,
 } from '@shared/api';
 import { resolveFileUid, type FileChange } from '@shared/lib';
 
@@ -23,6 +22,7 @@ export const useCreateChatMutation = () =>
     }: {
       name: string;
       avatarChange: FileChange;
+      creator: User;
     }) => {
       const avatarUid = await resolveFileUid(
         FILE_SCOPES.CHAT_AVATAR,
@@ -35,14 +35,8 @@ export const useCreateChatMutation = () =>
       });
     },
 
-    onMutate: async ({ name }, context) => {
+    onMutate: async ({ name, creator }, context) => {
       await context.client.cancelQueries({ queryKey: [CHATS_QUERY_KEY] });
-
-      const currentUser = useAuthStore.getState().currentUser;
-
-      if (!currentUser) {
-        throw new Error('User is not logged in');
-      }
 
       const chatUid = v7();
 
@@ -50,14 +44,14 @@ export const useCreateChatMutation = () =>
         uid: chatUid,
         name,
         created_at: new Date(),
-        creator_uid: currentUser.uid,
+        creator_uid: creator.uid,
         avatar_uid: null,
         members: [
           {
-            uid: currentUser.uid,
+            uid: creator.uid,
             chat_uid: chatUid,
-            username: currentUser.username,
-            avatar_uid: currentUser.avatar_uid,
+            username: creator.username,
+            avatar_uid: creator.avatar_uid,
             joined_at: new Date(),
           },
         ],

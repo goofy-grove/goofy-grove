@@ -1,15 +1,18 @@
-import { Text, IconLoader, Button, Menu, ConfirmModal } from '@goofy-grove/ui';
+import { Text, IconLoader, Button, Menu } from '@goofy-grove/ui';
 import { IconPlusFilled } from '@tabler/icons-react';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import {
-  toChatSummary,
-  useChatActions,
-  useChatsQuery,
-} from '@pages/chats/model';
+import { toChatSummary, useChatActions } from '@pages/chats/model';
 import { ChatListItem } from '@pages/chats/ui/chat-list-item';
-import { ChatMenuHeader } from '@pages/chats/ui/chat-menu-header';
+
+import { ChatDeleteModal } from '@features/chat-delete';
+
+import {
+  ChatMenuHeader,
+  useChatNavigation,
+  useChatsQuery,
+} from '@entities/chat';
 
 import { useEntityMenu } from '@shared/lib';
 import { GroveScene, PageHeader } from '@shared/ui';
@@ -20,6 +23,7 @@ export const ChatsPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { data, isLoading } = useChatsQuery();
+  const { openCreate } = useChatNavigation();
 
   const chats = (data ?? []).map(toChatSummary);
 
@@ -32,22 +36,12 @@ export const ChatsPage = () => {
 
   const { selected, menuTrigger, toggleMenu, closeMenu } = useEntityMenu(chats);
 
-  const {
-    actions,
-    deletionTarget,
-    deleteFailed,
-    isPending,
-    handleConfirmDelete,
-    handleCancelDelete,
-  } = useChatActions(chats, selected?.uid);
+  const { actions, confirmationProps } = useChatActions(chats, selected?.uid);
 
   return (
     <div className="chats-page scrollbar">
       <PageHeader className="chats-page__header" title={t('menu.chats')}>
-        <Button
-          leftIcon={<IconPlusFilled size={18} />}
-          onClick={() => void navigate({ to: '/chats/new' })}
-        >
+        <Button leftIcon={<IconPlusFilled size={18} />} onClick={openCreate}>
           {t('chat.create_title')}
         </Button>
       </PageHeader>
@@ -93,19 +87,7 @@ export const ChatsPage = () => {
         </div>
       )}
 
-      <ConfirmModal
-        isOpen={!!deletionTarget}
-        title={t('chat.confirm_delete')}
-        message={t('common.irreversible_action')}
-        confirmLabel={t('chat.actions.delete')}
-        cancelLabel={t('common.cancel')}
-        isPending={isPending}
-        errorMessage={deleteFailed ? t('common.delete_failed') : undefined}
-        onConfirm={handleConfirmDelete}
-        onCancel={handleCancelDelete}
-      >
-        {deletionTarget && <ChatMenuHeader {...deletionTarget} />}
-      </ConfirmModal>
+      <ChatDeleteModal {...confirmationProps} />
     </div>
   );
 };

@@ -13,6 +13,8 @@ import { ChatPageError } from '@pages/chats/ui/chat-page-error';
 import { ChatPageStateLayout } from '@pages/chats/ui/chat-page-state-layout';
 import { ChatSurface } from '@pages/chats/ui/chat-surface';
 
+import { useChatNavigation } from '@entities/chat';
+
 import { getApiErrorMessage } from '@shared/lib';
 
 import type { ChatViewContentProps } from './types';
@@ -26,6 +28,7 @@ export const ChatViewContent = ({
   onBack,
 }: ChatViewContentProps) => {
   const { t } = useTranslation();
+  const { openEdit } = useChatNavigation();
   const [selectedPersonaId, setSelectedPersonaId] = useState('');
   const chatMessages = useChatMessages(uid, viewData.messageContext);
 
@@ -68,6 +71,7 @@ export const ChatViewContent = ({
           avatarUid={viewData.avatarUid ?? undefined}
           title={viewData.title}
           onBack={onBack}
+          onOptions={() => openEdit(uid)}
         />
 
         <ChatHistory

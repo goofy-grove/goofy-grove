@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { fn } from 'storybook/test';
 
 import {
-  CHAT_PAGE_SIZE,
   useMessageEditing,
   type ChatCharacter,
   type ChatMessageData,
@@ -20,6 +19,8 @@ import { ChatHistory } from '@pages/chats/ui/chat-history';
 import { ChatHistoryStatus } from '@pages/chats/ui/chat-history-status';
 import { ChatMessage } from '@pages/chats/ui/chat-message';
 import { ChatSurface } from '@pages/chats/ui/chat-surface';
+
+import { CHAT_PAGE_SIZE } from '@entities/chat';
 
 import forest from '../assets/forest.svg';
 import { createScene } from '../model';
@@ -223,7 +224,12 @@ export function ChatScene({ state, background }: ChatSceneProps) {
 
   return (
     <ChatSurface backgroundUrl={background ? forest : undefined}>
-      <ChatHeader title={t('title')} subtitle={t('subtitle')} onBack={fn()} />
+      <ChatHeader
+        title={t('title')}
+        subtitle={t('subtitle')}
+        onBack={fn()}
+        onOptions={fn()}
+      />
 
       <CharacterPanel
         characters={characters}

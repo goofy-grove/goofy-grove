@@ -45,12 +45,3 @@ export const parseMessageContent = (value: string): JSONContent => {
     };
   }
 };
-
-export const contentToPlainText = (content: JSONContent): string => {
-  const node = schema.nodeFromJSON(content);
-
-  return node
-    .textBetween(0, node.content.size, ' ', ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-};
