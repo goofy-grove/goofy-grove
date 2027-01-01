@@ -1,10 +1,12 @@
-import { Button, ConfirmModal, IconLoader, Menu, Text } from '@goofy-grove/ui';
+import { Button, IconLoader, Menu, Text } from '@goofy-grove/ui';
 import { IconPlusFilled } from '@tabler/icons-react';
 import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useCharacterActions } from '@pages/characters/model';
 import { CharacterItem } from '@pages/characters/ui/character-item';
+
+import { CharacterDeleteModal } from '@features/character-delete';
 
 import {
   useCharactersQuery,
@@ -20,14 +22,10 @@ export const CharactersPage: FC = () => {
   const { data, isLoading } = useCharactersQuery();
   const { selected, menuTrigger, toggleMenu, closeMenu } = useEntityMenu(data);
 
-  const {
-    actions,
-    deletionTarget,
-    deleteFailed,
-    isPending,
-    handleConfirmDelete,
-    handleCancelDelete,
-  } = useCharacterActions(data, selected?.uid);
+  const { actions, confirmationProps } = useCharacterActions(
+    data,
+    selected?.uid,
+  );
 
   const { t } = useTranslation();
   const { openCreate, openEdit } = useCharacterNavigation();
@@ -78,28 +76,7 @@ export const CharactersPage: FC = () => {
           ))}
       </div>
 
-      <ConfirmModal
-        isOpen={!!deletionTarget}
-        title={t('character.confirm_delete')}
-        message={t('common.irreversible_action')}
-        confirmLabel={t('character.actions.delete')}
-        cancelLabel={t('common.cancel')}
-        isPending={isPending}
-        errorMessage={deleteFailed ? t('common.delete_failed') : undefined}
-        onConfirm={handleConfirmDelete}
-        onCancel={handleCancelDelete}
-      >
-        {deletionTarget && (
-          <PortraitPreview
-            avatarProps={{
-              color: 'secondary',
-              fileUid: deletionTarget.avatar_uid,
-            }}
-            name={deletionTarget.name}
-            description={deletionTarget.description}
-          />
-        )}
-      </ConfirmModal>
+      <CharacterDeleteModal {...confirmationProps} />
 
       <Menu
         isOpen={!!menuTrigger}

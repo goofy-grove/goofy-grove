@@ -12,4 +12,27 @@
   &__overview &__avatar {
     width: 76px;
   }
+
+  &__sections {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__sections &__caption {
+    margin: 0 8px 8px;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+  }
+
+  &__sections &__active {
+    background-color: var(--color-accent-primary-glow);
+    color: var(--color-accent-primary);
+  }
+
+  &__delete {
+    width: 100%;
+  }
 }

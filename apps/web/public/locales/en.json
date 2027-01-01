@@ -63,6 +63,7 @@
     }
   },
   "character": {
+    "sections": "Sections",
     "general": "General",
     "list_title": "Characters",
     "edit_title": "Edit character",

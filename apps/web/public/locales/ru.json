@@ -63,6 +63,7 @@
     }
   },
   "character": {
+    "sections": "Разделы",
     "general": "Основные",
     "list_title": "Персонажи",
     "edit_title": "Изменить персонажа",

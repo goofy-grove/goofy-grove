@@ -54,7 +54,7 @@ export const NavigationModal: FC<AdaptiveNavigationProps> = ({
     >
       <div className="navigation-modal__layout">
         {!isSingleLayout && (
-          <div className="navigation-modal__sidebar">
+          <div className="navigation-modal__sidebar scrollbar">
             {navigation}
             {navigationFooter && (
               <div className="navigation-modal__nav-footer">
@@ -64,7 +64,7 @@ export const NavigationModal: FC<AdaptiveNavigationProps> = ({
           </div>
         )}
         <section key={screen.key} className="navigation-modal__screen">
-          <div className="navigation-modal__scroll">
+          <div className="navigation-modal__scroll scrollbar">
             {!isSingleLayout && onBack && (
               <Button
                 variant="ghost"

@@ -1,6 +1,6 @@
 .navigation-modal {
-  width: min(100%, 880px);
-  height: 620px;
+  width: min(100%, 1040px);
+  height: 680px;
 
   &__layout {
     flex: 1;
@@ -101,7 +101,8 @@
   }
 
   &--single {
-    width: min(100%, 600px);
+    width: min(100%, 680px);
+    height: 620px;
 
     .navigation-modal__layout {
       grid-template-columns: minmax(0, 1fr);
