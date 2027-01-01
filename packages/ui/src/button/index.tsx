@@ -12,6 +12,7 @@ export const Button: FC<ButtonProps> = ({
   variant = 'default',
   color = 'default',
   size = 'default',
+  align = 'center',
   ...props
 }) => (
   <button
@@ -19,7 +20,8 @@ export const Button: FC<ButtonProps> = ({
     {...props}
     className={[
       'button',
-      size === 'compact' ? 'button--compact' : '',
+      size !== 'default' ? `button--${size}` : '',
+      align === 'start' ? 'button--start' : '',
       variant !== 'default' ? `button--${variant}` : '',
       color !== 'default' ? `button--${color}` : '',
       !children ? 'button--iconic' : '',

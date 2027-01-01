@@ -1,4 +1,4 @@
-export const sections = ['general', 'members', 'characters'] as const;
+export const sections = ['members', 'characters', 'general'] as const;
 export const titles = {
   general: 'Основное',
   members: 'Участники',

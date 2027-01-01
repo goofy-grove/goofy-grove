@@ -6,30 +6,25 @@
   background: var(--color-bg-primary);
 
   &__header {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
+    display: flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 16px 6px 8px;
+    height: 55px;
+    padding-inline: 16px;
     border-bottom: 1px solid var(--color-border-default);
   }
 
   &__heading {
-    h2,
-    p {
-      margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    flex: 1;
+    min-width: 0;
 
     h2 {
       font-size: var(--font-size-xl);
+      line-height: var(--line-height-tight);
     }
 
     p {
-      margin-top: 4px;
-      color: var(--color-text-secondary);
+      margin-top: 1px;
       font-size: var(--font-size-xs);
     }
   }

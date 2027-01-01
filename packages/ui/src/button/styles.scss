@@ -179,3 +179,13 @@ $button-semantic-colors: (
   align-items: center;
   gap: inherit;
 }
+
+.button--start {
+  justify-content: flex-start;
+}
+
+.button--large {
+  min-height: 52px;
+  border-radius: var(--radius-lg);
+  gap: 10px;
+}

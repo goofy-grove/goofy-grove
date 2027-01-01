@@ -1,4 +1,6 @@
 .navigation-example {
+  height: 100dvh;
+
   &__links,
   &__overview {
     display: flex;
@@ -8,11 +10,26 @@
 
   &__overview {
     align-items: center;
-    padding: 16px;
+    padding: 8px 0;
+    text-align: center;
+
+    strong {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-black);
+      line-height: var(--line-height-tight);
+    }
+
+    small {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-sm);
+    }
   }
 
-  &__links .button {
-    justify-content: flex-start;
+  .navigation-example__avatar {
+    width: 76px;
+    background: var(--color-bg-hover);
+    color: var(--color-accent-primary);
+    border-color: var(--color-border-default);
   }
 
   &__item {

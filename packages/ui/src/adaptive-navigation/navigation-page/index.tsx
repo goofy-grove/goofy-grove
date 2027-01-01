@@ -1,6 +1,7 @@
-import { IconArrowLeft } from '@tabler/icons-react';
+import { IconArrowLeft, IconX } from '@tabler/icons-react';
 
 import { Button } from '../../button';
+import { Text } from '../../text';
 
 import type { AdaptiveNavigationProps } from '../types';
 
@@ -28,15 +29,30 @@ export const NavigationPage = ({
   return (
     <section className="navigation-page">
       <header className="navigation-page__header">
-        <Button
-          variant="ghost"
-          leftIcon={<IconArrowLeft size={18} />}
-          onClick={onBack ?? onClose}
-        />
+        {!isHub && (
+          <Button
+            variant="ghost"
+            leftIcon={<IconArrowLeft size={18} />}
+            onClick={onBack ?? onClose}
+          />
+        )}
         <div className="navigation-page__heading">
-          <h2>{shouldShowScreenTitle ? screen.title : title}</h2>
-          {subtitle && <p>{subtitle}</p>}
+          <Text tag="h2" ellipsis>
+            {shouldShowScreenTitle ? screen.title : title}
+          </Text>
+          {subtitle && (
+            <Text variant="secondary" ellipsis>
+              {subtitle}
+            </Text>
+          )}
         </div>
+        {layout === 'sections' && (
+          <Button
+            variant="ghost"
+            leftIcon={<IconX size={18} />}
+            onClick={onClose}
+          />
+        )}
       </header>
       <div className="navigation-page__body" key={isHub ? 'hub' : screen.key}>
         {isHub ? (

@@ -1,8 +1,12 @@
 import {
   AdaptiveNavigation,
+  Avatar,
   Button,
+  Checkbox,
   ConfirmModal,
   Input,
+  List,
+  ListItem,
   useBreakpoint,
 } from '@goofy-grove/ui';
 import {
@@ -45,6 +49,17 @@ const Example = () => {
   );
 
   const subtitle = 'Там, где светятся грибы';
+
+  const indicators = {
+    members: members.length,
+    characters: 3,
+    general: 'Название и обложка',
+  };
+
+  const people =
+    new Intl.PluralRules('ru').select(members.length) === 'few'
+      ? 'человека'
+      : 'человек';
 
   const screens: Record<
     Screen,
@@ -92,12 +107,11 @@ const Example = () => {
           {results.map((name) => (
             <label key={name} className="navigation-example__item">
               {name}
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={selected.includes(name)}
-                onChange={() =>
+                onChange={(checked) =>
                   setSelected((previous) =>
-                    previous.includes(name)
+                    !checked
                       ? previous.filter((item) => item !== name)
                       : [...previous, name],
                   )
@@ -126,44 +140,65 @@ const Example = () => {
   };
 
   return (
-    <>
-      <Button onClick={() => setOpen(true)}>Параметры чата</Button>
+    <div className="navigation-example">
+      {!open && <Button onClick={() => setOpen(true)}>Параметры чата</Button>}
       <AdaptiveNavigation
         layout="sections"
         isOpen={open}
         title="Параметры чата"
-        subtitle={subtitle}
+        subtitle={mobile && nav.isHub ? undefined : subtitle}
         onClose={close}
         onBack={nav.stack.length > (mobile ? 0 : 1) ? nav.back : undefined}
         isHub={nav.isHub}
         hubHeader={
           <div className="navigation-example__overview">
-            <IconTrees size={42} />
+            <Avatar
+              size="fluid"
+              className="navigation-example__avatar"
+              fallback={<IconTrees size={36} />}
+            />
             <strong>{subtitle}</strong>
-            <small>Участников — {members.length} · Персонажей — 3</small>
+            <small>
+              {members.length} {people} · 3 персонажа
+            </small>
           </div>
         }
         navigation={
-          <div className="navigation-example__links">
-            {sections.map((section) => (
-              <Button
-                key={section}
-                variant={
-                  !mobile && (nav.stack[0] ?? current) === section
-                    ? 'subtle'
-                    : 'ghost'
-                }
-                rightIcon={mobile ? <IconChevronRight size={16} /> : undefined}
-                onClick={() => nav.select(section)}
-              >
-                {titles[section]}
-              </Button>
-            ))}
-          </div>
+          mobile ? (
+            <List>
+              {sections.map((section) => (
+                <ListItem
+                  key={section}
+                  indicator={indicators[section]}
+                  rightIcon={<IconChevronRight size={18} />}
+                  onClick={() => nav.select(section)}
+                >
+                  {titles[section]}
+                </ListItem>
+              ))}
+            </List>
+          ) : (
+            <div className="navigation-example__links">
+              {sections.map((section) => (
+                <Button
+                  key={section}
+                  variant={
+                    (nav.stack[0] ?? current) === section ? 'subtle' : 'ghost'
+                  }
+                  align="start"
+                  onClick={() => nav.select(section)}
+                >
+                  {titles[section]}
+                </Button>
+              ))}
+            </div>
+          )
         }
         navigationFooter={
           <Button
-            variant={mobile ? 'subtle' : 'ghost'}
+            variant={mobile ? 'default' : 'ghost'}
+            align="start"
+            size={mobile ? 'large' : 'default'}
             color="error"
             leftIcon={<IconTrash size={16} />}
             onClick={() => setConfirming(true)}
@@ -192,13 +227,14 @@ const Example = () => {
       >
         {subtitle}
       </ConfirmModal>
-    </>
+    </div>
   );
 };
 
 export default {
   title: 'UI/AdaptiveNavigation',
   component: Example,
+  parameters: { layout: 'fullscreen' },
   tags: ['!autodocs'],
 } satisfies Meta<typeof Example>;
 export const ChatSettings: StoryObj<typeof Example> = {};

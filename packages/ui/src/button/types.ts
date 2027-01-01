@@ -7,5 +7,6 @@ export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'color'> & {
   leftIcon?: ReactNode;
   variant?: 'default' | 'subtle' | 'ghost';
   color?: ButtonColor;
-  size?: 'default' | 'compact';
+  size?: 'default' | 'compact' | 'large';
+  align?: 'start' | 'center';
 };
