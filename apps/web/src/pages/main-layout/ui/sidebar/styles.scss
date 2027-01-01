@@ -125,7 +125,7 @@
     }
   }
 
-  @include media.mobile-sm {
+  @include media.tablet-sm {
     order: 2;
     width: 100%;
     height: auto;

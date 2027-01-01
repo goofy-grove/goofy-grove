@@ -1,0 +1,38 @@
+@use '@goofy-grove/ui/styles/media' as media;
+
+.form-actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  &__save-note {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
+  }
+
+  &__error {
+    width: 100%;
+  }
+
+  @include media.mobile-xs {
+    &__actions {
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    &__actions .button {
+      flex-grow: 1;
+      font-size: var(--font-size-sm);
+    }
+  }
+}

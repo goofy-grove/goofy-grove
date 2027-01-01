@@ -1,20 +1,18 @@
-import { Alert, Button, IconLoader, ImageCropModal } from '@goofy-grove/ui';
-import {
-  IconCheck,
-  IconPhotoPlus,
-  IconRestore,
-  IconTrash,
-} from '@tabler/icons-react';
+import { Button, ImageCropModal } from '@goofy-grove/ui';
+import { IconPhotoPlus, IconRestore, IconTrash } from '@tabler/icons-react';
 import { useRef, useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FileAvatar } from '@shared/ui/file-avatar';
+
+import { FormActions } from './form-actions';
 
 import type { FormProps } from './types';
 
 import './styles.scss';
 
 export const Form: FC<FormProps> = ({
+  externalActionsId,
   errorMessage,
   isPending,
   isSubmitDisabled,
@@ -65,7 +63,14 @@ export const Form: FC<FormProps> = ({
 
   return (
     <>
-      <form className="app-form" aria-busy={isPending} onSubmit={handleSubmit}>
+      <form
+        id={externalActionsId}
+        className={
+          externalActionsId ? 'app-form app-form--embedded' : 'app-form'
+        }
+        aria-busy={isPending}
+        onSubmit={handleSubmit}
+      >
         <div
           className={`app-form__body ${!avatarProps ? 'app-form__body--without-portrait' : ''}`}
         >
@@ -136,43 +141,29 @@ export const Form: FC<FormProps> = ({
           )}
 
           <div className="app-form__fields">
-            <div className="app-form__section-heading">
-              <h2>{headingText}</h2>
+            {(headingText || headingHint) && (
+              <div className="app-form__section-heading">
+                {headingText && <h2>{headingText}</h2>}
 
-              <p>{headingHint}</p>
-            </div>
+                {headingHint && <p>{headingHint}</p>}
+              </div>
+            )}
 
             {children}
           </div>
         </div>
 
-        <div className="app-form__footer">
-          {errorMessage && (
-            <div className="app-form__error" role="alert">
-              <Alert type="error" message={errorMessage} />
-            </div>
-          )}
-
-          <span className="app-form__save-note">{t('forms.save_hint')}</span>
-
-          <div className="app-form__actions">
-            {onCancel && (
-              <Button variant="ghost" disabled={isPending} onClick={onCancel}>
-                {t('common.cancel')}
-              </Button>
-            )}
-
-            <Button
-              type="submit"
-              disabled={isPending || isSubmitDisabled}
-              leftIcon={
-                isPending ? <IconLoader isAnimated /> : <IconCheck size={18} />
-              }
-            >
-              {isPending ? t('forms.saving') : submitLabel}
-            </Button>
+        {!externalActionsId && (
+          <div className="app-form__footer">
+            <FormActions
+              errorMessage={errorMessage}
+              isPending={isPending}
+              isSubmitDisabled={isSubmitDisabled}
+              submitLabel={submitLabel}
+              onCancel={onCancel}
+            />
           </div>
-        </div>
+        )}
       </form>
 
       {imageToCrop && (

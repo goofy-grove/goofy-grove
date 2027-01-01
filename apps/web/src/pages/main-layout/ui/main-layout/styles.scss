@@ -8,17 +8,33 @@
   overflow: hidden;
 
   &__content {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     flex-grow: 1;
     min-width: 0;
     height: 100%;
     min-height: 0;
     overflow: hidden;
     background-color: var(--color-bg-primary);
+
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  &__background {
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
   }
 }
 
-@include media.mobile-sm {
+@include media.tablet-sm {
   .main-layout {
     flex-direction: column;
+
+    &__background[inert] {
+      visibility: hidden;
+    }
   }
 }

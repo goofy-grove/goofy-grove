@@ -63,6 +63,7 @@
     }
   },
   "character": {
+    "general": "General",
     "list_title": "Characters",
     "edit_title": "Edit character",
     "create_title": "Create character",

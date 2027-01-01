@@ -1,8 +1,5 @@
 import { Input } from '@goofy-grove/ui';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { useAvatarChange } from '@features/avatar-change';
 
 import { Form } from '@shared/ui/form';
 
@@ -12,17 +9,21 @@ import type { FC } from 'react';
 import './styles.scss';
 
 export const CharacterForm: FC<CharacterFormProps> = ({
+  draft,
+  formId,
   initialValues,
   isPending,
-  submitLabel,
-  errorMessage,
-  avatarUid,
   onSubmit,
-  onCancel,
 }) => {
   const { t } = useTranslation();
-  const [name, setName] = useState(initialValues.name);
-  const [description, setDescription] = useState(initialValues.description);
+
+  const {
+    name = initialValues.name,
+    description = initialValues.description,
+    setName,
+    setDescription,
+    portrait,
+  } = draft;
 
   const {
     avatarChange,
@@ -33,7 +34,7 @@ export const CharacterForm: FC<CharacterFormProps> = ({
     remove,
     reset,
     selectFile,
-  } = useAvatarChange(avatarUid);
+  } = portrait;
 
   const handleSubmit = () => {
     if (!isPending) {
@@ -43,6 +44,7 @@ export const CharacterForm: FC<CharacterFormProps> = ({
 
   return (
     <Form
+      externalActionsId={formId}
       avatarProps={{
         color: 'secondary',
         fallbackName: name,
@@ -50,12 +52,7 @@ export const CharacterForm: FC<CharacterFormProps> = ({
         previewUrl: avatarPreviewUrl,
       }}
       isPending={isPending}
-      errorMessage={errorMessage}
-      submitLabel={submitLabel}
-      headingText={t('forms.character_heading')}
-      headingHint={t('forms.character_hint')}
       onSubmit={handleSubmit}
-      onCancel={onCancel}
       onPortraitChange={selectFile}
       onPortraitRemove={canRemove ? remove : undefined}
       onPortraitReset={canReset ? reset : undefined}

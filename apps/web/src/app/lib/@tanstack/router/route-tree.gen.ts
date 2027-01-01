@@ -21,8 +21,6 @@ import { Route as MainLayoutPersonasNewRouteImport } from './routes/_main-layout
 import { Route as MainLayoutPersonasUidRouteImport } from './routes/_main-layout/personas/$uid'
 import { Route as MainLayoutChatsNewRouteImport } from './routes/_main-layout/chats/new'
 import { Route as MainLayoutChatsUidRouteImport } from './routes/_main-layout/chats/$uid'
-import { Route as MainLayoutCharactersNewRouteImport } from './routes/_main-layout/characters/new'
-import { Route as MainLayoutCharactersUidRouteImport } from './routes/_main-layout/characters/$uid'
 import { Route as MainLayoutChatsUidEditRouteImport } from './routes/_main-layout/chats/$uid_.edit'
 
 const LoginRoute = LoginRouteImport.update({
@@ -85,16 +83,6 @@ const MainLayoutChatsUidRoute = MainLayoutChatsUidRouteImport.update({
   path: '/chats/$uid',
   getParentRoute: () => MainLayoutRoute,
 } as any)
-const MainLayoutCharactersNewRoute = MainLayoutCharactersNewRouteImport.update({
-  id: '/characters/new',
-  path: '/characters/new',
-  getParentRoute: () => MainLayoutRoute,
-} as any)
-const MainLayoutCharactersUidRoute = MainLayoutCharactersUidRouteImport.update({
-  id: '/characters/$uid',
-  path: '/characters/$uid',
-  getParentRoute: () => MainLayoutRoute,
-} as any)
 const MainLayoutChatsUidEditRoute = MainLayoutChatsUidEditRouteImport.update({
   id: '/chats/$uid_/edit',
   path: '/chats/$uid/edit',
@@ -104,8 +92,6 @@ const MainLayoutChatsUidEditRoute = MainLayoutChatsUidEditRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof MainLayoutIndexRoute
   '/login': typeof LoginRoute
-  '/characters/$uid': typeof MainLayoutCharactersUidRoute
-  '/characters/new': typeof MainLayoutCharactersNewRoute
   '/chats/$uid': typeof MainLayoutChatsUidRoute
   '/chats/new': typeof MainLayoutChatsNewRoute
   '/personas/$uid': typeof MainLayoutPersonasUidRoute
@@ -120,8 +106,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/': typeof MainLayoutIndexRoute
-  '/characters/$uid': typeof MainLayoutCharactersUidRoute
-  '/characters/new': typeof MainLayoutCharactersNewRoute
   '/chats/$uid': typeof MainLayoutChatsUidRoute
   '/chats/new': typeof MainLayoutChatsNewRoute
   '/personas/$uid': typeof MainLayoutPersonasUidRoute
@@ -138,8 +122,6 @@ export interface FileRoutesById {
   '/_main-layout': typeof MainLayoutRouteWithChildren
   '/login': typeof LoginRoute
   '/_main-layout/': typeof MainLayoutIndexRoute
-  '/_main-layout/characters/$uid': typeof MainLayoutCharactersUidRoute
-  '/_main-layout/characters/new': typeof MainLayoutCharactersNewRoute
   '/_main-layout/chats/$uid': typeof MainLayoutChatsUidRoute
   '/_main-layout/chats/new': typeof MainLayoutChatsNewRoute
   '/_main-layout/personas/$uid': typeof MainLayoutPersonasUidRoute
@@ -156,8 +138,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/login'
-    | '/characters/$uid'
-    | '/characters/new'
     | '/chats/$uid'
     | '/chats/new'
     | '/personas/$uid'
@@ -172,8 +152,6 @@ export interface FileRouteTypes {
   to:
     | '/login'
     | '/'
-    | '/characters/$uid'
-    | '/characters/new'
     | '/chats/$uid'
     | '/chats/new'
     | '/personas/$uid'
@@ -189,8 +167,6 @@ export interface FileRouteTypes {
     | '/_main-layout'
     | '/login'
     | '/_main-layout/'
-    | '/_main-layout/characters/$uid'
-    | '/_main-layout/characters/new'
     | '/_main-layout/chats/$uid'
     | '/_main-layout/chats/new'
     | '/_main-layout/personas/$uid'
@@ -294,20 +270,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MainLayoutChatsUidRouteImport
       parentRoute: typeof MainLayoutRoute
     }
-    '/_main-layout/characters/new': {
-      id: '/_main-layout/characters/new'
-      path: '/characters/new'
-      fullPath: '/characters/new'
-      preLoaderRoute: typeof MainLayoutCharactersNewRouteImport
-      parentRoute: typeof MainLayoutRoute
-    }
-    '/_main-layout/characters/$uid': {
-      id: '/_main-layout/characters/$uid'
-      path: '/characters/$uid'
-      fullPath: '/characters/$uid'
-      preLoaderRoute: typeof MainLayoutCharactersUidRouteImport
-      parentRoute: typeof MainLayoutRoute
-    }
     '/_main-layout/chats/$uid_/edit': {
       id: '/_main-layout/chats/$uid_/edit'
       path: '/chats/$uid/edit'
@@ -320,8 +282,6 @@ declare module '@tanstack/react-router' {
 
 interface MainLayoutRouteChildren {
   MainLayoutIndexRoute: typeof MainLayoutIndexRoute
-  MainLayoutCharactersUidRoute: typeof MainLayoutCharactersUidRoute
-  MainLayoutCharactersNewRoute: typeof MainLayoutCharactersNewRoute
   MainLayoutChatsUidRoute: typeof MainLayoutChatsUidRoute
   MainLayoutChatsNewRoute: typeof MainLayoutChatsNewRoute
   MainLayoutPersonasUidRoute: typeof MainLayoutPersonasUidRoute
@@ -336,8 +296,6 @@ interface MainLayoutRouteChildren {
 
 const MainLayoutRouteChildren: MainLayoutRouteChildren = {
   MainLayoutIndexRoute: MainLayoutIndexRoute,
-  MainLayoutCharactersUidRoute: MainLayoutCharactersUidRoute,
-  MainLayoutCharactersNewRoute: MainLayoutCharactersNewRoute,
   MainLayoutChatsUidRoute: MainLayoutChatsUidRoute,
   MainLayoutChatsNewRoute: MainLayoutChatsNewRoute,
   MainLayoutPersonasUidRoute: MainLayoutPersonasUidRoute,

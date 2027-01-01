@@ -1,13 +1,15 @@
 import { Button, ConfirmModal, IconLoader, Menu, Text } from '@goofy-grove/ui';
 import { IconPlusFilled } from '@tabler/icons-react';
-import { useNavigate } from '@tanstack/react-router';
 import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useCharacterActions } from '@pages/characters/model';
 import { CharacterItem } from '@pages/characters/ui/character-item';
 
-import { useCharactersQuery } from '@entities/character';
+import {
+  useCharactersQuery,
+  useCharacterNavigation,
+} from '@entities/character';
 
 import { useEntityMenu } from '@shared/lib';
 import { GroveScene, PageHeader, PortraitPreview } from '@shared/ui';
@@ -25,11 +27,10 @@ export const CharactersPage: FC = () => {
     isPending,
     handleConfirmDelete,
     handleCancelDelete,
-    handleEdit,
   } = useCharacterActions(data, selected?.uid);
 
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const { openCreate, openEdit } = useCharacterNavigation();
 
   const hasCharacters = !isLoading && !!data?.length;
 
@@ -39,10 +40,7 @@ export const CharactersPage: FC = () => {
         className="characters-page__header"
         title={t('character.list_title')}
       >
-        <Button
-          leftIcon={<IconPlusFilled size={18} />}
-          onClick={() => void navigate({ to: '/characters/new' })}
-        >
+        <Button leftIcon={<IconPlusFilled size={18} />} onClick={openCreate}>
           {t('character.create_title')}
         </Button>
       </PageHeader>
@@ -75,7 +73,7 @@ export const CharactersPage: FC = () => {
               avatarUid={character.avatar_uid}
               key={character.uid}
               onOpenAction={toggleMenu}
-              onClick={handleEdit}
+              onClick={openEdit}
             />
           ))}
       </div>

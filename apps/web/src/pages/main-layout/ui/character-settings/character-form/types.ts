@@ -1,5 +1,7 @@
 import type { FileChange } from '@shared/lib';
 
+import type { useCharacterDraft } from './use-character-draft';
+
 export type CharacterFormValues = {
   name: string;
   description: string;
@@ -7,12 +9,10 @@ export type CharacterFormValues = {
 };
 
 export type CharacterFormProps = {
+  formId: string;
+  draft: ReturnType<typeof useCharacterDraft>;
   initialValues: Pick<CharacterFormValues, 'name' | 'description'>;
   isPending: boolean;
-  submitLabel: string;
-  errorMessage?: string;
-  avatarUid?: string;
 
-  onCancel: () => void;
   onSubmit: (values: CharacterFormValues) => void;
 };

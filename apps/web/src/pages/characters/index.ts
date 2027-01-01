@@ -1,1 +1,1 @@
-export { CharactersPage, CharacterFormPage } from './ui';
+export { CharactersPage } from './ui';

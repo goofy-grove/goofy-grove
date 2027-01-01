@@ -1,8 +1,10 @@
 import { IconPencil, IconTrash } from '@tabler/icons-react';
-import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { useDeleteCharacterMutation } from '@entities/character';
+import {
+  useDeleteCharacterMutation,
+  useCharacterNavigation,
+} from '@entities/character';
 
 import type { Character } from '@shared/api';
 import { useDeleteConfirmation } from '@shared/lib';
@@ -14,16 +16,13 @@ export const useCharacterActions = (
   selectedUid?: string,
 ) => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const { openEdit: handleEdit } = useCharacterNavigation();
   const { mutateAsync } = useDeleteCharacterMutation();
 
   const { handleDelete, ...confirmation } = useDeleteConfirmation(
     items,
     (uid) => mutateAsync({ uid }),
   );
-
-  const handleEdit = (uid: string) =>
-    void navigate({ to: '/characters/$uid', params: { uid } });
 
   const actions: MenuItem[] = [
     {
@@ -44,6 +43,5 @@ export const useCharacterActions = (
   return {
     actions,
     ...confirmation,
-    handleEdit,
   };
 };

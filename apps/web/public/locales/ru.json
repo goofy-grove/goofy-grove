@@ -63,6 +63,7 @@
     }
   },
   "character": {
+    "general": "Основные",
     "list_title": "Персонажи",
     "edit_title": "Изменить персонажа",
     "create_title": "Создать персонажа",

@@ -1,10 +1,9 @@
 import {
+  AdaptiveNavigation,
   Button,
   ConfirmModal,
   Input,
-  NavigationModal,
   useBreakpoint,
-  useNavigationStack,
 } from '@goofy-grove/ui';
 import {
   IconChevronRight,
@@ -15,6 +14,7 @@ import {
 import { useState } from 'react';
 
 import { candidates, sections, titles } from './constants';
+import { useNavigationStack } from './use-navigation-stack';
 
 import type { Screen } from './types';
 import type { NavigationScreen } from '@goofy-grove/ui';
@@ -128,7 +128,8 @@ const Example = () => {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Параметры чата</Button>
-      <NavigationModal
+      <AdaptiveNavigation
+        layout="sections"
         isOpen={open}
         title="Параметры чата"
         subtitle={subtitle}
@@ -196,7 +197,7 @@ const Example = () => {
 };
 
 export default {
-  title: 'UI/NavigationModal',
+  title: 'UI/AdaptiveNavigation',
   component: Example,
   tags: ['!autodocs'],
 } satisfies Meta<typeof Example>;
