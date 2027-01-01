@@ -56,8 +56,8 @@ export type {
 } from './select/types';
 export { Text } from './text';
 export type { TextProps } from './text/types';
-export { NavigationModal, useNavigationStack } from './navigation-modal';
+export { AdaptiveNavigation } from './adaptive-navigation';
 export type {
-  NavigationModalProps,
+  AdaptiveNavigationProps,
   NavigationScreen,
-} from './navigation-modal';
+} from './adaptive-navigation';

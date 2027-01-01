@@ -9,15 +9,29 @@ export type NavigationScreen = {
   footer?: ReactNode;
 };
 
-export type NavigationModalProps = {
+type BaseProps = {
   isOpen: boolean;
   title: string;
   subtitle?: string;
-  navigation: ReactNode;
-  hubHeader?: ReactNode;
-  navigationFooter?: ReactNode;
-  isHub: boolean;
   screen: NavigationScreen;
   onBack?: () => void;
   onClose: () => void;
 };
+
+type SingleProps = {
+  layout: 'single';
+  navigation?: never;
+  hubHeader?: never;
+  navigationFooter?: never;
+  isHub?: never;
+};
+
+type SectionsProps = {
+  layout: 'sections';
+  navigation: ReactNode;
+  hubHeader?: ReactNode;
+  navigationFooter?: ReactNode;
+  isHub: boolean;
+};
+
+export type AdaptiveNavigationProps = BaseProps & (SingleProps | SectionsProps);
