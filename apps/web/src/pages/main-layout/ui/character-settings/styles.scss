@@ -1,0 +1,15 @@
+.character-settings {
+  &__overview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  &__overview &__avatar {
+    width: 76px;
+  }
+}

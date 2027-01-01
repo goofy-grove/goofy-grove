@@ -2,6 +2,9 @@ import {
   AdaptiveNavigation,
   Button,
   IconLoader,
+  List,
+  ListItem,
+  Text,
   useBreakpoint,
 } from '@goofy-grove/ui';
 import { IconChevronRight, IconSettings } from '@tabler/icons-react';
@@ -10,19 +13,22 @@ import { useTranslation } from 'react-i18next';
 
 import { useAuth } from '@entities/auth';
 import {
-  useCharactersQuery,
   useCharacterNavigation,
+  useCharactersQuery,
   useCreateCharacterMutation,
   useUpdateCharacterMutation,
 } from '@entities/character';
 
 import { getApiErrorMessage } from '@shared/lib';
+import { FileAvatar } from '@shared/ui/file-avatar';
 import { FormActions } from '@shared/ui/form';
 
 import { CharacterForm, useCharacterDraft } from './character-form';
 
 import type { CharacterFormValues } from './character-form';
 import type { CharacterSettingsProps } from './types';
+
+import './styles.scss';
 
 export const CharacterSettings = ({ target }: CharacterSettingsProps) => {
   const { open, replace, close, back, canGoBack } = useCharacterNavigation();
@@ -34,6 +40,7 @@ export const CharacterSettings = ({ target }: CharacterSettingsProps) => {
 
   const formId = useId();
   const draft = useCharacterDraft(character?.avatar_uid ?? undefined);
+  const characterName = draft.name?.trim() || character?.name;
   const isFormReady = !uid || !!character;
 
   const { user } = useAuth();
@@ -81,19 +88,37 @@ export const CharacterSettings = ({ target }: CharacterSettingsProps) => {
       ? { layout: 'single' as const }
       : {
           layout: 'sections' as const,
-          subtitle: character?.name,
+          subtitle: isMobile && !target.section ? undefined : characterName,
+          hubHeader: character && (
+            <div className="character-settings__overview">
+              <FileAvatar
+                className="character-settings__avatar"
+                size="fluid"
+                color="secondary"
+                fallbackName={characterName}
+                fileUid={draft.portrait.avatarUid}
+                previewUrl={draft.portrait.avatarPreviewUrl}
+              />
+              <Text tag="h2">{characterName}</Text>
+            </div>
+          ),
           isHub: !target.section,
           onBack: isMobile && target.section ? returnToHub : undefined,
-          navigation: (
+          navigation: isMobile ? (
+            <List>
+              <ListItem
+                leftIcon={<IconSettings size={18} />}
+                rightIcon={<IconChevronRight size={18} />}
+                onClick={() => open({ ...target, section: 'general' })}
+              >
+                {generalTitle}
+              </ListItem>
+            </List>
+          ) : (
             <Button
-              variant={isMobile ? 'ghost' : 'subtle'}
+              variant="subtle"
+              align="start"
               leftIcon={<IconSettings size={18} />}
-              rightIcon={isMobile ? <IconChevronRight size={16} /> : undefined}
-              onClick={() => {
-                if (isMobile) {
-                  open({ ...target, section: 'general' });
-                }
-              }}
             >
               {generalTitle}
             </Button>
