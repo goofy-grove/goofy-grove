@@ -5,7 +5,10 @@ import { PERSONAS_QUERY_KEY } from './constants';
 
 import type { QueryClient } from '@tanstack/react-query';
 
-const applyPersonaCreated = (queryClient: QueryClient, persona: Persona) =>
+export const applyPersonaCreated = (
+  queryClient: QueryClient,
+  persona: Persona,
+) =>
   queryClient.setQueryData<Persona[]>([PERSONAS_QUERY_KEY], (old) => {
     if (!old) {
       return old;
@@ -18,12 +21,15 @@ const applyPersonaCreated = (queryClient: QueryClient, persona: Persona) =>
       : [...old, persona];
   });
 
-const applyPersonaUpdated = (queryClient: QueryClient, persona: Persona) =>
+export const applyPersonaUpdated = (
+  queryClient: QueryClient,
+  persona: Persona,
+) =>
   queryClient.setQueryData<Persona[]>([PERSONAS_QUERY_KEY], (old) =>
     old?.map((item) => (item.uid === persona.uid ? persona : item)),
   );
 
-const applyPersonaDeleted = (queryClient: QueryClient, uid: string) =>
+export const applyPersonaDeleted = (queryClient: QueryClient, uid: string) =>
   queryClient.setQueryData<Persona[]>([PERSONAS_QUERY_KEY], (old) =>
     old?.filter((item) => item.uid !== uid),
   );

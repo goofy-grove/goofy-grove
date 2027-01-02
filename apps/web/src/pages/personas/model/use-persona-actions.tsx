@@ -1,11 +1,13 @@
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 
-import { usePersonaDeletion } from '@features/persona-delete';
-
-import { usePersonaNavigation } from '@entities/persona';
+import {
+  useDeletePersonaMutation,
+  usePersonaNavigation,
+} from '@entities/persona';
 
 import type { Persona } from '@shared/api';
+import { useDeleteConfirmation } from '@shared/lib';
 
 import type { MenuItem } from '@goofy-grove/ui';
 
@@ -15,7 +17,12 @@ export const usePersonaActions = (
 ) => {
   const { t } = useTranslation();
   const { openEdit: handleEdit } = usePersonaNavigation();
-  const { handleDelete, confirmationProps } = usePersonaDeletion(items);
+  const deletePersona = useDeletePersonaMutation();
+
+  const { handleDelete, confirmationProps } = useDeleteConfirmation(
+    items,
+    deletePersona,
+  );
 
   const actions: MenuItem[] = [
     {

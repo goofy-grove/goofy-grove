@@ -13,6 +13,8 @@ export const getMessagesQueryKey = (chatUid: string) =>
 
 export const useChatsQuery = () =>
   useQuery({
+    staleTime: Infinity,
+    gcTime: Infinity,
     queryKey: [CHATS_QUERY_KEY],
     queryFn: async () => {
       const response = await api.chats.getAll();

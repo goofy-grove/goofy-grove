@@ -11,20 +11,18 @@ import { IconChevronRight, IconSettings, IconTrash } from '@tabler/icons-react';
 import { useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import {
-  PersonaDeleteModal,
-  usePersonaDeletion,
-} from '@features/persona-delete';
+import { PersonaDeleteModal } from '@features/persona-delete';
 
 import { useAuth } from '@entities/auth';
 import {
   usePersonaNavigation,
   usePersonasQuery,
   useCreatePersonaMutation,
+  useDeletePersonaMutation,
   useUpdatePersonaMutation,
 } from '@entities/persona';
 
-import { getApiErrorMessage } from '@shared/lib';
+import { getApiErrorMessage, useDeleteConfirmation } from '@shared/lib';
 import { FileAvatar } from '@shared/ui/file-avatar';
 import { FormActions } from '@shared/ui/form';
 
@@ -42,14 +40,15 @@ export const PersonaSettings = ({ target }: PersonaSettingsProps) => {
   const uid = target.mode === 'edit' ? target.uid : undefined;
   const { data: personas, isLoading, error } = usePersonasQuery();
 
-  const { handleDelete, confirmationProps } = usePersonaDeletion(
+  const deletePersona = useDeletePersonaMutation();
+
+  const { handleDelete, confirmationProps } = useDeleteConfirmation(
     personas,
+    deletePersona,
     close,
   );
 
-  const persona =
-    confirmationProps.deletionTarget ||
-    personas?.find((item) => item.uid === uid);
+  const persona = personas?.find((item) => item.uid === uid);
 
   const formId = useId();
   const draft = usePersonaDraft(persona?.avatar_uid ?? undefined);
@@ -71,10 +70,7 @@ export const PersonaSettings = ({ target }: PersonaSettingsProps) => {
     if (uid) {
       updatePersona.mutate({ uid, ...values });
     } else if (user) {
-      createPersona.mutate(
-        { ...values, creatorUid: user.uid },
-        { onSuccess: close },
-      );
+      createPersona.mutate(values, { onSuccess: close });
     }
   };
 

@@ -1,48 +1,49 @@
 import { useState } from 'react';
 
-import type { DeletionState, DeletionTarget } from './types';
+import type { DeleteMutation, DeletionTarget } from './types';
 
-export const useDeleteConfirmation = <T extends DeletionTarget>(
+export type { DeleteConfirmationProps } from './types';
+
+export const useDeleteConfirmation = <T extends DeletionTarget, TData, TError>(
   items: readonly T[] | undefined,
-  remove: (uid: string) => Promise<unknown>,
+  mutation: DeleteMutation<TData, TError>,
+  onDeleted?: () => void,
 ) => {
-  const [request, setRequest] = useState<DeletionState<T> | null>(null);
+  const [targetUid, setTargetUid] = useState<string | null>(null);
 
   const deletionTarget =
-    request &&
-    (request.submitted ?? items?.find((item) => item.uid === request.uid));
+    targetUid === null ? null : items?.find((item) => item.uid === targetUid);
 
-  if (request && !deletionTarget) {
-    setRequest(null);
-  }
+  const handleDelete = (uid: string) => {
+    mutation.reset();
+    setTargetUid(uid);
+  };
 
-  const handleDelete = (uid: string) => setRequest({ uid });
-  const handleCancelDelete = () => setRequest(null);
+  const handleCancelDelete = () => setTargetUid(null);
 
   const handleConfirmDelete = async () => {
-    if (!deletionTarget || request?.submitted) {
+    if (!deletionTarget || mutation.isPending) {
       return;
     }
 
-    const { uid } = deletionTarget;
-
-    // NOTE: Keep the preview while the optimistic update removes the item from the list.
-    setRequest({ uid, submitted: deletionTarget });
-
     try {
-      await remove(uid);
-      setRequest(null);
+      await mutation.mutateAsync({ uid: deletionTarget.uid });
     } catch {
-      setRequest({ uid, failed: true });
+      return;
     }
+
+    setTargetUid(null);
+    onDeleted?.();
   };
 
   return {
-    deletionTarget,
-    isPending: !!request?.submitted,
-    deleteFailed: request?.failed,
     handleDelete,
-    handleCancelDelete,
-    handleConfirmDelete,
+    confirmationProps: {
+      deletionTarget,
+      isPending: mutation.isPending,
+      deleteFailed: mutation.isError,
+      handleCancelDelete,
+      handleConfirmDelete,
+    },
   };
 };

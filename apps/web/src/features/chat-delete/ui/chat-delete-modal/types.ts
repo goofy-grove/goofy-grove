@@ -1,11 +1,8 @@
 import type { ChatMenuTarget } from '@entities/chat';
 
 import type { Chat } from '@shared/api';
+import type { DeleteConfirmationProps } from '@shared/lib';
 
-export type ChatDeleteModalProps = {
-  deletionTarget?: Chat | ChatMenuTarget | null;
-  deleteFailed?: boolean;
-  isPending: boolean;
-  handleConfirmDelete: () => Promise<void>;
-  handleCancelDelete: () => void;
-};
+export type ChatDeleteModalProps = DeleteConfirmationProps<
+  Chat | ChatMenuTarget
+>;

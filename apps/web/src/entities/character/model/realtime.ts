@@ -5,7 +5,7 @@ import { CHARACTERS_QUERY_KEY } from './constants';
 
 import type { QueryClient } from '@tanstack/react-query';
 
-const applyCharacterCreated = (
+export const applyCharacterCreated = (
   queryClient: QueryClient,
   character: Character,
 ) =>
@@ -21,7 +21,7 @@ const applyCharacterCreated = (
       : [...old, character];
   });
 
-const applyCharacterUpdated = (
+export const applyCharacterUpdated = (
   queryClient: QueryClient,
   character: Character,
 ) =>
@@ -29,7 +29,7 @@ const applyCharacterUpdated = (
     old?.map((item) => (item.uid === character.uid ? character : item)),
   );
 
-const applyCharacterDeleted = (queryClient: QueryClient, uid: string) =>
+export const applyCharacterDeleted = (queryClient: QueryClient, uid: string) =>
   queryClient.setQueryData<Character[]>([CHARACTERS_QUERY_KEY], (old) =>
     old?.filter((item) => item.uid !== uid),
   );

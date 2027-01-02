@@ -1,11 +1,13 @@
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 
-import { useCharacterDeletion } from '@features/character-delete';
-
-import { useCharacterNavigation } from '@entities/character';
+import {
+  useDeleteCharacterMutation,
+  useCharacterNavigation,
+} from '@entities/character';
 
 import type { Character } from '@shared/api';
+import { useDeleteConfirmation } from '@shared/lib';
 
 import type { MenuItem } from '@goofy-grove/ui';
 
@@ -15,7 +17,12 @@ export const useCharacterActions = (
 ) => {
   const { t } = useTranslation();
   const { openEdit: handleEdit } = useCharacterNavigation();
-  const { handleDelete, confirmationProps } = useCharacterDeletion(items);
+  const deleteCharacter = useDeleteCharacterMutation();
+
+  const { handleDelete, confirmationProps } = useDeleteConfirmation(
+    items,
+    deleteCharacter,
+  );
 
   const actions: MenuItem[] = [
     {

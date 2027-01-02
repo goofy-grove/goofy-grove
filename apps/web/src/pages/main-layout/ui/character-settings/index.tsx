@@ -11,20 +11,18 @@ import { IconChevronRight, IconSettings, IconTrash } from '@tabler/icons-react';
 import { useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import {
-  CharacterDeleteModal,
-  useCharacterDeletion,
-} from '@features/character-delete';
+import { CharacterDeleteModal } from '@features/character-delete';
 
 import { useAuth } from '@entities/auth';
 import {
   useCharacterNavigation,
   useCharactersQuery,
   useCreateCharacterMutation,
+  useDeleteCharacterMutation,
   useUpdateCharacterMutation,
 } from '@entities/character';
 
-import { getApiErrorMessage } from '@shared/lib';
+import { getApiErrorMessage, useDeleteConfirmation } from '@shared/lib';
 import { FileAvatar } from '@shared/ui/file-avatar';
 import { FormActions } from '@shared/ui/form';
 
@@ -42,14 +40,15 @@ export const CharacterSettings = ({ target }: CharacterSettingsProps) => {
   const uid = target.mode === 'edit' ? target.uid : undefined;
   const { data: characters, isLoading, error } = useCharactersQuery();
 
-  const { handleDelete, confirmationProps } = useCharacterDeletion(
+  const deleteCharacter = useDeleteCharacterMutation();
+
+  const { handleDelete, confirmationProps } = useDeleteConfirmation(
     characters,
+    deleteCharacter,
     close,
   );
 
-  const character =
-    confirmationProps.deletionTarget ||
-    characters?.find((item) => item.uid === uid);
+  const character = characters?.find((item) => item.uid === uid);
 
   const formId = useId();
   const draft = useCharacterDraft(character?.avatar_uid ?? undefined);
@@ -71,10 +70,7 @@ export const CharacterSettings = ({ target }: CharacterSettingsProps) => {
     if (uid) {
       updateCharacter.mutate({ uid, ...values });
     } else if (user) {
-      createCharacter.mutate(
-        { ...values, creatorUid: user.uid },
-        { onSuccess: close },
-      );
+      createCharacter.mutate(values, { onSuccess: close });
     }
   };
 

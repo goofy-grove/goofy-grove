@@ -1,9 +1,13 @@
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 
-import { useChatDeletion } from '@features/chat-delete';
+import {
+  useDeleteChatMutation,
+  useChatNavigation,
+  type ChatMenuTarget,
+} from '@entities/chat';
 
-import { useChatNavigation, type ChatMenuTarget } from '@entities/chat';
+import { useDeleteConfirmation } from '@shared/lib';
 
 import type { MenuItem } from '@goofy-grove/ui';
 
@@ -13,7 +17,12 @@ export const useChatActions = (
 ) => {
   const { t } = useTranslation();
   const { openEdit: handleEdit } = useChatNavigation();
-  const { handleDelete, confirmationProps } = useChatDeletion(items);
+  const deleteChat = useDeleteChatMutation();
+
+  const { handleDelete, confirmationProps } = useDeleteConfirmation(
+    items,
+    deleteChat,
+  );
 
   const actions: MenuItem[] = [
     {

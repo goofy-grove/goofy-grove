@@ -1,5 +1,4 @@
-import type { usePersonaDeletion } from '@features/persona-delete/model/use-persona-deletion';
+import type { Persona } from '@shared/api';
+import type { DeleteConfirmationProps } from '@shared/lib';
 
-export type PersonaDeleteModalProps = ReturnType<
-  typeof usePersonaDeletion
->['confirmationProps'];
+export type PersonaDeleteModalProps = DeleteConfirmationProps<Persona>;

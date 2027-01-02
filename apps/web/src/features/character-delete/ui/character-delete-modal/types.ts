@@ -1,5 +1,4 @@
-import type { useCharacterDeletion } from '@features/character-delete/model/use-character-deletion';
+import type { Character } from '@shared/api';
+import type { DeleteConfirmationProps } from '@shared/lib';
 
-export type CharacterDeleteModalProps = ReturnType<
-  typeof useCharacterDeletion
->['confirmationProps'];
+export type CharacterDeleteModalProps = DeleteConfirmationProps<Character>;

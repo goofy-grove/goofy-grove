@@ -11,17 +11,18 @@ import { IconChevronRight, IconSettings, IconTrash } from '@tabler/icons-react';
 import { useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ChatDeleteModal, useChatDeletion } from '@features/chat-delete';
+import { ChatDeleteModal } from '@features/chat-delete';
 
 import { useAuth } from '@entities/auth';
 import {
   useChatNavigation,
   useChatsQuery,
   useCreateChatMutation,
+  useDeleteChatMutation,
   useUpdateChatMutation,
 } from '@entities/chat';
 
-import { getApiErrorMessage } from '@shared/lib';
+import { getApiErrorMessage, useDeleteConfirmation } from '@shared/lib';
 import { FileAvatar, IconForest } from '@shared/ui';
 import { FormActions } from '@shared/ui/form';
 
@@ -39,10 +40,15 @@ export const ChatSettings = ({ target }: ChatSettingsProps) => {
   const uid = target.mode === 'edit' ? target.uid : undefined;
   const { data: chats, isLoading, error } = useChatsQuery();
 
-  const { handleDelete, confirmationProps } = useChatDeletion(chats, close);
+  const deleteChat = useDeleteChatMutation();
 
-  const chat =
-    confirmationProps.deletionTarget || chats?.find((item) => item.uid === uid);
+  const { handleDelete, confirmationProps } = useDeleteConfirmation(
+    chats,
+    deleteChat,
+    close,
+  );
+
+  const chat = chats?.find((item) => item.uid === uid);
 
   const formId = useId();
   const draft = useChatDraft(chat?.avatar_uid ?? undefined);
@@ -64,7 +70,7 @@ export const ChatSettings = ({ target }: ChatSettingsProps) => {
     if (uid) {
       updateChat.mutate({ uid, ...values });
     } else if (user) {
-      createChat.mutate({ ...values, creator: user }, { onSuccess: close });
+      createChat.mutate(values, { onSuccess: close });
     }
   };
 

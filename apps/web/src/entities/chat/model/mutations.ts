@@ -1,5 +1,4 @@
 import { useMutation, type InfiniteData } from '@tanstack/react-query';
-import { v7 } from 'uuid';
 
 import {
   api,
@@ -7,7 +6,6 @@ import {
   type Chat,
   type MessagesPageDto,
   type SendMessageDto,
-  type User,
 } from '@shared/api';
 import { resolveFileUid, type FileChange } from '@shared/lib';
 
@@ -22,7 +20,6 @@ export const useCreateChatMutation = () =>
     }: {
       name: string;
       avatarChange: FileChange;
-      creator: User;
     }) => {
       const avatarUid = await resolveFileUid(
         FILE_SCOPES.CHAT_AVATAR,
@@ -35,63 +32,21 @@ export const useCreateChatMutation = () =>
       });
     },
 
-    onMutate: async ({ name, creator }, context) => {
-      await context.client.cancelQueries({ queryKey: [CHATS_QUERY_KEY] });
-
-      const chatUid = v7();
-
-      const optimisticResult: Chat = {
-        uid: chatUid,
-        name,
-        created_at: new Date(),
-        creator_uid: creator.uid,
-        avatar_uid: null,
-        members: [
-          {
-            uid: creator.uid,
-            chat_uid: chatUid,
-            username: creator.username,
-            avatar_uid: creator.avatar_uid,
-            joined_at: new Date(),
-          },
-        ],
-        characters: [],
-        last_message: null,
-      };
-
-      context.client.setQueryData<Chat[]>([CHATS_QUERY_KEY], (old) =>
-        old ? [...old, optimisticResult] : [optimisticResult],
-      );
-
-      return optimisticResult;
-    },
-
-    onError: (_, __, onMutateResult, context) =>
-      context.client.setQueryData<Chat[]>(
-        [CHATS_QUERY_KEY],
-        (old) =>
-          old?.filter((character) => character.uid !== onMutateResult?.uid) ||
-          [],
-      ),
-
-    onSuccess: (result, _, onMutateResult, context) => {
+    onSuccess: async (result, _, __, context) => {
       if (result.error) {
-        context.client.setQueryData<Chat[]>(
-          [CHATS_QUERY_KEY],
-          (old) =>
-            old?.filter((character) => character.uid !== onMutateResult.uid) ||
-            [],
-        );
-
         throw result.data;
       }
 
-      context.client.setQueryData<Chat[]>(
-        [CHATS_QUERY_KEY],
-        (old) =>
-          old?.map((character) =>
-            character.uid === onMutateResult.uid ? result.data : character,
-          ) || [result.data],
+      await context.client.cancelQueries({
+        queryKey: [CHATS_QUERY_KEY],
+        exact: true,
+      });
+      context.client.setQueryData<Chat[]>([CHATS_QUERY_KEY], (old) =>
+        old?.some((chat) => chat.uid === result.data.uid)
+          ? old.map((chat) =>
+              chat.uid === result.data.uid ? { ...chat, ...result.data } : chat,
+            )
+          : old && [...old, result.data],
       );
     },
   });
@@ -118,44 +73,19 @@ export const useUpdateChatMutation = () =>
       });
     },
 
-    onMutate: async ({ uid, name }, context) => {
-      await context.client.cancelQueries({ queryKey: [CHATS_QUERY_KEY] });
-
-      const previousChats =
-        context.client.getQueryData<Chat[]>([CHATS_QUERY_KEY]) || [];
-
-      context.client.setQueryData<Chat[]>(
-        [CHATS_QUERY_KEY],
-        (old) =>
-          old?.map((chat) => (chat.uid === uid ? { ...chat, name } : chat)) ||
-          [],
-      );
-
-      return previousChats;
-    },
-
-    onError: (_, __, onMutateResult, context) =>
-      context.client.setQueryData<Chat[]>(
-        [CHATS_QUERY_KEY],
-        onMutateResult || [],
-      ),
-
-    onSuccess: (result, { uid }, onMutateResult, context) => {
+    onSuccess: async (result, _, __, context) => {
       if (result.error) {
-        context.client.setQueryData<Chat[]>(
-          [CHATS_QUERY_KEY],
-          onMutateResult || [],
-        );
-
         throw result.data;
       }
 
-      context.client.setQueryData<Chat[]>(
-        [CHATS_QUERY_KEY],
-        (old) =>
-          old?.map((chat) =>
-            chat.uid === uid ? { ...chat, ...result.data } : chat,
-          ) || [],
+      await context.client.cancelQueries({
+        queryKey: [CHATS_QUERY_KEY],
+        exact: true,
+      });
+      context.client.setQueryData<Chat[]>([CHATS_QUERY_KEY], (old) =>
+        old?.map((chat) =>
+          chat.uid === result.data.uid ? { ...chat, ...result.data } : chat,
+        ),
       );
     },
   });
@@ -164,35 +94,18 @@ export const useDeleteChatMutation = () =>
   useMutation({
     mutationFn: ({ uid }: { uid: string }) => api.chats.remove(uid),
 
-    onMutate: async ({ uid }, context) => {
-      await context.client.cancelQueries({ queryKey: [CHATS_QUERY_KEY] });
-
-      const previousChats =
-        context.client.getQueryData<Chat[]>([CHATS_QUERY_KEY]) || [];
-
-      context.client.setQueryData<Chat[]>(
-        [CHATS_QUERY_KEY],
-        (old) => old?.filter((character) => character.uid !== uid) || [],
-      );
-
-      return previousChats;
-    },
-
-    onError: (_, __, onMutateResult, context) =>
-      context.client.setQueryData<Chat[]>(
-        [CHATS_QUERY_KEY],
-        onMutateResult || [],
-      ),
-
-    onSuccess: (result, __, onMutateResult, context) => {
+    onSuccess: async (result, { uid }, __, context) => {
       if (result.error) {
-        context.client.setQueryData<Chat[]>(
-          [CHATS_QUERY_KEY],
-          onMutateResult || [],
-        );
-
         throw result.data;
       }
+
+      await context.client.cancelQueries({
+        queryKey: [CHATS_QUERY_KEY],
+        exact: true,
+      });
+      context.client.setQueryData<Chat[]>([CHATS_QUERY_KEY], (old) =>
+        old?.filter((chat) => chat.uid !== uid),
+      );
     },
   });
 

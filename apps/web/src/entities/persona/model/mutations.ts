@@ -1,12 +1,15 @@
 import { useMutation } from '@tanstack/react-query';
-import { v7 } from 'uuid';
 
 import { api, FILE_SCOPES } from '@shared/api';
-import type { Persona } from '@shared/api';
 import { resolveFileUid } from '@shared/lib';
 import type { FileChange } from '@shared/lib';
 
 import { PERSONAS_QUERY_KEY } from './constants';
+import {
+  applyPersonaCreated,
+  applyPersonaUpdated,
+  applyPersonaDeleted,
+} from './realtime';
 
 export const useCreatePersonaMutation = () =>
   useMutation({
@@ -18,7 +21,6 @@ export const useCreatePersonaMutation = () =>
       name: string;
       description: string;
       avatarChange: FileChange;
-      creatorUid: string;
     }) => {
       const avatarUid = await resolveFileUid(
         FILE_SCOPES.PERSONA_AVATAR,
@@ -32,53 +34,16 @@ export const useCreatePersonaMutation = () =>
       });
     },
 
-    onMutate: async ({ name, description, creatorUid }, context) => {
-      await context.client.cancelQueries({ queryKey: [PERSONAS_QUERY_KEY] });
-
-      if (!creatorUid) {
-        throw new Error('User is not logged in');
-      }
-
-      const optimisticResult: Persona = {
-        uid: v7(),
-        name,
-        description,
-        creator_uid: creatorUid,
-        avatar_uid: null,
-      };
-
-      context.client.setQueryData<Persona[]>([PERSONAS_QUERY_KEY], (old) =>
-        old ? [...old, optimisticResult] : [optimisticResult],
-      );
-
-      return optimisticResult;
-    },
-
-    onError: (_, __, onMutateResult, context) =>
-      context.client.setQueryData<Persona[]>(
-        [PERSONAS_QUERY_KEY],
-        (old) =>
-          old?.filter((persona) => persona.uid !== onMutateResult?.uid) || [],
-      ),
-
-    onSuccess: (result, _, onMutateResult, context) => {
+    onSuccess: async (result, _, __, context) => {
       if (result.error) {
-        context.client.setQueryData<Persona[]>(
-          [PERSONAS_QUERY_KEY],
-          (old) =>
-            old?.filter((persona) => persona.uid !== onMutateResult.uid) || [],
-        );
-
         throw result.data;
       }
 
-      context.client.setQueryData<Persona[]>(
-        [PERSONAS_QUERY_KEY],
-        (old) =>
-          old?.map((persona) =>
-            persona.uid === onMutateResult.uid ? result.data : persona,
-          ) || [result.data],
-      );
+      await context.client.cancelQueries({
+        queryKey: [PERSONAS_QUERY_KEY],
+        exact: true,
+      });
+      applyPersonaCreated(context.client, result.data);
     },
   });
 
@@ -107,46 +72,16 @@ export const useUpdatePersonaMutation = () =>
       });
     },
 
-    onMutate: async ({ uid, name, description }, context) => {
-      await context.client.cancelQueries({ queryKey: [PERSONAS_QUERY_KEY] });
-
-      const previousPersonas =
-        context.client.getQueryData<Persona[]>([PERSONAS_QUERY_KEY]) || [];
-
-      context.client.setQueryData<Persona[]>(
-        [PERSONAS_QUERY_KEY],
-        (old) =>
-          old?.map((persona) =>
-            persona.uid === uid ? { ...persona, name, description } : persona,
-          ) || [],
-      );
-
-      return previousPersonas;
-    },
-
-    onError: (_, __, onMutateResult, context) =>
-      context.client.setQueryData<Persona[]>(
-        [PERSONAS_QUERY_KEY],
-        onMutateResult || [],
-      ),
-
-    onSuccess: (result, { uid }, onMutateResult, context) => {
+    onSuccess: async (result, _, __, context) => {
       if (result.error) {
-        context.client.setQueryData<Persona[]>(
-          [PERSONAS_QUERY_KEY],
-          onMutateResult || [],
-        );
-
         throw result.data;
       }
 
-      context.client.setQueryData<Persona[]>(
-        [PERSONAS_QUERY_KEY],
-        (old) =>
-          old?.map((persona) =>
-            persona.uid === uid ? result.data : persona,
-          ) || [result.data],
-      );
+      await context.client.cancelQueries({
+        queryKey: [PERSONAS_QUERY_KEY],
+        exact: true,
+      });
+      applyPersonaUpdated(context.client, result.data);
     },
   });
 
@@ -154,34 +89,15 @@ export const useDeletePersonaMutation = () =>
   useMutation({
     mutationFn: ({ uid }: { uid: string }) => api.personas.remove(uid),
 
-    onMutate: async ({ uid }, context) => {
-      await context.client.cancelQueries({ queryKey: [PERSONAS_QUERY_KEY] });
-
-      const previousPersonas =
-        context.client.getQueryData<Persona[]>([PERSONAS_QUERY_KEY]) || [];
-
-      context.client.setQueryData<Persona[]>(
-        [PERSONAS_QUERY_KEY],
-        (old) => old?.filter((persona) => persona.uid !== uid) || [],
-      );
-
-      return previousPersonas;
-    },
-
-    onError: (_, __, onMutateResult, context) =>
-      context.client.setQueryData<Persona[]>(
-        [PERSONAS_QUERY_KEY],
-        onMutateResult || [],
-      ),
-
-    onSuccess: (result, __, onMutateResult, context) => {
+    onSuccess: async (result, { uid }, __, context) => {
       if (result.error) {
-        context.client.setQueryData<Persona[]>(
-          [PERSONAS_QUERY_KEY],
-          onMutateResult || [],
-        );
-
         throw result.data;
       }
+
+      await context.client.cancelQueries({
+        queryKey: [PERSONAS_QUERY_KEY],
+        exact: true,
+      });
+      applyPersonaDeleted(context.client, uid);
     },
   });
