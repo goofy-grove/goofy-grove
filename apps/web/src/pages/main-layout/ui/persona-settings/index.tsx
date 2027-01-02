@@ -8,7 +8,7 @@ import {
   useBreakpoint,
 } from '@goofy-grove/ui';
 import { IconChevronRight, IconSettings, IconTrash } from '@tabler/icons-react';
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -152,6 +152,29 @@ export const PersonaSettings = ({ target }: PersonaSettingsProps) => {
     ),
   };
 
+  let body: ReactNode;
+
+  if (isFormReady) {
+    body = (
+      <PersonaForm
+        draft={draft}
+        formId={formId}
+        initialValues={{
+          name: persona?.name ?? '',
+          description: persona?.description ?? '',
+        }}
+        isPending={isPending}
+        onSubmit={handleSubmit}
+      />
+    );
+  } else if (isLoading) {
+    body = <IconLoader size={40} isAnimated />;
+  } else {
+    body = (
+      <p>{error ? getApiErrorMessage(error, t) : t('persona.not_found')}</p>
+    );
+  }
+
   return (
     <>
       <AdaptiveNavigation
@@ -163,24 +186,7 @@ export const PersonaSettings = ({ target }: PersonaSettingsProps) => {
         screen={{
           key: 'general',
           title: generalTitle,
-          body: isFormReady ? (
-            <PersonaForm
-              draft={draft}
-              formId={formId}
-              initialValues={{
-                name: persona?.name ?? '',
-                description: persona?.description ?? '',
-              }}
-              isPending={isPending}
-              onSubmit={handleSubmit}
-            />
-          ) : isLoading ? (
-            <IconLoader size={40} isAnimated />
-          ) : (
-            <p>
-              {error ? getApiErrorMessage(error, t) : t('persona.not_found')}
-            </p>
-          ),
+          body,
           footer: isFormReady && (
             <FormActions
               formId={formId}

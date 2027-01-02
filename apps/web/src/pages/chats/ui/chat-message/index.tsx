@@ -8,7 +8,7 @@ import { RichEditor } from '@pages/chats/ui/rich-editor';
 import { RichMessage } from '@pages/chats/ui/rich-message';
 
 import type { ChatMessageProps } from './types';
-import type { FC } from 'react';
+import type { FC, ReactNode } from 'react';
 
 import './styles.scss';
 
@@ -24,6 +24,28 @@ export const ChatMessage: FC<ChatMessageProps> = ({ message, edit }) => {
     !edit.disabled &&
     !message.removed &&
     !edit.editing;
+
+  let body: ReactNode;
+
+  if (message.removed) {
+    body = <p>{t('removed_message')}</p>;
+  } else if (editing) {
+    body = (
+      <div className="chat-message__editing">
+        <RichEditor
+          initialContent={message.content}
+          sendLabel={t('save')}
+          onCancel={() => editing.onStopEdit(message.id)}
+          onSend={(content) => {
+            editing.onSave(message.id, content);
+            editing.onStopEdit(message.id);
+          }}
+        />
+      </div>
+    );
+  } else {
+    body = <RichMessage content={message.content} />;
+  }
 
   return (
     <article
@@ -68,23 +90,7 @@ export const ChatMessage: FC<ChatMessageProps> = ({ message, edit }) => {
           )}
         </header>
 
-        {message.removed ? (
-          <p>{t('removed_message')}</p>
-        ) : editing ? (
-          <div className="chat-message__editing">
-            <RichEditor
-              initialContent={message.content}
-              sendLabel={t('save')}
-              onCancel={() => editing.onStopEdit(message.id)}
-              onSend={(content) => {
-                editing.onSave(message.id, content);
-                editing.onStopEdit(message.id);
-              }}
-            />
-          </div>
-        ) : (
-          <RichMessage content={message.content} />
-        )}
+        {body}
       </div>
     </article>
   );

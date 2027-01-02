@@ -63,6 +63,7 @@ export const createBaseConfig = ({
       ],
     },
     rules: {
+      'no-nested-ternary': 'error',
       '@stylistic/padding-line-between-statements': [
         'error',
         { blankLine: 'always', prev: 'if', next: '*' },

@@ -8,7 +8,7 @@ import {
   useBreakpoint,
 } from '@goofy-grove/ui';
 import { IconChevronRight, IconSettings, IconTrash } from '@tabler/icons-react';
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -154,6 +154,29 @@ export const CharacterSettings = ({ target }: CharacterSettingsProps) => {
     ),
   };
 
+  let body: ReactNode;
+
+  if (isFormReady) {
+    body = (
+      <CharacterForm
+        draft={draft}
+        formId={formId}
+        initialValues={{
+          name: character?.name ?? '',
+          description: character?.description ?? '',
+        }}
+        isPending={isPending}
+        onSubmit={handleSubmit}
+      />
+    );
+  } else if (isLoading) {
+    body = <IconLoader size={40} isAnimated />;
+  } else {
+    body = (
+      <p>{error ? getApiErrorMessage(error, t) : t('character.not_found')}</p>
+    );
+  }
+
   return (
     <>
       <AdaptiveNavigation
@@ -165,24 +188,7 @@ export const CharacterSettings = ({ target }: CharacterSettingsProps) => {
         screen={{
           key: 'general',
           title: generalTitle,
-          body: isFormReady ? (
-            <CharacterForm
-              draft={draft}
-              formId={formId}
-              initialValues={{
-                name: character?.name ?? '',
-                description: character?.description ?? '',
-              }}
-              isPending={isPending}
-              onSubmit={handleSubmit}
-            />
-          ) : isLoading ? (
-            <IconLoader size={40} isAnimated />
-          ) : (
-            <p>
-              {error ? getApiErrorMessage(error, t) : t('character.not_found')}
-            </p>
-          ),
+          body,
           footer: isFormReady && (
             <FormActions
               formId={formId}

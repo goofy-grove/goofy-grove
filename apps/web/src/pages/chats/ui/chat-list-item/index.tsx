@@ -1,6 +1,6 @@
 import { Button } from '@goofy-grove/ui';
 import { IconDotsVertical } from '@tabler/icons-react';
-import { type FC } from 'react';
+import { type FC, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FileAvatar, IconForest } from '@shared/ui';
@@ -31,6 +31,34 @@ export const ChatListItem: FC<ChatListItemProps> = ({
     onActions?.(uid, e.currentTarget);
   };
 
+  let preview: ReactNode;
+
+  if (generatingCharacterName) {
+    preview = (
+      <div className="chat-list-item__generating-block">
+        <span className="chat-list-item__pulse" />
+
+        <p className="chat-list-item__preview-responding-name">
+          {generatingCharacterName}
+        </p>
+
+        <span>{t('chat.list.responding')}</span>
+      </div>
+    );
+  } else if (lastMessage) {
+    preview = (
+      <div className="chat-list-item__message-block">
+        <span className="chat-list-item__author">
+          {lastMessage.author ?? t('chat.deleted_author')}
+        </span>
+
+        <span className="chat-list-item__text">{lastMessage.text}</span>
+      </div>
+    );
+  } else {
+    preview = t('chat.list.no_messages');
+  }
+
   return (
     <article className="chat-list-item" onClick={() => onOpen?.(uid)}>
       <div className="chat-list-item__image">
@@ -48,27 +76,7 @@ export const ChatListItem: FC<ChatListItemProps> = ({
         <div
           className={`chat-list-item__preview ${generatingCharacterName ? 'chat-list-item__preview--generating' : ''}`}
         >
-          {generatingCharacterName ? (
-            <div className="chat-list-item__generating-block">
-              <span className="chat-list-item__pulse" />
-
-              <p className="chat-list-item__preview-responding-name">
-                {generatingCharacterName}
-              </p>
-
-              <span>{t('chat.list.responding')}</span>
-            </div>
-          ) : lastMessage ? (
-            <div className="chat-list-item__message-block">
-              <span className="chat-list-item__author">
-                {lastMessage.author ?? t('chat.deleted_author')}
-              </span>
-
-              <span className="chat-list-item__text">{lastMessage.text}</span>
-            </div>
-          ) : (
-            t('chat.list.no_messages')
-          )}
+          {preview}
         </div>
 
         <div className="chat-list-item__cast">

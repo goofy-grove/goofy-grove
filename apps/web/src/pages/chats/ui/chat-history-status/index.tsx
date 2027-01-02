@@ -3,7 +3,7 @@ import { IconLeaf, IconRefresh } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 
 import type { ChatHistoryStatusProps } from './types';
-import type { FC } from 'react';
+import type { FC, ReactNode } from 'react';
 
 import './styles.scss';
 
@@ -16,45 +16,48 @@ export const ChatHistoryStatus: FC<ChatHistoryStatusProps> = ({
 }) => {
   const { t } = useTranslation('translation', { keyPrefix: 'chat' });
 
-  return (
-    <div className="chat-history-status">
-      {isLoading ? (
-        <span role="status" className="chat-history-status__loader">
-          <IconLeaf size={18} />
+  let content: ReactNode;
 
-          {t('loading')}
-        </span>
-      ) : isError ? (
-        <span role="alert" className="chat-history-status__error">
-          {t('history_error')}
+  if (isLoading) {
+    content = (
+      <span role="status" className="chat-history-status__loader">
+        <IconLeaf size={18} />
 
-          <Button
-            size="compact"
-            variant="ghost"
-            type="button"
-            onClick={onRetry}
-          >
-            <IconRefresh size={16} />
+        {t('loading')}
+      </span>
+    );
+  } else if (isError) {
+    content = (
+      <span role="alert" className="chat-history-status__error">
+        {t('history_error')}
 
-            {t('retry')}
-          </Button>
-        </span>
-      ) : hasOlder ? (
-        <Button
-          size="compact"
-          variant="ghost"
-          type="button"
-          onClick={onLoadOlder}
-        >
-          {t('load_older')}
+        <Button size="compact" variant="ghost" type="button" onClick={onRetry}>
+          <IconRefresh size={16} />
+
+          {t('retry')}
         </Button>
-      ) : (
-        <div className="chat-scene-divider">
-          <IconLeaf size={15} />
+      </span>
+    );
+  } else if (hasOlder) {
+    content = (
+      <Button
+        size="compact"
+        variant="ghost"
+        type="button"
+        onClick={onLoadOlder}
+      >
+        {t('load_older')}
+      </Button>
+    );
+  } else {
+    content = (
+      <div className="chat-scene-divider">
+        <IconLeaf size={15} />
 
-          <span>{t('scene')}</span>
-        </div>
-      )}
-    </div>
-  );
+        <span>{t('scene')}</span>
+      </div>
+    );
+  }
+
+  return <div className="chat-history-status">{content}</div>;
 };

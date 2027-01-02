@@ -5,6 +5,14 @@ import { ChatMenuHeader, toChatMenuTarget } from '@entities/chat';
 
 import type { ChatDeleteModalProps } from './types';
 
+const toMenuTarget = (target: ChatDeleteModalProps['deletionTarget']) => {
+  if (!target) {
+    return undefined;
+  }
+
+  return 'title' in target ? target : toChatMenuTarget(target);
+};
+
 export const ChatDeleteModal = ({
   deletionTarget,
   deleteFailed,
@@ -14,11 +22,7 @@ export const ChatDeleteModal = ({
 }: ChatDeleteModalProps) => {
   const { t } = useTranslation();
 
-  const target = deletionTarget
-    ? 'title' in deletionTarget
-      ? deletionTarget
-      : toChatMenuTarget(deletionTarget)
-    : undefined;
+  const target = toMenuTarget(deletionTarget);
 
   return (
     <ConfirmModal

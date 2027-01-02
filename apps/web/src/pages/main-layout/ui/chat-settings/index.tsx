@@ -8,7 +8,7 @@ import {
   useBreakpoint,
 } from '@goofy-grove/ui';
 import { IconChevronRight, IconSettings, IconTrash } from '@tabler/icons-react';
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ChatDeleteModal, useChatDeletion } from '@features/chat-delete';
@@ -141,6 +141,24 @@ export const ChatSettings = ({ target }: ChatSettingsProps) => {
     ),
   };
 
+  let body: ReactNode;
+
+  if (isFormReady) {
+    body = (
+      <ChatForm
+        draft={draft}
+        formId={formId}
+        initialValues={{ name: chat?.name ?? '' }}
+        isPending={isPending}
+        onSubmit={handleSubmit}
+      />
+    );
+  } else if (isLoading) {
+    body = <IconLoader size={40} isAnimated />;
+  } else {
+    body = <p>{error ? getApiErrorMessage(error, t) : t('chat.not_found')}</p>;
+  }
+
   return (
     <>
       <AdaptiveNavigation
@@ -152,19 +170,7 @@ export const ChatSettings = ({ target }: ChatSettingsProps) => {
         screen={{
           key: 'general',
           title: generalTitle,
-          body: isFormReady ? (
-            <ChatForm
-              draft={draft}
-              formId={formId}
-              initialValues={{ name: chat?.name ?? '' }}
-              isPending={isPending}
-              onSubmit={handleSubmit}
-            />
-          ) : isLoading ? (
-            <IconLoader size={40} isAnimated />
-          ) : (
-            <p>{error ? getApiErrorMessage(error, t) : t('chat.not_found')}</p>
-          ),
+          body,
           footer: isFormReady && (
             <FormActions
               formId={formId}

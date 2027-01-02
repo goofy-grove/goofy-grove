@@ -13,6 +13,7 @@ import type {
 import type {
   ChatAdapterContext,
   ChatCharacter,
+  ChatIdentity,
   ChatMessageData,
   ChatPersona,
 } from './types';
@@ -45,17 +46,27 @@ export const toChatPersona = (
   avatarUid: persona.avatar_uid,
 });
 
+const toChatIdentity = (
+  author: MessageDto['author'],
+  context: ChatAdapterContext,
+): ChatIdentity | null => {
+  if (author === null) {
+    return null;
+  }
+
+  if (author.kind === 'persona') {
+    return toChatPersona(author, context);
+  }
+
+  return toChatCharacter(author);
+};
+
 export const toChatMessage = (
   message: MessageDto,
   context: ChatAdapterContext,
 ): ChatMessageData => ({
   id: message.uid,
-  author:
-    message.author === null
-      ? null
-      : message.author.kind === 'persona'
-        ? toChatPersona(message.author, context)
-        : toChatCharacter(message.author),
+  author: toChatIdentity(message.author, context),
   content: parseMessageContent(message.is_removed ? '' : message.content),
   removed: message.is_removed,
   time: formatChatTime(message.created_at, context.locale),
