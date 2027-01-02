@@ -62,7 +62,7 @@ export const ChatSettings = ({ target }: ChatSettingsProps) => {
 
   const handleSubmit = (values: ChatFormValues) => {
     if (uid) {
-      updateChat.mutate({ uid, ...values }, { onSuccess: close });
+      updateChat.mutate({ uid, ...values });
     } else if (user) {
       createChat.mutate({ ...values, creator: user }, { onSuccess: close });
     }

@@ -69,7 +69,7 @@ export const CharacterSettings = ({ target }: CharacterSettingsProps) => {
 
   const handleSubmit = (values: CharacterFormValues) => {
     if (uid) {
-      updateCharacter.mutate({ uid, ...values }, { onSuccess: close });
+      updateCharacter.mutate({ uid, ...values });
     } else if (user) {
       createCharacter.mutate(
         { ...values, creatorUid: user.uid },

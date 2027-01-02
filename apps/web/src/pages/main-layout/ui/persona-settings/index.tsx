@@ -69,7 +69,7 @@ export const PersonaSettings = ({ target }: PersonaSettingsProps) => {
 
   const handleSubmit = (values: PersonaFormValues) => {
     if (uid) {
-      updatePersona.mutate({ uid, ...values }, { onSuccess: close });
+      updatePersona.mutate({ uid, ...values });
     } else if (user) {
       createPersona.mutate(
         { ...values, creatorUid: user.uid },
